@@ -18,6 +18,7 @@ from src.data.loaders import (
     train_test_split,
     standardize
 )
+from src.data.erc_polls import add_erc_polls, erc_only_polls
 from src.data.wikipedia_polls import load_wikipedia_polls
 from src.data.flexible_loaders import (
     load_election_results_flexible,
@@ -256,6 +257,13 @@ class ElectionDataset:
         )
         if os.path.exists(wikipedia_path):
             polls_df = combine_poll_sources(polls_df, load_wikipedia_polls(wikipedia_path))
+        # ESTIMADOR_ERC_POLLS names estimador-data's data/polls/erc_extract folder: the polls
+        # deposited at the ERC that neither source above holds are added. Unset, nothing changes.
+        erc_folder = os.environ.get("ESTIMADOR_ERC_POLLS")
+        if erc_folder:
+            polls_df = add_erc_polls(
+                polls_df, erc_only_polls(erc_folder, os.path.join(DATA_DIR, "marktest_polls.csv"), wikipedia_path)
+            )
         polls_df = drop_election_day_polls(polls_df, self.historical_election_dates)
         
         # Uncomment below to load from other sources if needed
