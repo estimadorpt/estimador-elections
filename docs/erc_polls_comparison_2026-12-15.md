@@ -22,7 +22,7 @@ Each was read on its deposited page. "The source" is Marktest's list or the Wiki
 
 "Gap between parties" compares the two after scaling both to the same total, which is close to what the model sees. It is 1 pp or less in 13 of the 34.
 
-"The source is right" does not mean that ERC is wrong. We publish the vote as it was asked, by rule, and the model's sources hold the pollster's estimate. The gaps on our side are fifteen estimates that the pages print and the published files lack: nine we read only in part (CESOP 7, ICS 1, Duplimétrica 1), five from Pitagórica and the projection of 2010036. The five other Marktest projections are not printed, so there is nothing there for us to read. The three tracker days are a choice of convention, the day or the mean, and not an error on either side.
+"The source is right" does not mean that ERC is wrong. We publish the vote as it was asked, by rule, and the model's sources hold the pollster's estimate. The gaps on our side are fifteen estimates that the pages print and the published files lack: nine that did not join (CESOP 7, ICS 1, Duplimétrica 1), five from Pitagórica and the projection of 2010036. In seven of the nine we had read the whole estimate. The five other Marktest projections are not printed, so there is nothing there for us to read. The three tracker days are a choice of convention, the day or the mean, and not an error on either side.
 
 ### ERC is right (4)
 
@@ -42,23 +42,23 @@ The source has an error, and our print is not the one to hold either.
 | deposit | pollster | area | end | gap, pp | gap between parties, pp | our print | the source's print | what differs |
 |---|---|---|---|---|---|---|---|---|
 | 2010036 | Marktest | mainland | 2010-07-26 | 9.6 | 7.0 | Anexo IV Proj. Voto.pdf p2 T10 | Anexo IV Proj. Voto.pdf p1 | The source repeats Marktest's May 2010 row (deposit 2010026). Ours is the raw vote on p2. The projection to hold is on p1: PSD 37.3, PS 33.3, BE 8.5, CDS 7.5, CDU 6.8, others 6.6. |
-| 2023059 | Intercampus | mainland | 2023-12-21 | 2.7 | 2.6 | Relatório Barómetro Dezembro 2023.pdf p17 T64 | Relatório Barómetro Dezembro 2023.pdf p21 | The source takes the right print, scenario 3, which Intercampus calls the best reading (p22), but swaps two parties: the page gives Livre 2.9 and CDU 2.3 before rebasing, so Livre 3.3 and CDU 2.6, and the source holds 2.7 and 3.3. Ours is the decided only (397). |
+| 2023059 | Intercampus | mainland | 2023-12-21 | 2.7 | 2.6 | Relatório Barómetro Dezembro 2023.pdf p17 T64 | Relatório Barómetro Dezembro 2023.pdf p21 | The source takes the right print, scenario 3, which Intercampus calls the best reading (p22), but swaps two parties: the page gives Livre 2.9 and CDU 2.3 before rebasing, so Livre 3.3 and CDU 2.7 (the figures without the undecided add up to 86.7), and the source holds 2.7 and 3.3. Ours is the decided only (397). |
 
 ### The source is right: an estimate we left out (19)
 
-We publish the vote as asked; the source holds the pollster's estimate. In nine of these we had read the estimate but only in part, so the loader fell back to the raw vote.
+We publish the vote as asked; the source holds the pollster's estimate. In nine of these the estimate did not join its poll, so the loader fell back to the raw vote: in six because the estimate and the vote table name the coalition or the PSD in different ways, in one because a check held the table, and in two because we had read the estimate only in part (2015080 and 2022025). An earlier version of this report said all nine were read in part.
 
 | deposit | pollster | area | end | gap, pp | gap between parties, pp | our print | the source's print | what differs |
 |---|---|---|---|---|---|---|---|---|
-| 2015023 | CESOP-U.Católica | mainland | 2015-06-16 | 4.0 | 4.1 | Frequências ponderadas.pdf p7 T129 | Relatório.pdf p3 | We read the estimate without its PSD/CDS line, so we fell back to the raw vote. |
-| 2015056 | CESOP-U.Católica | mainland | 2015-09-28 | 7.0 | 7.5 | Frequências ponderadas.pdf p5 T33 | Relatório Síntese.pdf p3 | We read the estimate without its PSD/CDS line, so we fell back to the raw vote. |
-| 2015058 | CESOP-U.Católica | mainland | 2015-09-28 | 6.9 | 7.0 | Frequências ponderadas.pdf p3 T30 | Relatório Síntese.pdf p3 | We read the estimate without its PSD/CDS line, so we fell back to the raw vote. |
-| 2015062 | CESOP-U.Católica | mainland | 2015-09-29 | 5.4 | 5.6 | Frequências ponderadas.pdf p3 T30 | Relatório Síntese.pdf p3 | We read the estimate without its PSD/CDS line, so we fell back to the raw vote. |
-| 2015080 | CESOP-U.Católica | mainland | 2015-12-06 | 1.6 | 1.9 | Frequências ponderadas.pdf p18 T118 | Relatório Barómetro 2015.pdf p3 | We read the estimate without its PSD/CDS line, so we fell back to the raw vote. |
-| 2016044 | CESOP-U.Católica | mainland | 2016-11-22 | 3.7 | 5.0 | Frequências pós ponderação.pdf p10 T93 | Relatório Síntese Sondagem política novembro 2016.pdf p3 | We read the estimate without its PSD line, so we fell back to the raw vote. |
-| 2026062 | CESOP-U.Católica | national | 2026-07-10 | 2.4 | 3.0 | frequencias ponderadas.pdf p11 T173 | Relatório Sondagem julho 2026 (versao completa).pdf p33 | We read the estimate without its AD line, so we fell back to the raw vote. |
-| 2024028 | Duplimétrica/IPESPE | national | 2024-02-29 | 1.1 | 1.1 | RELATORIO TK IPESPE-DUPLIMÉTRICA ELEIÇÕES LEGISLATIVAS PORTUGUESAS CNN-TVI 27-28-29.02.pdf p12 T26 | RELATORIO TK (27-28-29.02).pdf p10 | Printed with the undecided shared. We read only three parties of it (78 in all), and rebasing the whole-number raw vote turns IL 5 into 6.1. |
-| 2022025 | ICS/ISCTE/GFK Metris | mainland | 2022-01-24 | 1.3 | 1.1 | QR Sondagem JAN22.pdf p17 T27 | Sondagem ICS ISCTE Janeiro 22 final.pdf p10 | Estimate after imputing the undecided. We read only its two largest bars (68 in all). |
+| 2015023 | CESOP-U.Católica | mainland | 2015-06-16 | 4.0 | 4.1 | Frequências ponderadas.pdf p7 T129 | Relatório.pdf p3 | We read the whole estimate, but it names the coalition PSD/CDS-PP and the vote table names it Portugal à Frente, so it did not join and we fell back to the raw vote. |
+| 2015056 | CESOP-U.Católica | mainland | 2015-09-28 | 7.0 | 7.5 | Frequências ponderadas.pdf p5 T33 | Relatório Síntese.pdf p3 | We read the whole estimate, but it names the coalition PSD/CDS-PP and the vote table names it Portugal à Frente, so it did not join and we fell back to the raw vote. |
+| 2015058 | CESOP-U.Católica | mainland | 2015-09-28 | 6.9 | 7.0 | Frequências ponderadas.pdf p3 T30 | Relatório Síntese.pdf p3 | We read the whole estimate, but it names the coalition PSD/CDS-PP and the vote table names it Portugal à Frente, so it did not join and we fell back to the raw vote. |
+| 2015062 | CESOP-U.Católica | mainland | 2015-09-29 | 5.4 | 5.6 | Frequências ponderadas.pdf p3 T30 | Relatório Síntese.pdf p3 | We read the whole estimate, but it names the coalition PSD/CDS-PP and the vote table names it Portugal à Frente, so it did not join and we fell back to the raw vote. |
+| 2015080 | CESOP-U.Católica | mainland | 2015-12-06 | 1.6 | 1.9 | Frequências ponderadas.pdf p18 T118 | Relatório Barómetro 2015.pdf p3 | We read the estimate only from the Síntese's chart (p4, five parties), and it names the coalition PSD/CDS-PP where the vote table has Portugal à Frente, so it did not join and we fell back to the raw vote. |
+| 2016044 | CESOP-U.Católica | mainland | 2016-11-22 | 3.7 | 5.0 | Frequências pós ponderação.pdf p10 T93 | Relatório Síntese Sondagem política novembro 2016.pdf p3 | We read the whole estimate, but its PSD line also carries last year's coalition, 'PSD (PSD/CDS-PP)', and was left without a party, so it did not join and we fell back to the raw vote. |
+| 2026062 | CESOP-U.Católica | national | 2026-07-10 | 2.4 | 3.0 | frequencias ponderadas.pdf p11 T173 | Relatório Sondagem julho 2026 (versao completa).pdf p33 | We read the whole estimate, but it names the coalition AD and the vote table names it PSD.CDS, so it did not join and we fell back to the raw vote. |
+| 2024028 | Duplimétrica/IPESPE | national | 2024-02-29 | 1.1 | 1.1 | RELATORIO TK IPESPE-DUPLIMÉTRICA ELEIÇÕES LEGISLATIVAS PORTUGUESAS CNN-TVI 27-28-29.02.pdf p12 T26 | RELATORIO TK (27-28-29.02).pdf p10 | Printed with the undecided shared. We read the p10 table right, but a check held it because the page prints 'Outro partido' as -1. What joined was the p11 chart of three parties (78 in all), and rebasing the whole-number raw vote turns IL 5 into 6.1. |
+| 2022025 | ICS/ISCTE/GFK Metris | mainland | 2022-01-24 | 1.3 | 1.1 | QR Sondagem JAN22.pdf p17 T27 | Sondagem ICS ISCTE Janeiro 22 final.pdf p10 | Estimate after imputing the undecided. We read its chart without most of the bars' figures, and a second chart has only PS and PSD (68 in all). |
 | 2013043 | Marktest | mainland | 2013-05-30 | 5.5 | 0.1 | Intenção de voto.pdf p1 T19 | Intenção de voto.pdf p1 | Marktest's own projection: it fixes blank and others at 13.6. The projected figures are not on this page; they follow from its counts. |
 | 2013073 | Marktest | mainland | 2013-07-18 | 7.3 | 0.1 | Resultados - Intenção de voto.pdf p1 T11 | Resultados - Intenção de voto.pdf p1 | Marktest's own projection: it fixes blank and others at 13.6. The projected figures are not on this page; they follow from its counts. |
 | 2013164 | Marktest | mainland | 2013-09-19 | 5.6 | 0.1 | Anexo IV.pdf p1 T9 | Anexo IV.pdf p1 | Marktest's own projection: it fixes blank and others at 13.6. The projected figures are not on this page; they follow from its counts. |
@@ -95,13 +95,13 @@ Nothing to correct on either side.
 
 ## Errors found in the model's Marktest list
 
-Four errors and, in the last line, a convention. None has been changed.
+Four errors and, in the last line, a convention. The four are corrected on this branch (data/marktest_polls.csv), not in the live model. The comparison above was run on the uncorrected list.
 
 | row | what it holds | what the page says | page |
 |---|---|---|---|
 | Aximage, 7 Dec 2012, n 609 | PSD 29.8 | PSD 26.8 | 2012060, Relatório.pdf p5 |
 | Marktest, 26 Jul 2010, n 802 | the figures of 20 May 2010 | PSD 37.3, PS 33.3, BE 8.5, CDS 7.5, CDU 6.8, others 6.6 | 2010036, Anexo IV Proj. Voto.pdf p1 |
-| Intercampus, 21 Dec 2023, n 611 | Livre 2.7, CDU 3.3 | Livre 3.3, CDU 2.6 (2.9 and 2.3 before rebasing) | 2023059, Relatório p21; Resultados p5 and p6 have 16 and 13 respondents |
+| Intercampus, 21 Dec 2023, n 611 | Livre 2.7, CDU 3.3 | Livre 3.3, CDU 2.7 (2.9 and 2.3 before rebasing) | 2023059, Relatório p21; Resultados p5 and p6 have 16 and 13 respondents |
 | Aximage, 4 Oct 2015, n 603 | fieldwork 30 Sept to 4 Oct 2015 | 31 Oct to 4 Nov 2015 | 2015076, Barómetro Novembro 2015 CM Aximage.pdf p2 and p5 |
 | Eurosondagem trackers, 24 May to 2 June 2011 (nine rows) | the mean of the latest days, each under one day's n | both the day and the mean | Resultados.pdf of 2011047, 2011048, 2011049, 2011051, 2011052, 2011054, 2011058, 2011059 and 2011062 |
 
