@@ -52,12 +52,23 @@ def most_seats(seats):
     return top[alone].sum() / len(seats), 1 - alone.mean()
 
 
+def batch_se(values, batches=40):
+    """Monte Carlo standard error of a mean, from batches of consecutive draws."""
+    means = [b.mean() for b in np.array_split(np.asarray(values, dtype=float), batches)]
+    return np.std(means, ddof=1) / np.sqrt(batches)
+
+
+def leads(seats, party):
+    others = seats.drop(columns=party).max(axis=1)
+    return seats[party] > others
+
+
 def house_pp(r):
     """House effects in points at the run's own latest shares: (pollster, party) mean and sd."""
     post = r["post"]
     base = post["share_target"].mean(("chain", "draw"))
     e = base * np.exp(post["house"])
-    pp = 100 * (e / e.sum("parties") - base)
+    pp = (100 * (e / e.sum("parties") - base)).transpose("chain", "draw", "pollsters", "parties")
     return pp.mean(("chain", "draw")).to_pandas(), pp.std(("chain", "draw")).to_pandas()
 
 
@@ -95,9 +106,11 @@ def report(a, b, na, nb, house_min=0.3):
     out += ["### Seats, mean and 90% HDI", table(rows, ["party", na, nb, "difference"])]
 
     (pa, ta), (pb, tb) = most_seats(a["seats"]), most_seats(b["seats"])
-    rows = [(p, f"{100 * pa[p]:.1f}%", f"{100 * pb[p]:.1f}%", f"{100 * (pb[p] - pa[p]):+.1f}") for p in SHOW if max(pa[p], pb[p]) > 0.0005]
-    rows.append(("tie for first", f"{100 * ta:.1f}%", f"{100 * tb:.1f}%", f"{100 * (tb - ta):+.1f}"))
-    out += ["### P(most seats)", table(rows, ["party", na, nb, "difference, pp"])]
+    rows = [(p, f"{100 * pa[p]:.1f}%", f"{100 * pb[p]:.1f}%", f"{100 * (pb[p] - pa[p]):+.1f}",
+             f"{100 * np.hypot(batch_se(leads(a['seats'], p)), batch_se(leads(b['seats'], p))):.1f}")
+            for p in SHOW if max(pa[p], pb[p]) > 0.0005]
+    rows.append(("tie for first", f"{100 * ta:.1f}%", f"{100 * tb:.1f}%", f"{100 * (tb - ta):+.1f}", ""))
+    out += ["### P(most seats)", table(rows, ["party", na, nb, "difference, pp", "its Monte Carlo error"])]
 
     (ma, sa), (mb, _) = house_pp(a), house_pp(b)
     both = [p for p in ma.index if p in mb.index]

@@ -106,3 +106,85 @@ None of these has been changed.
 The fourth one costs the model a poll: 4 Oct 2015 was election day, so the loader takes the row for an exit poll and drops it. With ERC set, the poll comes back with its right date.
 
 In the trackers, each of the nine rows holds the mean of the latest days but carries one day's n. Their weight is therefore about right, but neighbouring rows share interviews, so they are smoothed and lag the day they are dated.
+
+## The two nowcasts
+
+Both are as of 15 Dec 2026, with the same frozen Wikipedia feed, seed (20261123), draws (4 chains of 2,000 after 2,000 tuning steps) and model code. They ran in this clone, into `TEST_` folders, with no export. The run without ERC gives exactly the same draws as that day's live nowcast, so every difference below comes from the ERC polls.
+
+**Adding the 32 polls changes very little.** No share moves by more than 0.2 points, which is less than a tenth of its posterior standard deviation. No party's seats move by more than 0.6 on average. The current cycle gains no poll: the latest ERC-only poll ended on 17 Feb 2024. The polls can only act through the house effects and the variances they share with the current cycle.
+
+P(most seats) moves from PS to CH by 2 to 3 points. The larger move, CH +3.0, is about twice its Monte Carlo error, so part of it may be noise.
+
+### Runs
+
+| run | polls | since May 2025 | max R-hat | min ESS | divergences | gate |
+|---|---|---|---|---|---|---|
+| without ERC | 652 | 57 | 1.0050 | 1521 | 0 | passes |
+| with ERC | 684 | 57 | 1.0047 | 1550 | 0 | passes |
+
+### National shares, mean and 90% interval
+
+| party | without ERC | with ERC | difference | difference before polling error | its Monte Carlo error |
+|---|---|---|---|---|---|
+| PS | 29.8 (24.1 to 35.9) | 29.7 (24.0 to 35.9) | -0.11 | -0.12 | 0.02 |
+| CH | 28.0 (22.2 to 34.3) | 28.2 (22.4 to 34.4) | +0.16 | +0.16 | 0.02 |
+| AD | 25.4 (20.3 to 30.8) | 25.2 (20.2 to 30.5) | -0.19 | -0.20 | 0.01 |
+| IL | 6.2 (4.6 to 8.2) | 6.3 (4.6 to 8.2) | +0.07 | +0.07 | 0.01 |
+| L | 4.0 (2.8 to 5.4) | 4.1 (2.9 to 5.5) | +0.06 | +0.06 | 0.01 |
+| CDU | 3.0 (2.2 to 3.8) | 2.9 (2.2 to 3.8) | -0.01 | -0.01 | 0.00 |
+| BE | 2.1 (1.5 to 2.9) | 2.2 (1.5 to 2.9) | +0.01 | +0.01 | 0.00 |
+| PAN | 1.5 (1.0 to 2.0) | 1.5 (1.1 to 2.1) | +0.03 | +0.03 | 0.00 |
+
+### Seats, mean and 90% HDI
+
+| party | without ERC | with ERC | difference |
+|---|---|---|---|
+| PS | 75.8 (57 to 90) | 75.4 (58 to 90) | -0.4 |
+| CH | 71.0 (54 to 86) | 71.6 (56 to 88) | +0.6 |
+| AD | 63.7 (48 to 77) | 63.2 (47 to 76) | -0.5 |
+| IL | 9.7 (6 to 13) | 9.9 (5 to 13) | +0.2 |
+| L | 5.2 (3 to 7) | 5.3 (3 to 7) | +0.1 |
+| CDU | 2.8 (2 to 4) | 2.7 (2 to 4) | -0.0 |
+| BE | 1.3 (0 to 2) | 1.3 (0 to 2) | +0.0 |
+| PAN | 0.6 (0 to 1) | 0.7 (0 to 1) | +0.0 |
+
+### P(most seats)
+
+| party | without ERC | with ERC | difference, pp | its Monte Carlo error |
+|---|---|---|---|---|
+| PS | 53.0% | 51.2% | -1.7 | 1.4 |
+| CH | 32.7% | 35.7% | +3.0 | 1.5 |
+| AD | 11.8% | 10.7% | -1.1 | 1.1 |
+| tie for first | 2.5% | 2.4% | -0.2 |  |
+
+### House effects that moved by 0.3 points or more
+
+In points at the latest national shares. 7 of 96; the median move is 0.07 and the largest 0.86. Pollsters only in the second run: Domp.
+
+| pollster | party | without ERC | with ERC | move | posterior sd |
+|---|---|---|---|---|---|
+| Metris | IL | -1.09 | -0.23 | +0.86 | 0.57 |
+| Metris | AD | -0.01 | -0.73 | -0.71 | 0.93 |
+| Metris | L | -1.21 | -0.67 | +0.55 | 0.45 |
+| Metris | CH | +1.08 | +0.61 | -0.46 | 1.33 |
+| Duplimétrica/IPESPE | AD | -0.17 | +0.24 | +0.41 | 0.97 |
+| Eurosondagem | IL | -2.10 | -1.75 | +0.35 | 0.30 |
+| Multidados | AD | -1.34 | -1.03 | +0.31 | 1.19 |
+
+Metris moves most because it had 2 polls and now has 3 (2024009, October 2023). It has no poll in the current cycle, and neither do Duplimétrica, Eurosondagem or Multidados, so these moves barely reach today's estimate. House effects sum to zero over pollsters, and Domp is new in the second run, so the others shift slightly for that reason too.
+
+### Polls used, by cycle
+
+| polls up to | without ERC | with ERC | added |
+|---|---|---|---|
+| 27 Sept 2009 election | 0 | 10 | 10 |
+| 5 June 2011 | 94 | 96 | 2 |
+| 4 Oct 2015 | 169 | 175 | 6 |
+| 6 Oct 2019 | 110 | 112 | 2 |
+| 30 Jan 2022 | 96 | 105 | 9 |
+| 10 Mar 2024 | 74 | 77 | 3 |
+| 18 May 2025 | 52 | 52 | 0 |
+| since 18 May 2025 | 57 | 57 | 0 |
+| all | 652 | 684 | 32 |
+
+The two polls deposited long after their fieldwork, 2023002 (Domp, April and May 2021) and 2024009 (Metris, October 2023), were checked on their forms: the fieldwork dates are right.
