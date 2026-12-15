@@ -386,10 +386,9 @@ def drop_election_day_polls(polls: pd.DataFrame, election_dates: List[str]) -> p
     """Drop polls dated on an election day.
 
     Every such row in the Marktest list is an exit poll (n of 18,000 to 39,000 for
-    2022, 2024 and 2025) or, once in 2015, a survey run up to polling day. They
-    measure the result, not the campaign, and because poll-to-cycle assignment
-    looks for the next election strictly after a poll's date, they used to land
-    at the start of the following cycle with a huge weight.
+    2022, 2024 and 2025). They measure the result, not the campaign, and because
+    poll-to-cycle assignment looks for the next election strictly after a poll's
+    date, they used to land at the start of the following cycle with a huge weight.
     """
     election_days = pd.to_datetime(list(election_dates))
     on_election_day = pd.to_datetime(polls["date"]).isin(election_days)
