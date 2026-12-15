@@ -84,13 +84,13 @@ def by_deposit(polls):
 
 def test_only_complete_national_legislative_polls_load(folder):
     polls = load_erc_legislative_polls(folder)
-    assert list(polls["deposit"]) == ["2021001", "2021002", "2022001", "2024001", "2024002"]
-    everywhere = load_erc_legislative_polls(folder, areas=None)
-    assert set(everywhere["deposit"]) - set(polls["deposit"]) == {"2021003"}
+    assert list(polls["deposit"]) == ["2021001", "2021002", "2021003", "2022001", "2024001", "2024002"]
+    national = load_erc_legislative_polls(folder, areas=("national",))
+    assert set(polls["deposit"]) - set(national["deposit"]) == {"2021003"}
 
 
 def test_model_format_and_families(folder):
-    polls = by_deposit(load_erc_legislative_polls(folder))
+    polls = by_deposit(load_erc_legislative_polls(folder, basis="share_of_votes"))
     first = polls.loc["2021001"]
     assert first["date"] == pd.Timestamp("2021-03-05") and first["pollster"] == "Aximage"
     assert first["AD"] == pytest.approx(0.28)  # PSD + CDS
@@ -103,7 +103,7 @@ def test_model_format_and_families(folder):
 
 
 def test_estimate_basis_needs_a_whole_estimate(folder):
-    polls = by_deposit(load_erc_legislative_polls(folder, basis="estimate"))
+    polls = by_deposit(load_erc_legislative_polls(folder))  # the default
     assert polls.loc["2021001", "basis"] == "estimate"  # Livre has none, but is under 2 points
     assert polls.loc["2021001", "PS"] == pytest.approx(0.40)
     assert polls.loc["2021002", "basis"] == "share_of_votes"
@@ -125,18 +125,18 @@ def test_polls_the_sources_hold_are_not_added(folder, marktest):
     match = match_to_sources(erc, load_source_rows(marktest)).set_index(erc["deposit"])
     assert dict(match["matched_by"]) == {
         "2021001": "dates",  # a day apart, and an asterisk on the name
-        "2021002": "",  # another pollster
+        "2021002": "", "2021003": "",  # another pollster, another month
         "2022001": "start",  # dated late, but the same n and first day
         "2024001": "dates", "2024002": "",
     }
-    assert list(erc_only_polls(folder, marktest)["deposit"]) == ["2021002", "2024002"]
+    assert list(erc_only_polls(folder, marktest)["deposit"]) == ["2021002", "2021003", "2024002"]
 
 
 def test_wikipedia_polls_are_not_added_twice(folder, marktest, tmp_path):
     feed = pd.DataFrame([{"pollster": "CESOP-U.Católica", "fieldwork_start": "2021-04-01", "fieldwork_end": "2021-04-07",
                           "sample_size": 1000, **{p: 10 for p in PARTIES}}])
     feed.to_csv(tmp_path / "feed.csv", index=False)
-    assert list(erc_only_polls(folder, marktest, str(tmp_path / "feed.csv"))["deposit"]) == ["2024002"]
+    assert list(erc_only_polls(folder, marktest, str(tmp_path / "feed.csv"))["deposit"]) == ["2021003", "2024002"]
 
 
 def test_unknown_pollster_and_double_counted_family_stop_the_load(folder):
@@ -159,7 +159,7 @@ def test_added_polls_keep_the_models_columns(folder, marktest):
                           **{p: [0.1] for p in PARTIES}})
     out = add_erc_polls(polls, erc_only_polls(folder, marktest))
     assert list(out.columns) == list(polls.columns)
-    assert len(out) == 3 and out["date"].is_monotonic_increasing
+    assert len(out) == 4 and out["date"].is_monotonic_increasing
     assert out.iloc[1]["pollster"] == "CESOP-U.Católica"
 
 

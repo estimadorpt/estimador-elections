@@ -16,12 +16,15 @@ the pollster's own estimate beside it when the deposit prints one. The share of 
 - ``estimate``: the pollster's estimate where the deposit prints a whole one, else
   ``share_of_votes``.
 
-``scripts/erc_coverage_report.py`` compares both with the polls the model already uses.
+``scripts/erc_coverage_report.py`` compares both with the polls the model already uses. The
+default is ``estimate``: where a deposit prints an estimate, the Marktest list and Wikipedia hold
+it. That was chosen on 15 December 2026 after seeing the matches, so a run with these polls
+describes their effect; it is not a test they passed.
 
 **Which polls.** Legislative, no constituency, a complete option list. ``round`` is ignored: the
 extraction writes "1" on some campaign polls, a legislative election has one round, and no poll
-appears under both. By default only polls with a national universe load; mainland-only ones
-("Portugal continental") need ``areas=("national", "mainland")``.
+appears under both. Polls of the mainland only ("Portugal continental") load too, since about half
+of the polls in the other sources are mainland ones; ``areas=("national",)`` leaves them out.
 """
 
 from __future__ import annotations
@@ -73,8 +76,8 @@ POLLSTER_NAMES = {
 POLLSTER_KEYS = {"Metris": "ICS/ISCTE/GFK Metris"}
 
 BASES = ("share_of_votes", "estimate")
-DEFAULT_BASIS = "share_of_votes"
-DEFAULT_AREAS = ("national",)
+DEFAULT_BASIS = "estimate"
+DEFAULT_AREAS = ("national", "mainland")
 KEY = ["deposit", "study", "election", "round", "constituency", "pairing"]
 MATCH_WINDOW_DAYS = 3
 # An estimate stands in for the raw table only as a whole: every family at or above this raw share
