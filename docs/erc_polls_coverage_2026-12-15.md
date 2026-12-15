@@ -1,5 +1,7 @@
 # ERC legislative polls against the polls the model uses
 
+> **Afterwards (15 Dec 2026):** the 5% rule below was a stop for this comparison. With these matches seen, the setting was changed to the pollster's estimate where whole, with mainland polls included, and the comparison went ahead. See `erc_polls_comparison_2026-12-15.md`.
+
 Sources: the Marktest list (660 rows) and the Wikipedia feed (57 rows, to 2026-12-14). ERC: 637 national legislative polls with a complete option list, deposits 2009099 to 2026086. No model was run.
 
 ## The 5% rule
