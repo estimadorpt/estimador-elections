@@ -68,7 +68,7 @@ V = {
     "2022043": ("source", SCENARIO, "CNN Abril 29.04.2022 Relatório Completo para depósito.pdf p93",
                 dict(PS=41.5, AD=23.6, CH=5.7, IL=10.0, BE=5.1, CDU=4.3, PAN=1.4, L=2.4),
                 "Two PSD leaders were tested. The source takes scenario 2 (Montenegro) and we take scenario 1 "
-                "(Moreira da Silva), the first asked. The page ranks neither; Montenegro later became leader."),
+                "(Moreira da Silva), the first asked. The page ranks neither, so this one is a judgement: Montenegro later became leader."),
     "2015023": ("source", LEFT_OUT, "Relatório.pdf p3", dict(AD=38, PS=37, CDU=10, BE=8),
                 "We read the estimate without its PSD/CDS line, so we fell back to the raw vote."),
     "2015056": ("source", LEFT_OUT, "Relatório Síntese.pdf p3", dict(AD=40, PS=34, CDU=10, BE=7),
@@ -95,11 +95,11 @@ V = {
     "2022004": ("source", SCENARIO, "Relatório Barómetro Vaga 28 Jan 2022.pdf p19",
                 rebase(dict(PS=29.0, AD=25.0, CH=5.8, IL=4.6, BE=7.0, CDU=4.9, PAN=3.5, L=0.5), 17.8),
                 "All likely voters, leaners included (569). Ours is the decided only (444)."),
-    "2023059": ("source", SCENARIO, "Relatório Barómetro Dezembro 2023.pdf p21",
+    "2023059": ("neither", ERROR, "Relatório Barómetro Dezembro 2023.pdf p21",
                 rebase(dict(PS=25.4, AD=24.1, CH=11.6, IL=6.6, BE=8.8, CDU=2.3, PAN=3.0, L=2.9), 13.2),
-                "Scenario 3, which Intercampus calls the best reading (p22). Ours is the decided only (397). "
-                "The source swaps two parties: the page gives Livre 2.9 and CDU 2.3 before rebasing, so "
-                "Livre 3.3 and CDU 2.6, and the source holds 2.7 and 3.3."),
+                "The source takes the right print, scenario 3, which Intercampus calls the best reading (p22), but swaps "
+                "two parties: the page gives Livre 2.9 and CDU 2.3 before rebasing, so "
+                "Livre 3.3 and CDU 2.6, and the source holds 2.7 and 3.3. Ours is the decided only (397)."),
     "2024002": ("source", SCENARIO, "Relatório Barómetro Janeiro 2024.pdf p20",
                 rebase(dict(PS=26.4, AD=20.8, CH=16.6, IL=5.4, BE=7.4, CDU=3.9, PAN=2.2, L=1.3), 14.5),
                 "Scenario 3, which Intercampus calls the best reading (p21). Ours is the decided only (444)."),

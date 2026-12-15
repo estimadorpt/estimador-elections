@@ -137,6 +137,7 @@ def main(argv=None):
     everyone = pd.Series(True, index=pairs.index)
     record = over["share_of_votes"][national].mean()
     w("# ERC legislative polls against the polls the model uses\n")
+    w("> **Afterwards (15 Dec 2026):** the 5% rule below was a stop for this comparison. With these matches seen, the setting was changed to the pollster's estimate where whole, with mainland polls included, and the comparison went ahead. See `erc_polls_comparison_2026-12-15.md`.\n")
     w(f"Sources: the Marktest list ({(sources['source'] == 'marktest').sum()} rows) and the Wikipedia feed "
       f"({(sources['source'] != 'marktest').sum()} rows, to {sources['date'].max().date()}). "
       f"ERC: {len(erc)} national legislative polls with a complete option list, deposits {erc['deposit'].min()} "

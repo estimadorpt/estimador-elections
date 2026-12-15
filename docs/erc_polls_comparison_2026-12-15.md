@@ -17,10 +17,12 @@ Each was read on its deposited page. "The source" is Marktest's list or the Wiki
 | which is right | polls |
 |---|---|
 | ERC | 4 |
-| the source | 29 |
-| neither | 1 |
+| the source | 28 |
+| neither | 2 |
 
 "Gap between parties" compares the two after scaling both to the same total, which is close to what the model sees. It is 1 pp or less in 13 of the 34.
+
+"The source is right" does not mean that ERC is wrong. We publish the vote as it was asked, by rule, and the model's sources hold the pollster's estimate. The gaps on our side are fifteen estimates that the pages print and the published files lack: nine we read only in part (CESOP 7, ICS 1, Duplimétrica 1), five from Pitagórica and the projection of 2010036. The five other Marktest projections are not printed, so there is nothing there for us to read. The three tracker days are a choice of convention, the day or the mean, and not an error on either side.
 
 ### ERC is right (4)
 
@@ -33,13 +35,14 @@ One typing error, and three tracker days for which the source holds the tracker'
 | 2011052 | Eurosondagem | mainland | 2011-05-29 | 1.2 | 0.9 | Resultados.pdf p4 T16 | Resultados.pdf p4 | The source holds the page's second column, the tracker's weighted mean, under the day's n of 505. We hold the day. |
 | 2011058 | Eurosondagem | mainland | 2011-05-31 | 1.2 | 1.2 | Resultados.pdf p4 T16 | Resultados.pdf p4 | The source holds the page's second column, the mean of the last four days (2,051 interviews, Ficha Técnica p7), under the day's n of 503. We hold the day. |
 
-### Neither is right (1)
+### Neither is right (2)
 
-The source repeats another poll, and our print is the raw vote where the page also has a projection.
+The source has an error, and our print is not the one to hold either.
 
 | deposit | pollster | area | end | gap, pp | gap between parties, pp | our print | the source's print | what differs |
 |---|---|---|---|---|---|---|---|---|
 | 2010036 | Marktest | mainland | 2010-07-26 | 9.6 | 7.0 | Anexo IV Proj. Voto.pdf p2 T10 | Anexo IV Proj. Voto.pdf p1 | The source repeats Marktest's May 2010 row (deposit 2010026). Ours is the raw vote on p2. The projection to hold is on p1: PSD 37.3, PS 33.3, BE 8.5, CDS 7.5, CDU 6.8, others 6.6. |
+| 2023059 | Intercampus | mainland | 2023-12-21 | 2.7 | 2.6 | Relatório Barómetro Dezembro 2023.pdf p17 T64 | Relatório Barómetro Dezembro 2023.pdf p21 | The source takes the right print, scenario 3, which Intercampus calls the best reading (p22), but swaps two parties: the page gives Livre 2.9 and CDU 2.3 before rebasing, so Livre 3.3 and CDU 2.6, and the source holds 2.7 and 3.3. Ours is the decided only (397). |
 
 ### The source is right: an estimate we left out (19)
 
@@ -67,17 +70,16 @@ We publish the vote as asked; the source holds the pollster's estimate. In nine 
 | 2019034 | Pitagórica | national | 2019-07-14 | 1.7 | 1.8 | Sondagem JN e TSF julho 2019.pdf p40 T82 | Sondagem JN e TSF julho 2019.pdf p39 | Fourth column, abstention treated and undecided shared. Ours is the direct vote, p40. |
 | 2019045 | Pitagórica | national | 2019-09-12 | 1.4 | 0.9 | Sondagem JN TSF TVI Setembro 13092019.pdf p41 T59 | Sondagem JN TSF TVI Setembro 13092019.pdf p40 | Fourth column, abstention treated and undecided shared. Ours is the direct vote, p41. |
 
-### The source is right: a scenario we left out (5)
+### The source is right: a scenario we left out (4)
 
 
 
 | deposit | pollster | area | end | gap, pp | gap between parties, pp | our print | the source's print | what differs |
 |---|---|---|---|---|---|---|---|---|
 | 2022004 | Intercampus | mainland | 2022-01-10 | 2.7 | 2.9 | Quadros Resultados Barómetro Vaga 28 Jan 2022.pdf p5 T14 | Relatório Barómetro Vaga 28 Jan 2022.pdf p19 | All likely voters, leaners included (569). Ours is the decided only (444). |
-| 2023059 | Intercampus | mainland | 2023-12-21 | 2.7 | 2.6 | Relatório Barómetro Dezembro 2023.pdf p17 T64 | Relatório Barómetro Dezembro 2023.pdf p21 | Scenario 3, which Intercampus calls the best reading (p22). Ours is the decided only (397). The source swaps two parties: the page gives Livre 2.9 and CDU 2.3 before rebasing, so Livre 3.3 and CDU 2.6, and the source holds 2.7 and 3.3. |
 | 2024002 | Intercampus | mainland | 2024-01-20 | 2.1 | 2.1 | Relatório Barómetro Janeiro 2024.pdf p16 T51 | Relatório Barómetro Janeiro 2024.pdf p20 | Scenario 3, which Intercampus calls the best reading (p21). Ours is the decided only (444). |
 | 2025046 | Intercampus | mainland | 2025-05-05 | 2.0 | 0.9 | Adicionais Sondagem Pré-eleitoral.pdf p5 T5 | Relatório Sondagem Pré-eleitoral.pdf p23 | Scenario 3, which Intercampus calls the best reading (p24). Ours is the decided only (804). |
-| 2022043 | Pitagórica | national | 2022-04-24 | 2.0 | 2.0 | CNN Abril 29.04.2022 Relatório Completo para depósito.pdf p96 T213 | CNN Abril 29.04.2022 Relatório Completo para depósito.pdf p93 | Two PSD leaders were tested. The source takes scenario 2 (Montenegro) and we take scenario 1 (Moreira da Silva), the first asked. The page ranks neither; Montenegro later became leader. |
+| 2022043 | Pitagórica | national | 2022-04-24 | 2.0 | 2.0 | CNN Abril 29.04.2022 Relatório Completo para depósito.pdf p96 T213 | CNN Abril 29.04.2022 Relatório Completo para depósito.pdf p93 | Two PSD leaders were tested. The source takes scenario 2 (Montenegro) and we take scenario 1 (Moreira da Silva), the first asked. The page ranks neither, so this one is a judgement: Montenegro later became leader. |
 
 ### The source is right: the same print on another base (5)
 
@@ -93,7 +95,7 @@ Nothing to correct on either side.
 
 ## Errors found in the model's Marktest list
 
-None of these has been changed.
+Four errors and, in the last line, a convention. None has been changed.
 
 | row | what it holds | what the page says | page |
 |---|---|---|---|
@@ -101,7 +103,7 @@ None of these has been changed.
 | Marktest, 26 Jul 2010, n 802 | the figures of 20 May 2010 | PSD 37.3, PS 33.3, BE 8.5, CDS 7.5, CDU 6.8, others 6.6 | 2010036, Anexo IV Proj. Voto.pdf p1 |
 | Intercampus, 21 Dec 2023, n 611 | Livre 2.7, CDU 3.3 | Livre 3.3, CDU 2.6 (2.9 and 2.3 before rebasing) | 2023059, Relatório p21; Resultados p5 and p6 have 16 and 13 respondents |
 | Aximage, 4 Oct 2015, n 603 | fieldwork 30 Sept to 4 Oct 2015 | 31 Oct to 4 Nov 2015 | 2015076, Barómetro Novembro 2015 CM Aximage.pdf p2 and p5 |
-| Eurosondagem trackers, 24 May to 2 June 2011 (nine rows) | the mean of the latest days, each under one day's n | both the day and the mean | Resultados.pdf p4 of 2011047, 2011049, 2011051, 2011052, 2011058, 2011059 and 2011062 |
+| Eurosondagem trackers, 24 May to 2 June 2011 (nine rows) | the mean of the latest days, each under one day's n | both the day and the mean | Resultados.pdf of 2011047, 2011048, 2011049, 2011051, 2011052, 2011054, 2011058, 2011059 and 2011062 |
 
 The fourth one costs the model a poll: 4 Oct 2015 was election day, so the loader takes the row for an exit poll and drops it. With ERC set, the poll comes back with its right date.
 
@@ -109,9 +111,9 @@ In the trackers, each of the nine rows holds the mean of the latest days but car
 
 ## The two nowcasts
 
-Both are as of 15 Dec 2026, with the same frozen Wikipedia feed, seed (20261123), draws (4 chains of 2,000 after 2,000 tuning steps) and model code. They ran in this clone, into `TEST_` folders, with no export. The run without ERC gives exactly the same draws as that day's live nowcast, so every difference below comes from the ERC polls.
+Both are as of 15 Dec 2026, with the same frozen Wikipedia feed, seed (20261123), draws (4 chains of 2,000 after 2,000 tuning steps) and model code. They ran in this clone, into `TEST_` folders, with no export. The run without ERC gives exactly the same draws as that day's live nowcast, so every difference below comes from the ERC polls and from sampling noise. The two folders name different commits (df124d0 and df28354); nothing in `src` differs between them.
 
-**Adding the 32 polls changes very little.** No share moves by more than 0.2 points, which is less than a tenth of its posterior standard deviation. No party's seats move by more than 0.6 on average. The current cycle gains no poll: the latest ERC-only poll ended on 17 Feb 2024. The polls can only act through the house effects and the variances they share with the current cycle.
+**Adding the 32 polls changes very little.** No share moves by more than 0.2 points, which is less than a tenth of its posterior standard deviation. No party's seats move by more than 0.6 on average. The current cycle gains no poll: the latest ERC-only poll ended on 17 Feb 2024. The polls act mainly through the house effects, and through the variances that all cycles share.
 
 P(most seats) moves from PS to CH by 2 to 3 points. The larger move, CH +3.0, is about twice its Monte Carlo error, so part of it may be noise.
 
@@ -171,7 +173,21 @@ In points at the latest national shares. 7 of 96; the median move is 0.07 and th
 | Eurosondagem | IL | -2.10 | -1.75 | +0.35 | 0.30 |
 | Multidados | AD | -1.34 | -1.03 | +0.31 | 1.19 |
 
-Metris moves most because it had 2 polls and now has 3 (2024009, October 2023). It has no poll in the current cycle, and neither do Duplimétrica, Eurosondagem or Multidados, so these moves barely reach today's estimate. House effects sum to zero over pollsters, and Domp is new in the second run, so the others shift slightly for that reason too.
+The moves above are the largest, but those pollsters have no poll since May 2025. What moves today's estimate is smaller and shared: the five pollsters with polls since May 2025 all moved the same way.
+
+| pollster | polls since May 2025 | PS | CH | AD |
+|---|---|---|---|---|
+| Pitagórica | 18 | +0.14 | -0.17 | +0.20 |
+| Aximage | 16 | +0.09 | -0.20 | +0.25 |
+| Intercampus | 16 | +0.08 | -0.15 | +0.20 |
+| ICS/ISCTE/GFK Metris | 4 | +0.09 | -0.21 | +0.23 |
+| CESOP-U.Católica | 3 | +0.19 | -0.25 | +0.20 |
+| mean, weighted by polls | 57 | +0.11 | -0.18 | +0.22 |
+| the share itself | | -0.12 | +0.16 | -0.20 |
+
+With the ERC polls, the model reads these five as leaning a little more to AD and PS and a little less to CH, and corrects the shares by the same amount the other way. Each move is under one posterior standard deviation of the house effect.
+
+Metris had 2 polls and gains one (2024009, October 2023). Domp enters with one poll.
 
 ### Polls used, by cycle
 
@@ -186,5 +202,7 @@ Metris moves most because it had 2 polls and now has 3 (2024009, October 2023). 
 | 18 May 2025 | 52 | 52 | 0 |
 | since 18 May 2025 | 57 | 57 | 0 |
 | all | 652 | 684 | 32 |
+
+Ten of the 32 come before the 2009 election, where the model had no poll. They add a whole cycle of polls to compare with a result.
 
 The two polls deposited long after their fieldwork, 2023002 (Domp, April and May 2021) and 2024009 (Metris, October 2023), were checked on their forms: the fieldwork dates are right.
