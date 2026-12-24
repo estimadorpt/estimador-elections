@@ -111,6 +111,11 @@ run hourly by launchd (`ops/launchd/pt.estimador.nowcast.plist`) from the dedica
 `ACCEPTED_` only when the gate passes, exports it with `src/export_nowcast_web.py` and pushes the
 data to estimador-web's main. The runbook is `docs/live_nowcast.md`.
 
+**Vote transfers** (`src/vote_transfers/`, `docs/vote_transfers.md`): one table from every survey, the
+official totals and a correction for switchers who forget, for "2025 to now", for past pairs, by
+município and on election night. Its survey tables are unpublished ERC breakdowns: they stay in
+estimador-data's ignored `data/`, and the job writes the page's file only when `TRANSFERS` is set.
+
 The earlier GP model stays for comparison: `pixi run train` (placeholder date 2029-10-07, far
 enough out to keep its 90-day campaign GP out of the fit), `pixi run predict` and `pixi run nowcast-gp`.
 

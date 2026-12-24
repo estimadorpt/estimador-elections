@@ -33,6 +33,8 @@ Each run:
    disagrees with `run.json`), runs estimador-web's `scripts/validate-data.mjs`, commits the four
    files and pushes to `main` (fetch, rebase and retry up to four times: the football job pushes
    to the same branch). Azure deploys on push.
+   If `TRANSFERS` is set, it then writes `vote_transfers.json` for the page "Quem mudou"
+   (`docs/vote_transfers.md`); a refusal there leaves that page as it was and never stops the estimate.
 6. Sends an ntfy alert (topic `bc-estimador`) with the new medians, or with the reason nothing
    was published (the same failure is not repeated within 6 hours). On any failure the last good
    estimate stays online.
