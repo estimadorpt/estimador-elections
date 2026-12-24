@@ -167,7 +167,8 @@ def test_one_list_never_gets_fewer_seats_than_its_parties_apart(run_dir):
 def test_the_seat_of_a_party_the_polls_leave_out(run_dir):
     (jpp,) = outside(Seats(run_dir))
     assert (jpp["party"], jpp["circle"], jpp["year"]) == ("JPP", "Madeira", 2025)
-    assert jpp["of"] == 6 and jpp["share"] == 12.9  # 17,115 of the nine lists' 132,788
+    assert (jpp["of"], jpp["had"]) == (6, 1)
+    assert jpp["share"] == 12.9  # 17,115 of the nine lists' 132,788
     whole, part, half = jpp["keeps"]
     assert whole["wins"] >= part["wins"] >= half["wins"]
     for kept in jpp["keeps"]:  # a seat won is a seat somebody else no longer has

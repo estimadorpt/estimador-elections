@@ -249,6 +249,8 @@ def outside(seats: Seats, parties: Sequence[tuple] = OUTSIDE) -> List[dict]:
         before = _last_share(party, circle, seats)
         shares = seats.shares(seats.national)[:, [k], :]
         without = seats_from_district_shares(shares, size)[:, 0]
+        voted = [*(1 - before) * seats.last_district[k], before]
+        had = seats_from_district_shares(np.array([[voted]]), size)[0, 0, -1]
         keeps = []
         for part in KEPT:
             mean = part * before
@@ -275,6 +277,7 @@ def outside(seats: Seats, parties: Sequence[tuple] = OUTSIDE) -> List[dict]:
                 "circle": circle,
                 "year": seats.last.year,
                 "of": size[0],
+                "had": int(had),
                 "share": round(100 * before, 1),
                 "keeps": keeps,
             }
