@@ -15,6 +15,7 @@ from src.models.poll_rw_model import RWConfig, prepare_rw_data
 from src.nowcast_context import (
     ContextError,
     Seats,
+    distance,
     first_place,
     governments,
     joint_lists,
@@ -236,6 +237,39 @@ def test_a_firm_counts_once_a_quarter_in_a_governments_line():
     assert quarter["gap"] == pytest.approx(
         30 - now["result"], abs=0.06
     )  # not the 24 of the five polls
+
+
+def test_who_won_next_time_is_told_by_the_votes():
+    base = {p: 100 for p in PARTIES}
+    polls = pd.DataFrame([{**base, "date": "2025-06-02", "pollster": "A"}])
+    came_first = {g["name"]: g["next_first"] for g in governments(polls, "2025-07-15")}
+    assert came_first["Passos Coelho"] is True  # lost votes, and still first in 2015
+    assert came_first["Costa III"] is False
+    assert came_first["Montenegro II"] is None
+
+
+def test_distance_sees_only_the_polls_of_its_own_days():
+    _, national, _ = load_truth()
+    result = (
+        100
+        * national[pd.Timestamp(RESULT)][PARTIES]
+        / national[pd.Timestamp(RESULT)][PARTIES].sum()
+    )
+
+    def poll(date, ad):  # right about everyone, but for `ad` points taken from the PS
+        shares = result.copy()
+        shares["AD"], shares["PS"] = shares["AD"] + ad, shares["PS"] - ad
+        return {**(100 * shares).to_dict(), "date": date, "pollster": "A"}
+
+    rows = [poll("2025-05-08", 1), poll("2025-05-12", 2)]  # the last two weeks
+    rows += [poll("2024-12-01", 9), poll("2024-12-05", 9)]  # about six months before
+    rows += [
+        poll("2024-01-05", 50)
+    ]  # before the election of March 2024: not this one's
+    near, far = distance(pd.DataFrame(rows))
+    assert near["days"] == [0, 14] and near["elections"] == 1 and near["cases"] == 3
+    assert near["error"] == pytest.approx(1.0, abs=0.06)  # 1.5, 1.5 and none for Chega
+    assert far["days"] == [120, 240] and far["error"] == pytest.approx(6.0, abs=0.06)
 
 
 def test_the_estimate_never_waits_for_these_blocks(monkeypatch, capsys):

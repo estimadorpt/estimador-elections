@@ -11,6 +11,7 @@ fails, the estimate goes out alone and the site leaves these blocks out.
     firms        the estimate without each firm, and with each party's leans measured only against the
                  firms that ever asked about it
     governments  how far each governing party stood from its own result, every three months
+    distance     how far the polls were from the result, by how long before the vote they were taken
 
 The seats are the page's own: the run's first 2,000 national draws, its seeded district noise and the
 four seats abroad as they fell in 2024 and in 2025 (`Seats` checks that it gives back the run's own
@@ -55,6 +56,10 @@ LISTS = (
 )
 POLLS_SHOWN = 12
 QUARTER_MIN_POLLS = 2
+# Days before the vote: the last two weeks, about six months, one to two years, two to three.
+WINDOWS = ((0, 14), (120, 240), (365, 730), (730, 1095))
+WINDOW_MIN_POLLS = 2
+LARGE = 10.0  # points: the parties whose misses are averaged
 # Who governed after each election, and with which party's votes.
 GOVERNMENTS = (
     ("Sócrates II", "PS", "2009-09-27"),
@@ -377,8 +382,51 @@ def governments(
                     if end
                     else None
                 ),
+                "next_first": bool(result[end].idxmax() == party) if end else None,
             }
         )
+    return out
+
+
+def distance(polls: pd.DataFrame, parties: Sequence[str] = PARTIES) -> List[dict]:
+    """How far the average of the polls was from the result, by how long before the vote they were
+    taken: the mean miss, in points, over the elections and the parties with a tenth of the vote.
+    """
+    _, national, _ = load_truth()
+    votes = polls[list(parties)].to_numpy(float)
+    share = pd.DataFrame(
+        100 * votes / votes.sum(1, keepdims=True), columns=list(parties)
+    )
+    share["date"] = pd.to_datetime(polls["date"]).to_numpy()
+    days = sorted(national)
+    out = []
+    for low, high in WINDOWS:
+        gaps, elections = [], set()
+        for before, day in zip(days[:-1], days[1:]):
+            result = (
+                100 * national[day][list(parties)] / national[day][list(parties)].sum()
+            )
+            left = (day - share["date"]).dt.days
+            rows = share[
+                (share["date"] > before)
+                & (share["date"] < day)
+                & (left >= low)
+                & (left < high)
+            ]
+            for party in parties:
+                asked = rows.loc[rows[party] > 0, party]
+                if len(asked) >= WINDOW_MIN_POLLS and result[party] >= LARGE:
+                    gaps.append(abs(float(asked.mean() - result[party])))
+                    elections.add(day)
+        if gaps:
+            out.append(
+                {
+                    "days": [low, high],
+                    "error": round(float(np.mean(gaps)), 1),
+                    "elections": len(elections),
+                    "cases": len(gaps),
+                }
+            )
     return out
 
 
@@ -402,6 +450,7 @@ def build(run_dir: str, previous: str = GOVERNMENTS[-1][2]) -> dict:
         "polls": poll_log(estimates),
         "firms": firm_checks(estimates, seats, previous),
         "governments": governments(estimates.polls, run["last_poll"]),
+        "distance": distance(estimates.polls),
     }
 
 
