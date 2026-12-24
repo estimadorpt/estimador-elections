@@ -3,7 +3,8 @@
 `src/election_night/` turns a partial count into votes and seats with margins. It was written in
 December 2026 and replayed on the nights of 2015, 2019, 2022, 2024 and 2025, that of 2019 at the times
 the parishes really came in. The website shows the last four at `/eleicoes/noite-eleitoral`, with a needle
-for who wins and by how much.
+for who wins and by how much. The same page follows the next night as it happens: see
+[On the night](#on-the-night).
 
 ## The problem
 
@@ -45,7 +46,7 @@ five nights of the largest error on the big parties, in points (three simulated 
 
 | votes counted | count | uniform swing | regression | projection |
 |---|---|---|---|---|
-| none | | | | 3.3 |
+| none | | | | 3.4 |
 | 0.5% | 8.5 | 2.1 | 2.6 | 1.5 |
 | 1% | 7.6 | 2.0 | 2.5 | 1.2 |
 | 2% | 7.2 | 2.0 | 1.6 | 0.9 |
@@ -86,28 +87,65 @@ Largest error on the two big parties, in points:
 
 | time | votes counted | count | uniform swing | regression | projection |
 |---|---|---|---|---|---|
-| 20:10 | 6% | 6.4 | 2.3 | 1.1 | 0.2 |
+| 20:10 | 6% | 6.4 | 2.2 | 1.2 | 0.2 |
 | 20:50 | 15% | 4.9 | 2.1 | 0.2 | 0.9 |
 | 21:00 | 29% | 3.5 | 1.9 | 0.6 | 0.6 |
 | 21:30 | 47% | 2.7 | 1.5 | 0.1 | 0.1 |
 | 22:00 | 66% | 1.8 | 0.9 | 0.1 | 0.1 |
-| 23:00 | 92% | 0.5 | | 0.0 | 0.0 |
+| 23:00 | 92% | 0.5 | 0.3 | 0.0 | 0.0 |
 
 - The projection is never more than 0.9 points off, and has PS first in 99% of the draws from the first
-  count on. Between 20:50 and 21:20 the regression did better on the two big parties, and the 90% margins
-  held for only 6 to 8 of the ten categories; outside that half hour they held for 7 to 10.
+  count on. From 20:50 to 21:00 the regression did better on the two big parties. From 20:50 to 21:20 the
+  90% margins held for only 6 to 8 of the ten categories; outside that half hour they held for 7 to 10.
 - There is no "1% counted" on a real night. The first official figures, just after 20:00 when the Azores
   close, already hold the villages: 952 parishes and 6% of the votes in 2019, 1,353 parishes and 9% in
   2025. The replays on the website start at 8%.
 - Counts are taken back. At 22:25 a parish of Fafe was withdrawn for five minutes, and until 21:20 a
-  typing error had 206 votes of PSD down as PNR's in Viseu. A live reader must accept both.
+  typing error had 206 votes of PSD down as PNR's in Viseu. The live reader takes in both.
+
+## On the night
+
+`collect-data election-night` in estimador-data reads the official results parish by parish and keeps
+`state.json`; `live.py` here projects from it each time the count moves and writes the page's files.
+
+1. **Once the ballot is known** (weeks before): `--places` in estimador-data fetches the parishes and the
+   ballot. `live --once` then says whether a party has no list that this code knows (`--list
+   'PPD/PSD.IL=AD'`), and which official parishes are not on the map. Parties that stand together are
+   given with `--joint IL=AD`, and the seats of each constituency with `--seats` when they change.
+2. **On the day**, start both, and the copy to where the page reads (`--then './copy.sh'`, run after each
+   write). Nothing that comes from polls may be published from midnight before the eve of the vote until
+   the last polls close, at 20:00 in Lisbon (Lei 10/2000, articles 1 and 10), so until then `live.json`
+   only says when it opens.
+3. **At 20:00** the televisions publish their exit polls: write their average in the `--exit-poll` file,
+   with how far each may be off, and the projection takes it in.
+4. **During the night** nothing needs doing. A parish is left out, and named on the page, while its votes
+   do not add up or are more than `STRANGE` = 4 standard deviations from what was expected of it. Of the
+   15,409 parish results of the five nights four are; AD's votes typed under another list are in 97% of
+   parishes, PS and CDU swapped in 54 to 85%. A parish withdrawn or corrected is taken as it now stands.
+   Both programs carry on where they stopped if started again.
+5. **Afterwards** estimador-data's `log.jsonl` holds the minute each parish came in: the second real clock,
+   after that of 2019.
+
+The official map has 3,259 parishes since 2025, against the 3,092 used here: `parishes_2026.csv`
+(`scripts/build_official_map.py`) says which one each belongs to, checked by the number of voters. A
+parish that was split counts once all its parts are in.
+
+**Rehearsed on 24 December 2026**, with a stand-in for the official site at twenty times the clock
+(`rehearsal.py`, which gives the commands). An update takes 3 to 6 seconds.
+
+| night | at first | 21:00 | 21:30 | end |
+|---|---|---|---|---|
+| 2019, at its own times | 0.3 at 6% | 0.7 at 27% | 0.1 at 47% | the official votes and seats |
+| 2025, on the new map, five typing errors planted | 0.4 at 6% | 0.3 at 28% | 0.1 at 47% | the official votes and seats |
+
+The figures are the largest error on the big parties, in points. All five planted errors were caught.
 
 ## What to keep in mind
 
 - **The order of publication is simulated for every night but 2019.** Nobody kept the real one.
   `replay.order(…, "size")` (log of the roll plus noise of 0.9, the Azores an hour later) lands within half
   a point of the counts reported by the news in 2024 and 2025. An order fitted to the times of 2019 did no
-  better on those reports. The next night should be recorded.
+  better on those reports. The next night will be recorded (see above).
 - **The margins' width was set on these same nights.** One factor, `SPREAD = 2.2`, multiplies every link
   variance. The next night may go worse than the table says.
 - **Where it misses early.** The most educated city parishes report last and are the least like the first
@@ -120,8 +158,6 @@ Largest error on the two big parties, in points:
 - **Emigration** (4 seats) is counted days later and is not projected.
 - **"Other lists"** compete for seats with the share their largest list had last time in that
   constituency, so JPP can win its seat in Madeira.
-- **The parish map changed in 2025** (merged parishes split again, 3,259 in January 2026). The next night
-  needs a match from the new parishes to the ones used here.
 
 ## Commands
 
@@ -132,6 +168,8 @@ python -m src.election_night.replay --orders size --seeds 3 --jobs 3 --out outpu
 python -m src.election_night.export_web --web ../estimador-web --record outputs/night_replay.parquet
 python -m src.election_night.export_web --draws outputs/night_2025.npz   # the national votes, draw by draw
 python scripts/rebuild_count_2019.py <folder of UCI 513>   # the times of 2019, about 15 minutes on two cores
+python scripts/build_official_map.py --state <state.json of January 2026>    # the 3,259 parishes of today
+python -m src.election_night.live --state STATE --out OUT --date 2029-10-07 --polls nowcast.json
 ```
 
 Before any count the same model gives the vote in each municipality: see `docs/municipalities.md`.
