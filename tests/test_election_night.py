@@ -174,9 +174,7 @@ def test_the_2025_count_gives_the_official_domestic_seats():
     z = seats(votes, names, replay.seats_by_district(2025), largest_other(2025))[0].sum(
         0
     )
-    official = dict(AD=88, PS=58, CH=58, IL=9, L=6, CDU=3, BE=1, PAN=1, OTH=1)
+    official = dict(AD=89, PS=58, CH=58, IL=9, L=6, CDU=3, BE=1, PAN=1, OTH=1, BN=0)
     assert z.sum() == 226
     got = dict(zip(CATEGORIES, z.tolist()))
-    assert {k: got[k] for k in ("PS", "CH", "IL", "L", "CDU", "BE", "PAN", "OTH")} == {
-        k: v for k, v in official.items() if k != "AD"
-    }
+    assert {k: got.get(k, 0) for k in official} == official
