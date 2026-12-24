@@ -371,11 +371,14 @@ def precision(draws) -> dict:
     """The margins of the page's 36 groups, from the draws.
 
     `low` and `high` are the 5th and 95th percentiles of `shares` for the whole country, in percent;
-    `first` is how often each party leads the group.
+    `first` is how often each party leads the group, and `first_by_band` how often it leads an age.
     """
     low, high = np.percentile(100 * shares(draws), [5, 95], axis=0)
-    party = draws[:, :, [OPTIONS.index(p) for p in PARTIES]]
-    first = (party.argmax(2)[..., None] == np.arange(len(PARTIES))).mean(0)
+    ages = draws.reshape(len(draws), 2, len(BANDS), 3, -1).sum((1, 3))
+
+    def leads(votes):
+        party = votes[..., [OPTIONS.index(p) for p in PARTIES]]
+        return (party.argmax(-1)[..., None] == np.arange(len(PARTIES))).mean(0)
 
     def rows(values, digits):
         return [[round(float(v), digits) for v in row] for row in values]
@@ -386,7 +389,8 @@ def precision(draws) -> dict:
         "parties": PARTIES,
         "low": rows(low, 1),
         "high": rows(high, 1),
-        "first": rows(first, 3),
+        "first": rows(leads(draws), 3),
+        "first_by_band": rows(leads(ages), 3),
     }
 
 

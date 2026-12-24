@@ -114,8 +114,10 @@ def test_the_file_has_the_simulators_shape_and_margins_around_each_share(voters)
     assert low.shape == high.shape == (36, len(OPTIONS)) and (low <= high).all()
     inside = (low - 0.5 <= middle) & (middle <= high + 0.5)
     assert inside.mean() > 0.95
-    first = np.array(data["precision"]["first"])
-    np.testing.assert_allclose(first.sum(1), 1, atol=0.01)
+    for key, rows in (("first", 36), ("first_by_band", len(BANDS))):
+        first = np.array(data["precision"][key])
+        assert first.shape == (rows, len(PARTIES))
+        np.testing.assert_allclose(first.sum(1), 1, atol=0.01)
 
 
 def test_a_redrawn_poll_moves_little_for_large_groups_and_more_for_small_ones(poll):
