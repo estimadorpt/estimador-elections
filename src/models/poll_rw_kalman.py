@@ -171,7 +171,13 @@ def numpyro_model(ev, n_pollsters, n_cycles, n_parties, cfg: RWConfig):
 
 def fit_rw_kalman(data: RWData, cfg: RWConfig, draws: int, tune: int, chains: int, seed: int, target_accept: float = 0.9):
     """Sample the hyperparameters; return (idata, national share draws at the target, events)."""
-    if cfg.momentum_bias_sd > 0 or cfg.house_drift_sd_prior > 0 or cfg.pollster_concentration or cfg.bloc_swing_sd_prior > 0:
+    if (
+        cfg.momentum_bias_sd > 0
+        or cfg.house_drift_sd_prior > 0
+        or cfg.pollster_concentration
+        or cfg.bloc_swing_sd_prior > 0
+        or cfg.house_reference != "all"
+    ):
         raise NotImplementedError("rw_kf implements the random walk, house effects and industry bias only")
     import arviz as az
 

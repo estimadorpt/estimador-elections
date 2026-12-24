@@ -10,6 +10,7 @@ fails, the estimate goes out alone and the site leaves these blocks out.
     polls        what each of the latest polls changed
     firms        the estimate without each firm, and with each party's leans measured only against the
                  firms that ever asked about it
+    outside      the seat of a party no poll asks about, which the model therefore leaves out
     governments  how far each governing party stood from its own result, every three months
     distance     how far the polls were from the result, by how long before the vote they were taken
 
@@ -54,6 +55,10 @@ LISTS = (
     ("L", "BE", "CDU", "PAN"),
     ("PS", "L", "BE", "CDU", "PAN"),
 )
+# Parties that hold a seat and that no poll asks about, and the circle where they hold it; what
+# happens to the seat if they keep this much of their share.
+OUTSIDE = (("JPP", "Madeira"),)
+KEPT = (1.0, 0.75, 0.5)
 POLLS_SHOWN = 12
 QUARTER_MIN_POLLS = 2
 # Days before the vote: the last two weeks, about six months, one to two years, two to three.
@@ -105,7 +110,9 @@ class Seats:
         self.noise = calibrate_sqrt_noise(district, national, target, seats.values)
         with contextlib.redirect_stdout(io.StringIO()):
             config = load_district_config()
-        self.district_seats = [int(config[d]) for d in district[last].index]
+        self.last = last
+        self.circles = [str(d) for d in district[last].index]
+        self.district_seats = [int(config[d]) for d in self.circles]
 
         home = self._home(self.national)
         self.abroad = []
@@ -122,12 +129,16 @@ class Seats:
                 )
             self.abroad.append(usual)
 
+    def shares(self, national: np.ndarray) -> np.ndarray:
+        """(S, circles, parties) shares in the 20 circles of the mainland, the Azores and Madeira."""
+        shares = blend_swing(national, self.last_national, self.last_district)
+        return add_sqrt_noise(shares, self.noise, np.random.default_rng(0))
+
     def _home(
         self, national: np.ndarray, lists: Optional[List[List[int]]] = None
     ) -> np.ndarray:
-        """(S, lists) seats in the 20 circles of the mainland, the Azores and Madeira."""
-        shares = blend_swing(national, self.last_national, self.last_district)
-        shares = add_sqrt_noise(shares, self.noise, np.random.default_rng(0))
+        """(S, lists) seats in those 20 circles."""
+        shares = self.shares(national)
         if lists is not None:
             shares = np.stack([shares[:, :, m].sum(-1) for m in lists], axis=-1)
         return seats_from_district_shares(shares, self.district_seats).sum(1)
@@ -223,6 +234,49 @@ def joint_lists(seats: Seats) -> List[dict]:
                 "first_together": first_place(together).get(name, 0.0),
                 "majority_together": round(float((together[name] >= 116).mean()), 4),
                 "seats": mean_seats(together),
+            }
+        )
+    return out
+
+
+def outside(seats: Seats, parties: Sequence[tuple] = OUTSIDE) -> List[dict]:
+    """How often each party the model leaves out would win its seats again if it kept its share of the
+    last election, or part of it, and which parties would have one seat fewer."""
+    out = []
+    for party, circle in parties:
+        k = seats.circles.index(circle)
+        size = [seats.district_seats[k]]
+        before = _last_share(party, circle, seats)
+        shares = seats.shares(seats.national)[:, [k], :]
+        without = seats_from_district_shares(shares, size)[:, 0]
+        keeps = []
+        for part in KEPT:
+            mean = part * before
+            spread = np.sqrt(mean) * seats.noise
+            own = mean + spread * np.random.default_rng(1).standard_normal(len(shares))
+            own = np.clip(own, 1e-6, 0.95)[:, None, None]
+            together = np.concatenate([shares * (1 - own), own], axis=2)
+            won = seats_from_district_shares(together, size)[:, 0]
+            lost = (without - won[:, :-1]).mean(0)
+            keeps.append(
+                {
+                    "part": part,
+                    "wins": round(float((won[:, -1] > 0).mean()), 4),
+                    "from": {
+                        p: round(float(x), 3)
+                        for p, x in zip(seats.parties, lost)
+                        if x >= 0.0005
+                    },
+                }
+            )
+        out.append(
+            {
+                "party": party,
+                "circle": circle,
+                "year": seats.last.year,
+                "of": size[0],
+                "share": round(100 * before, 1),
+                "keeps": keeps,
             }
         )
     return out
@@ -449,12 +503,27 @@ def build(run_dir: str, previous: str = GOVERNMENTS[-1][2]) -> dict:
         "lists": joint_lists(seats),
         "polls": poll_log(estimates),
         "firms": firm_checks(estimates, seats, previous),
+        "outside": outside(seats),
         "governments": governments(estimates.polls, run["last_poll"]),
         "distance": distance(estimates.polls),
     }
 
 
 # ----------------------------------------------------------------------------------------
+
+
+def _last_share(party: str, circle: str, seats: Seats) -> float:
+    """The party's share in its circle at the last election, among itself and the model's parties."""
+    from src.data.flexible_loaders import load_election_results_flexible
+
+    with contextlib.redirect_stdout(io.StringIO()):
+        results = load_election_results_flexible(
+            [str(seats.last.date())],
+            [*seats.parties, party],
+            aggregation_level="district",
+        )
+    votes = results.set_index("Circulo").loc[circle, [*seats.parties, party]]
+    return float(votes[party] / votes.sum())
 
 
 def _latent_shares(run_dir: str) -> np.ndarray:

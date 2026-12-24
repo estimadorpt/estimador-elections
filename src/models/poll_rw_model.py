@@ -79,6 +79,12 @@ class RWConfig:
     # growing party is under-polled and a shrinking one over-polled, whichever party it is.
     # Normal(0, momentum_bias_sd) prior on beta; 0 = off.
     momentum_bias_sd: float = 0.0
+    # The firms a party's leans are measured against (24 Dec 2026). "all": every firm's lean for the
+    # party adds up to zero, those that never asked about it included. "measured": only the firms
+    # that ever reported it. It matters where polls missed in one direction and part of the archive
+    # is older than the party: three firms last seen before Chega existed can soak up the lean that
+    # the others share. See docs/house_reference_2026-12-24.md. Off ("all") until the owner decides.
+    house_reference: str = "all"
 
 
 @dataclass
@@ -213,6 +219,29 @@ def momentum_weights(data: RWData) -> np.ndarray:
     return both.astype(float)
 
 
+def measured_by(data: RWData) -> np.ndarray:
+    """(J, P) bool: the firms that ever reported each party."""
+    reported = data.poll_reported if data.poll_reported is not None else data.exists[data.poll_t]
+    out = np.zeros((len(data.pollsters), len(data.parties)), bool)
+    np.logical_or.at(out, data.poll_pollster, reported)
+    return out
+
+
+def lean_basis(counted: np.ndarray) -> np.ndarray:
+    """(J*P, K) orthonormal basis of the leans whose sum is zero over the parties for each firm, and
+    over the `counted` firms for each party. K independent standard normals on it are the leans'
+    prior; with every firm counted that is the zero-sum normal over both axes."""
+    J, P = counted.shape
+    cells = np.arange(J * P).reshape(J, P)
+    rules = np.zeros((J + P, J * P))
+    for j in range(J):
+        rules[j, cells[j]] = 1.0
+    for p in range(P):
+        rules[J + p, cells[counted[:, p], p]] = 1.0
+    _, size, rows = np.linalg.svd(rules)
+    return rows[int((size > 1e-9).sum()) :].T
+
+
 def build_rw_model(data: RWData, cfg: RWConfig = RWConfig()) -> pm.Model:
     T, P = data.exists.shape
     J = len(data.pollsters)
@@ -246,7 +275,14 @@ def build_rw_model(data: RWData, cfg: RWConfig = RWConfig()) -> pm.Model:
 
         # house effects: zero-sum over pollsters and over parties
         sigma_house = pm.HalfNormal("sigma_house", sigma=cfg.house_sd_prior, dims="parties")
-        house_raw = pm.ZeroSumNormal("house_raw", sigma=1.0, dims=("pollsters", "parties"), n_zerosum_axes=2)
+        if cfg.house_reference == "all":
+            house_raw = pm.ZeroSumNormal("house_raw", sigma=1.0, dims=("pollsters", "parties"), n_zerosum_axes=2)
+        elif cfg.house_reference == "measured":
+            basis = lean_basis(measured_by(data))
+            free = pm.Normal("house_free", 0.0, 1.0, shape=basis.shape[1])
+            house_raw = pt.dot(basis, free).reshape((J, P))
+        else:
+            raise ValueError(f"unknown house_reference {cfg.house_reference!r}")
         house = pm.Deterministic("house", house_raw * sigma_house[None, :], dims=("pollsters", "parties"))
         house_polls = house[data.poll_pollster]
         if cfg.house_drift_sd_prior > 0:

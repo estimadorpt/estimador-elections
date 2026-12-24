@@ -159,6 +159,7 @@ def run(
     seat_samples: int = 2000,
     full_trace: bool = False,
     kalman: bool = False,
+    house_reference: str = "all",
 ) -> dict:
     import xarray as xr
 
@@ -180,7 +181,7 @@ def run(
     horizon = int((target_ts - last_poll).days)
     tau = tau_for_horizon(horizon) if polling_error_sd is None else float(polling_error_sd)
 
-    cfg = RWConfig(**BIAS_FORMS[bias])
+    cfg = RWConfig(**BIAS_FORMS[bias], house_reference=house_reference)
     data = prepare_rw_data(polls, ds.results_national, target_ts, ds.historical_election_dates, PARTIES, cfg)
     if kalman:  # the weekly path integrated out (src/models/poll_rw_kalman.py): no eta or z_rw
         from src.models.poll_rw_kalman import fit_rw_kalman
@@ -282,9 +283,18 @@ def main(argv=None) -> None:
     ap.add_argument("--seed", type=int, default=20261123)
     ap.add_argument("--full-trace", action="store_true", help="save every variable in trace.zarr (about 1 GB at 4 x 2000)")
     ap.add_argument("--kalman", action="store_true", help="integrate the weekly path out with a Kalman filter (Gaussian polls)")
+    ap.add_argument(
+        "--house-reference",
+        choices=("all", "measured"),
+        default="all",
+        help="firms a party's leans add up to zero over: every firm (default) or those that ever reported it",
+    )
     a = ap.parse_args(argv)
     out = a.out or default_out(a.target, a.as_of)
-    run(out, a.target, a.as_of, a.bias, a.polling_error_sd, a.draws, a.tune, a.chains, a.seed, full_trace=a.full_trace, kalman=a.kalman)
+    run(
+        out, a.target, a.as_of, a.bias, a.polling_error_sd, a.draws, a.tune, a.chains, a.seed,
+        full_trace=a.full_trace, kalman=a.kalman, house_reference=a.house_reference,
+    )
 
 
 if __name__ == "__main__":

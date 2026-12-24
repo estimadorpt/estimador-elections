@@ -19,6 +19,7 @@ from src.nowcast_context import (
     first_place,
     governments,
     joint_lists,
+    outside,
     past_misses,
     poll_log,
     shifted,
@@ -163,6 +164,16 @@ def test_one_list_never_gets_fewer_seats_than_its_parties_apart(run_dir):
         assert sum(row["seats"].values()) == pytest.approx(230, abs=0.05)
 
 
+def test_the_seat_of_a_party_the_polls_leave_out(run_dir):
+    (jpp,) = outside(Seats(run_dir))
+    assert (jpp["party"], jpp["circle"], jpp["year"]) == ("JPP", "Madeira", 2025)
+    assert jpp["of"] == 6 and jpp["share"] == 12.9  # 17,115 of the nine lists' 132,788
+    whole, part, half = jpp["keeps"]
+    assert whole["wins"] >= part["wins"] >= half["wins"]
+    for kept in jpp["keeps"]:  # a seat won is a seat somebody else no longer has
+        assert sum(kept["from"].values()) == pytest.approx(kept["wins"], abs=0.02)
+
+
 def test_shifted_shares_stay_shares():
     moved = shifted(np.array([[0.5, 0.49, 0.01]]), np.array([0.03, 0.0, -0.03]))
     assert moved.sum() == pytest.approx(1) and (moved > 0).all() and moved[0, 0] > 0.5
@@ -279,5 +290,6 @@ def test_the_estimate_never_waits_for_these_blocks(monkeypatch, capsys):
         raise ContextError("not the same polls")
 
     monkeypatch.setattr(module, "build", broken)
-    assert export.context("anywhere", RESULT) is None
+    made = export.beside("context.json", lambda: export.context("anywhere", RESULT))
+    assert made is None
     assert "not the same polls" in capsys.readouterr().err
