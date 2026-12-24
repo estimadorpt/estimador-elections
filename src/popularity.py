@@ -19,8 +19,12 @@ The sizes (the steps, the leans, the noise) and the slopes are the ones that mak
 
 "Governments" are told apart by their Prime Minister. The question about the Prime Minister alone is
 not used: for ten years one firm asked it, so its level then cannot be told from that firm's own way of
-asking. The election model does not read any of this, and nothing here is published by itself: the
-site shows the page only when the file is there, and the owner decides that.
+asking. The election model does not read any of this.
+
+The file is what estimador.pt/eleicoes/popularidade draws, on the site since the owner's yes of 24
+December 2026. The daily job does not write it: after a new release of ratings, run the command above
+with `--out ../estimador-web/public/data/elections/popularity.json` and commit the file there. The
+released ratings themselves stay in estimador-data's ignored `data/`.
 """
 
 from __future__ import annotations
@@ -308,13 +312,8 @@ def office(ratings: pd.DataFrame, terms: Sequence[tuple]) -> dict:
             for r in counted.itertuples()
         ],
         "firms": [
-            {
-                "firm": r.firm,
-                "ratings": int((counted["firm"] == r.firm).sum()),
-                "lean": round(float(r.lean), 1),
-                "slope": round(float(r.slope), 2),
-            }
-            for r in fitted.firms.itertuples()
+            {"firm": firm, "ratings": int((counted["firm"] == firm).sum())}
+            for firm in fitted.firms["firm"]
         ],
     }
 
