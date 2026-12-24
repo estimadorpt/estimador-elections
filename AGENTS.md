@@ -118,6 +118,11 @@ poll changed, JPP's seat in Madeira, governments at the same month) and every es
 `history.csv`; `--rebuild` makes them again from estimador-web's git log). A failure there prints a note and never holds the
 estimate back.
 
+**How governments, Presidents and leaders are rated** (`src/popularity.py`): one level a month since 2009 from
+every firm's ratings in the released ERC set, each firm with a lean and a slope of its own (some pull every rating
+towards the middle, so a plain average misleads). The election model does not read it. Its output is private until the
+owner says it goes on the site: never commit it, nor a figure from it.
+
 **Vote transfers** (`src/vote_transfers/`, `docs/vote_transfers.md`): one table from every survey, the
 official totals and a correction for switchers who forget, for "2025 to now", for past pairs, by
 município and on election night. Its survey tables are unpublished ERC breakdowns: they stay in
