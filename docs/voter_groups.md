@@ -46,8 +46,9 @@ order among graduates; PS ahead of Chega among women and behind it among men.
 
 ## Files that are not here
 
-The survey (ICS, non-commercial) and the exit poll's table (the pollster's deposit with ERC) stay out of this repository,
-and so does the finished table until its publication is agreed.
+The survey (ICS, non-commercial) and the exit poll's table (the pollster's deposit with ERC) stay out of this repository.
+The finished table is on the site since the owner agreed to it (24 December 2026): estimador-web,
+`public/data/elections/parliamentary-2025/simulator-groups.json`.
 
 ```bash
 python -m src.voter_groups --survey EEP_2002-2024.dta --exit-poll groups.csv --out simulator-groups.json

@@ -333,6 +333,7 @@ def build(run_dir: str, code_dir: str = ".", fit_code: Optional[str] = None) -> 
             "export_code": _git_head(code_dir),
             "model": run.get("model"),
             "bias_form": run.get("bias_form"),
+            "house_reference": (run.get("cfg") or {}).get("house_reference", "all"),
             "as_of": run.get("as_of"),
             "last_poll": run.get("last_poll"),
             "target": run.get("target"),

@@ -83,6 +83,8 @@ def entry(nowcast: dict, draws: list[dict]) -> dict:
         "last_poll": run["last_poll"],
         "polls": run["polls_since_previous"],
         "run": run["id"],
+        # which firms the leans were measured against: the page says from which date it changed
+        "house_reference": run.get("house_reference", "all"),
         "parties": {
             row["party"]: {
                 "seats": [

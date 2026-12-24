@@ -290,6 +290,7 @@ class Estimates:
 
     def __init__(self, run_dir: str, run: dict) -> None:
         self.variances = Variances.of_run(run_dir)
+        self.reference = (run.get("cfg") or {}).get("house_reference", "all")
         with _poll_file(os.path.join(run_dir, "input_polls.csv")):
             self.data = make_dataset(_placeholder(), pd.Timestamp(run["as_of"]))
         polls = self.data.polls_train.copy()
@@ -320,10 +321,8 @@ class Estimates:
             RWConfig(bias_sd_prior=1e-3),
         )
 
-    def __call__(
-        self, keep: Optional[np.ndarray] = None, reference: str = "all"
-    ) -> np.ndarray:
-        return national_shares(self.prepared(keep), self.variances, reference)
+    def __call__(self, keep: Optional[np.ndarray] = None) -> np.ndarray:
+        return national_shares(self.prepared(keep), self.variances, self.reference)
 
 
 def poll_log(estimates: Estimates, shown: int = POLLS_SHOWN) -> List[dict]:
@@ -350,8 +349,7 @@ def poll_log(estimates: Estimates, shown: int = POLLS_SHOWN) -> List[dict]:
 
 
 def firm_checks(estimates: Estimates, seats: Seats, previous: str) -> dict:
-    """The estimate without each firm's polls since the last election, and with the other way of
-    measuring the firms' leans."""
+    """The estimate with every firm, and without each firm's polls since the last election."""
     polls = estimates.polls
     recent = polls["date"] > pd.Timestamp(previous)
     full = estimates()
@@ -374,15 +372,7 @@ def firm_checks(estimates: Estimates, seats: Seats, previous: str) -> dict:
             }
         )
     firms.sort(key=lambda r: (-r["polls"], r["pollster"]))
-    asked = polls.groupby("pollster")[list(BIG)].max()
-    return {
-        "all": row(full),
-        "without": firms,
-        "measured": {
-            **row(estimates(reference="measured")),
-            "never_asked_chega": sorted(str(p) for p in asked.index[asked["CH"] == 0]),
-        },
-    }
+    return {"all": row(full), "without": firms}
 
 
 def governments(

@@ -83,7 +83,8 @@ class RWConfig:
     # party adds up to zero, those that never asked about it included. "measured": only the firms
     # that ever reported it. It matters where polls missed in one direction and part of the archive
     # is older than the party: three firms last seen before Chega existed can soak up the lean that
-    # the others share. See docs/house_reference_2026-12-24.md. Off ("all") until the owner decides.
+    # the others share. See docs/house_reference_2026-12-24.md. The backtests ran "all"; the live
+    # estimate runs "measured" since 24 Dec 2026 (forecast_rw.HOUSE_REFERENCE).
     house_reference: str = "all"
 
 

@@ -59,7 +59,7 @@ PRESIDENTS = (
     ("Marcelo Rebelo de Sousa", None, "2016-03-09", "2026-03-09"),
     ("António José Seguro", None, "2026-03-09", None),
 )
-# Who leads each party now. CDS runs with PSD in AD, so its leader stands under his own party.
+# Who leads each party now. CDS runs with PSD in AD, so its leader stands under CDS.
 LEADERS = {
     "José Luís Carneiro": "PS",
     "André Ventura": "CH",

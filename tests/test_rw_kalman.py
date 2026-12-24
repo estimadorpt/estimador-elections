@@ -92,3 +92,22 @@ def test_events_mask_unreported_parties_and_end_at_the_target():
     assert ev["kind"][-1] == 2 and not ev["m"][-1].any()  # a step-only event closes at the target
     # every random-walk week is counted once
     np.testing.assert_allclose(ev["steps"].sum(0), data.exists[1:].sum(0))
+
+
+def test_leans_measured_only_against_the_firms_that_reported_the_party():
+    jax = pytest.importorskip("jax")
+    handlers = pytest.importorskip("numpyro.handlers")
+    from src.models.poll_rw_kalman import build_events, numpyro_model
+    from src.models.poll_rw_model import lean_basis, measured_by
+
+    data = _toy()
+    asked = measured_by(data)
+    asked[data.pollsters.index("A"), PARTIES.index("CH")] = False  # as if A had never asked about Chega
+    model = handlers.trace(handlers.seed(numpyro_model, jax.random.PRNGKey(0)))
+    drawn = model.get_trace(
+        build_events(data), len(data.pollsters), len(data.cycles), len(PARTIES), RWConfig(), lean_basis(asked)
+    )
+    leans = np.asarray(drawn["house"]["value"]) / np.asarray(drawn["sigma_house"]["value"])
+    np.testing.assert_allclose(leans.sum(axis=1), 0.0, atol=1e-5)
+    np.testing.assert_allclose((leans * asked).sum(axis=0), 0.0, atol=1e-5)
+    assert abs(leans[:, PARTIES.index("CH")].sum()) > 1e-3

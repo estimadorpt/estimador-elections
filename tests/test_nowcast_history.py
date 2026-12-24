@@ -23,7 +23,7 @@ from src.nowcast_history import (
 SHARES = {"PS": 0.4011, "CH": 0.3512, "AD": 0.2477}
 
 
-def _nowcast(date: str, shares=SHARES) -> dict:
+def _nowcast(date: str, shares=SHARES, rule: str = "") -> dict:
     national = [
         {"party": p, "mean": v, "lo90": v - 0.05, "hi90": v + 0.05}
         for p, v in shares.items()
@@ -34,6 +34,7 @@ def _nowcast(date: str, shares=SHARES) -> dict:
             "as_of": date,
             "last_poll": date,
             "polls_since_previous": 12,
+            **({"house_reference": rule} if rule else {}),
         },
         "national": national,
     }
@@ -158,3 +159,11 @@ def test_the_csv_has_a_line_per_date_and_party(tmp_path):
         )
         == 4
     )
+
+
+def test_an_estimate_says_which_firms_its_leans_were_measured_against():
+    before, after = _nowcast("2026-12-22"), _nowcast("2027-01-08", rule="measured")
+    assert (
+        entry(before, _draws())["house_reference"] == "all"
+    )  # written before the choice existed
+    assert entry(after, _draws())["house_reference"] == "measured"

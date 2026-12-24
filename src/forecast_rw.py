@@ -50,6 +50,11 @@ RW_NOBIAS_TAU = {7: 0.14, 28: 0.15, 56: 0.19}
 # no target date is given.
 PLACEHOLDER_ELECTION = "2029-10-07"
 
+# The firms a party's leans add up to zero over: those that ever reported it. The owner's choice of
+# 24 December 2026 (docs/house_reference_2026-12-24.md); RWConfig keeps "all", the form the
+# backtests ran, and the two miss past elections by the same amount.
+HOUSE_REFERENCE = "measured"
+
 BIAS_FORMS = {
     "none": {"bias_sd_prior": 1e-3},
     "per_cycle": {},
@@ -159,7 +164,7 @@ def run(
     seat_samples: int = 2000,
     full_trace: bool = False,
     kalman: bool = False,
-    house_reference: str = "all",
+    house_reference: str = HOUSE_REFERENCE,
 ) -> dict:
     import xarray as xr
 
@@ -286,8 +291,8 @@ def main(argv=None) -> None:
     ap.add_argument(
         "--house-reference",
         choices=("all", "measured"),
-        default="all",
-        help="firms a party's leans add up to zero over: every firm (default) or those that ever reported it",
+        default=HOUSE_REFERENCE,
+        help="firms a party's leans add up to zero over: those that ever reported it (default) or every firm",
     )
     a = ap.parse_args(argv)
     out = a.out or default_out(a.target, a.as_of)
