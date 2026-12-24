@@ -302,7 +302,7 @@ def main(argv: Optional[list] = None) -> None:
         with open(os.path.join(folder, "nowcast.json"), encoding="utf-8") as f:
             run = json.load(f)["run"]
         out = estimate(*votes_on_the_website(a.web))
-        out = {"run": run["id"], "last_poll": run["last_poll"], **out}
+        out = {"run": {k: run[k] for k in ("id", "as_of", "last_poll")}, **out}
         with open(os.path.join(folder, FILE), "w", encoding="utf-8") as f:
             json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
         print(json.dumps(out["firsts"]), f"{time.time() - start:.0f} s")

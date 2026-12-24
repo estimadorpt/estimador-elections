@@ -4,11 +4,13 @@ parishes in 2025, who lives there and how that shows in the vote.
     python -m src.election_night.municipality_files --web ../estimador-web
 
 Writes `public/data/elections/municipalities/index.json` (names, addresses, the country's results) and
-one file a municipality. They only change after an election or a census, so nothing here belongs to
-the daily job; today's estimate is municipalities.py's.
+one file a municipality, named by its address on the site (`viana-do-castelo.json`). They only change
+after an election or a census, so nothing here belongs to the daily job; today's estimate is
+municipalities.py's.
 
 Shares are of all votes cast, blank and null included, as in the official results. PSD and CDS are
-added up as AD in the elections where they stood apart.
+added up as AD in the elections where they stood apart; who came first is read from the lists as they
+stood, so the PS won in 2009 although PSD and CDS add up to more.
 """
 
 from __future__ import annotations
@@ -26,11 +28,13 @@ import pandas as pd
 
 from .municipalities import SHOWN_OTHER, other_lists, tenths
 from .parishes import (
+    _COLUMN,
+    _NOT_LISTS,
     CATEGORIES,
     DISTRICTS,
     ELECTIONS,
     INPUTS,
-    PARTIES,
+    _lists,
     district_of,
     results,
     traits,
@@ -40,6 +44,7 @@ FOLDER = "public/data/elections/municipalities"
 LAST = max(ELECTIONS)
 PROFILE = ["AD", "PS", "CH", "IL", "L", "CDU"]  # the parties compared with the census
 ALIKE = 3  # municipalities shown as the most similar
+COALITION_BY_REGION = (2015, 2024, 2025)  # PSD and CDS stood together, under two names
 
 
 def slug(name: str) -> str:
@@ -71,6 +76,24 @@ def addresses(name: Dict[str, str]) -> Dict[str, str]:
 def by_municipality(year: int) -> pd.DataFrame:
     d = results(year)[CATEGORIES + ["registered"]]
     return d.groupby(d.index.str[:4]).sum()
+
+
+def came_first(year: int, digits: int = 4) -> pd.Series:
+    """The list with most votes in each municipality (parish, with six digits; "" for the country): one
+    of the eight parties, or another list by its own name. Lists are taken as they stood, before PSD
+    and CDS are added up."""
+    d = _lists(year)
+    names = [c for c in d.columns if c not in _NOT_LISTS]
+    v = d[names].apply(pd.to_numeric, errors="coerce").fillna(0)
+    v = v.groupby(d.index.str[:digits]).sum()
+    v.loc[""] = v.sum()
+    if (
+        year in COALITION_BY_REGION
+    ):  # one coalition, under another name in some districts
+        kin = [c for c in names if _COLUMN.get(c.upper().replace(" ", "")) == "AD"]
+        v.loc["", "AD"] = v.loc["", kin].sum()
+    top = v.idxmax(axis=1)
+    return top.map(lambda c: _COLUMN.get(c.upper().replace(" ", ""), c))
 
 
 def like_its_people(folds: int = 5) -> pd.DataFrame:
@@ -129,11 +152,12 @@ def build(web: str) -> Dict[str, dict]:
     name = names(web)
     address = addresses(name)
     past = {y: by_municipality(y) for y in ELECTIONS}
+    winner = {y: came_first(y) for y in ELECTIONS}
     adults = pd.read_csv(
         os.path.join(INPUTS, "adult_citizens.csv"), dtype={"code": str}
     ).set_index("code")
     other, gap, near = other_lists(LAST), like_its_people(), alike()
-    parish = results(LAST)
+    parish, ahead = results(LAST), came_first(LAST, 6)
     files = {
         "index.json": {
             "schema": 1,
@@ -145,6 +169,7 @@ def build(web: str) -> Dict[str, dict]:
                 str(y): tenths(d[CATEGORIES].sum() / d[CATEGORIES].values.sum())
                 for y, d in past.items()
             },
+            "first": {str(y): w[""] for y, w in winner.items()},
             "places": [
                 [c, name[c], address[c], DISTRICTS[district_of(c)]]
                 for c in sorted(name)
@@ -158,6 +183,7 @@ def build(web: str) -> Dict[str, dict]:
             history[str(y)] = {
                 "votes": int(v.sum()),
                 "roll": int(d.registered[c]),
+                "first": winner[y][c],
                 "share": tenths(v / v.sum()),
             }
         here = parish[parish.index.str[:4] == c]
@@ -166,6 +192,8 @@ def build(web: str) -> Dict[str, dict]:
         out = {
             "schema": 1,
             "code": c,
+            "name": name[c],
+            "district": DISTRICTS[district_of(c)],
             "history": history,
             "parishes": [
                 [
@@ -173,6 +201,7 @@ def build(web: str) -> Dict[str, dict]:
                     r["name"],
                     int(cast[i]),
                     tenths(r[CATEGORIES].astype(float) / cast[i]),
+                    ahead[i],
                 ]
                 for i, r in here.loc[cast.sort_values(ascending=False).index].iterrows()
             ],
@@ -181,7 +210,7 @@ def build(web: str) -> Dict[str, dict]:
                 "residents": round(float(now[CATEGORIES].sum() / living), 3),
                 "extra": round(float(now.registered / living - 1), 3),
             },
-            "alike": near[c],
+            "alike": [[name[i], address[i]] for i in near[c]],
             "beyond_people": {p: int(round(1000 * gap.loc[c, p])) for p in PROFILE},
         }
         if other.share[c] >= SHOWN_OTHER:
@@ -189,7 +218,7 @@ def build(web: str) -> Dict[str, dict]:
                 "name": other["name"][c],
                 "share": int(round(1000 * other.share[c])),
             }
-        files[f"{c}.json"] = out
+        files[f"{address[c]}.json"] = out
     return files
 
 

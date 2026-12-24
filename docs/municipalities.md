@@ -66,7 +66,9 @@ most.
 
 - `legislative-nowcast/municipalities.json`: today's estimate, written by the daily job with the rest
   (`src/export_nowcast_web.py`), or by hand with `python -m src.election_night.municipalities --web …`.
-- `municipalities/<code>.json` and `index.json`: results since 2009, the parishes in 2025, turnout over
-  the roll and over the adult citizens who live there, the municipalities with the most similar
-  inhabitants, and how far the vote is from what the inhabitants suggest. Written by
-  `python -m src.election_night.municipality_files --web …` after an election or a census.
+- `municipalities/<address>.json` (`viana-do-castelo.json`) and `index.json`: results since 2009 and the
+  list that came first each time, the parishes in 2025, turnout over the roll and over the adult
+  citizens who live there, the municipalities with the most similar inhabitants, and how far the vote
+  is from what the inhabitants suggest. Written by `python -m src.election_night.municipality_files
+  --web …` after an election or a census. Shares add the PSD and the CDS as AD in every year; who came
+  first is read from the lists as they stood (in 2009 the PS won with the two apart).
