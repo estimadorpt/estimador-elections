@@ -50,6 +50,11 @@ RW_NOBIAS_TAU = {7: 0.14, 28: 0.15, 56: 0.19}
 # no target date is given.
 PLACEHOLDER_ELECTION = "2029-10-07"
 
+# The firms a party's leans add up to zero over: those that ever reported it. The owner's choice of
+# 24 December 2026 (docs/house_reference_2026-12-24.md); RWConfig keeps "all", the form the
+# backtests ran, and the two miss past elections by the same amount.
+HOUSE_REFERENCE = "measured"
+
 BIAS_FORMS = {
     "none": {"bias_sd_prior": 1e-3},
     "per_cycle": {},
@@ -159,6 +164,7 @@ def run(
     seat_samples: int = 2000,
     full_trace: bool = False,
     kalman: bool = False,
+    house_reference: str = HOUSE_REFERENCE,
 ) -> dict:
     import xarray as xr
 
@@ -180,7 +186,7 @@ def run(
     horizon = int((target_ts - last_poll).days)
     tau = tau_for_horizon(horizon) if polling_error_sd is None else float(polling_error_sd)
 
-    cfg = RWConfig(**BIAS_FORMS[bias])
+    cfg = RWConfig(**BIAS_FORMS[bias], house_reference=house_reference)
     data = prepare_rw_data(polls, ds.results_national, target_ts, ds.historical_election_dates, PARTIES, cfg)
     if kalman:  # the weekly path integrated out (src/models/poll_rw_kalman.py): no eta or z_rw
         from src.models.poll_rw_kalman import fit_rw_kalman
@@ -282,9 +288,18 @@ def main(argv=None) -> None:
     ap.add_argument("--seed", type=int, default=20261123)
     ap.add_argument("--full-trace", action="store_true", help="save every variable in trace.zarr (about 1 GB at 4 x 2000)")
     ap.add_argument("--kalman", action="store_true", help="integrate the weekly path out with a Kalman filter (Gaussian polls)")
+    ap.add_argument(
+        "--house-reference",
+        choices=("all", "measured"),
+        default=HOUSE_REFERENCE,
+        help="firms a party's leans add up to zero over: those that ever reported it (default) or every firm",
+    )
     a = ap.parse_args(argv)
     out = a.out or default_out(a.target, a.as_of)
-    run(out, a.target, a.as_of, a.bias, a.polling_error_sd, a.draws, a.tune, a.chains, a.seed, full_trace=a.full_trace, kalman=a.kalman)
+    run(
+        out, a.target, a.as_of, a.bias, a.polling_error_sd, a.draws, a.tune, a.chains, a.seed,
+        full_trace=a.full_trace, kalman=a.kalman, house_reference=a.house_reference,
+    )
 
 
 if __name__ == "__main__":

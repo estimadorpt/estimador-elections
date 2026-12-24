@@ -68,6 +68,40 @@ def test_rw_architecture_options_build_and_centre():
     assert pm.draw(model["pollster_concentration"], random_seed=1).shape == (len(data.pollsters),)
 
 
+def test_leans_measured_against_every_firm_are_the_zero_sum_normal():
+    from src.models.poll_rw_model import lean_basis
+
+    def centre(n):
+        return np.eye(n) - 1.0 / n
+
+    basis = lean_basis(np.ones((5, 4), bool))
+    np.testing.assert_allclose(basis @ basis.T, np.kron(centre(5), centre(4)), atol=1e-9)
+
+
+def test_leans_measured_only_against_the_firms_that_reported_the_party():
+    import pymc as pm
+
+    # Firm "old" stopped before Chega existed; A and B went on to report it.
+    old = pd.DataFrame(
+        [dict(date=d, pollster="old", PS=350, CH=0, IL=0, BE=80, CDU=60, PAN=30, L=0, AD=300)
+         for d in pd.date_range("2019-01-08", "2019-04-01", freq="28D")]
+    )
+    data = prepare_rw_data(pd.concat([_toy_polls(), old]), _toy_results(), "2020-03-01", ["2019-10-06"], PARTIES, RWConfig())
+    ch, asked = PARTIES.index("CH"), [data.pollsters.index(f) for f in ("A", "B")]
+    seen = {}
+    for reference in ("all", "measured"):
+        model = build_rw_model(data, RWConfig(house_reference=reference))
+        assert np.isfinite(model.compile_logp()(model.initial_point()))
+        raw = pm.draw(model["house"] / model["sigma_house"][None, :], random_seed=1)
+        np.testing.assert_allclose(raw.sum(axis=1), 0.0, atol=1e-9)  # each firm's leans, over the parties
+        seen[reference] = raw
+    np.testing.assert_allclose(seen["all"].sum(axis=0), 0.0, atol=1e-9)
+    np.testing.assert_allclose(seen["measured"][asked, ch].sum(), 0.0, atol=1e-9)
+    assert abs(seen["measured"][:, ch].sum()) > 1e-3  # the firm that never asked about Chega no longer counts
+    with pytest.raises(ValueError):
+        build_rw_model(data, RWConfig(house_reference="some"))
+
+
 @pytest.mark.optional
 def test_backtest_dataset_has_no_future_information():
     from src.evaluation.backtest import make_dataset

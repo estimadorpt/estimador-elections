@@ -1,6 +1,6 @@
 """The seat simulator's data file (src/simulator_export.py)."""
 
-from src.simulator_export import build, dhondt
+from src.simulator_export import OTHERS, build, dhondt, parish_lists, small_lists
 
 
 def test_dhondt_names_the_next_list_and_its_margin():
@@ -31,3 +31,19 @@ def test_build_reproduces_the_2025_parliament_and_its_closest_last_seat():
     assert santarem["lastSeat"] == {"list": "AD", "runnerUp": {"list": "PS", "votes": 492}}
     for year in ("2022", "2024"):
         assert abs(sum(data["presets"][year].values()) - 1) < 1e-9
+
+
+def test_the_small_lists_add_up_to_the_other_lists_and_adn_is_the_largest():
+    for year in (2022, 2024, 2025):
+        assert sum(small_lists(year).values()) == int(parish_lists(year)[OTHERS].sum())
+    small = small_lists(2025)
+    assert list(small)[0] == "ADN" and small["ADN"] == 78914
+    assert "AD" not in small and "JPP" not in small
+
+
+def test_the_registered_voters_give_the_official_seat_map():
+    data = build()  # raises if they do not
+    domestic = [c for c in data["circles"] if not c["fixed"]]
+    won, _ = dhondt({c["name"]: c["registered"] for c in domestic}, 226, [c["name"] for c in domestic])
+    assert won == {c["name"]: c["seats"] for c in domestic}
+    assert all("registered" not in c for c in data["circles"] if c["fixed"])

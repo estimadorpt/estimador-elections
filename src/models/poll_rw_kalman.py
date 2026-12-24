@@ -28,7 +28,7 @@ from typing import Dict, Optional
 
 import numpy as np
 
-from src.models.poll_rw_model import RWConfig, RWData
+from src.models.poll_rw_model import RWConfig, RWData, lean_basis, measured_by
 
 REF_PARTY = "AD"
 
@@ -143,13 +143,17 @@ def kalman_filter(ev, sigma_rw, house, conc, bias=None):
     return ll, x, Pm
 
 
-def numpyro_model(ev, n_pollsters, n_cycles, n_parties, cfg: RWConfig):
+def numpyro_model(ev, n_pollsters, n_cycles, n_parties, cfg: RWConfig, basis=None):
     import numpyro
     import numpyro.distributions as dist
 
     sigma_rw = numpyro.sample("sigma_rw", dist.HalfNormal(cfg.innovation_sd_prior).expand([n_parties]).to_event(1))
     sigma_house = numpyro.sample("sigma_house", dist.HalfNormal(cfg.house_sd_prior).expand([n_parties]).to_event(1))
-    house_raw = numpyro.sample("house_raw", dist.ZeroSumNormal(1.0, event_shape=(n_pollsters, n_parties)))
+    if basis is None:
+        house_raw = numpyro.sample("house_raw", dist.ZeroSumNormal(1.0, event_shape=(n_pollsters, n_parties)))
+    else:  # house_reference "measured": the leans the basis spans (poll_rw_model.lean_basis)
+        free = numpyro.sample("house_free", dist.Normal(0.0, 1.0).expand([basis.shape[1]]).to_event(1))
+        house_raw = (basis @ free).reshape(n_pollsters, n_parties)
     house = numpyro.deterministic("house", house_raw * sigma_house[None, :])
     a, b = cfg.poll_concentration_prior
     conc = numpyro.sample("concentration_polls", dist.Gamma(a, b))
@@ -171,7 +175,12 @@ def numpyro_model(ev, n_pollsters, n_cycles, n_parties, cfg: RWConfig):
 
 def fit_rw_kalman(data: RWData, cfg: RWConfig, draws: int, tune: int, chains: int, seed: int, target_accept: float = 0.9):
     """Sample the hyperparameters; return (idata, national share draws at the target, events)."""
-    if cfg.momentum_bias_sd > 0 or cfg.house_drift_sd_prior > 0 or cfg.pollster_concentration or cfg.bloc_swing_sd_prior > 0:
+    if (
+        cfg.momentum_bias_sd > 0
+        or cfg.house_drift_sd_prior > 0
+        or cfg.pollster_concentration
+        or cfg.bloc_swing_sd_prior > 0
+    ):
         raise NotImplementedError("rw_kf implements the random walk, house effects and industry bias only")
     import arviz as az
 
@@ -190,7 +199,8 @@ def fit_rw_kalman(data: RWData, cfg: RWConfig, draws: int, tune: int, chains: in
 
     ev = build_events(data, cfg)
     P = len(data.parties)
-    args = (ev, len(data.pollsters), len(data.cycles), P, cfg)
+    basis = None if cfg.house_reference == "all" else lean_basis(measured_by(data))
+    args = (ev, len(data.pollsters), len(data.cycles), P, cfg, basis)
     method = "parallel" if jax.local_device_count() >= chains else "vectorized"
     mcmc = MCMC(
         NUTS(numpyro_model, target_accept_prob=target_accept),

@@ -1,0 +1,841 @@
+district,sex,age,edu,residents_2021
+Aveiro,men,18-24,basic,8014.5
+Aveiro,men,18-24,secondary,14258.4
+Aveiro,men,18-24,tertiary,3524.3
+Aveiro,men,25-34,basic,11027.2
+Aveiro,men,25-34,secondary,14879.4
+Aveiro,men,25-34,tertiary,9887.7
+Aveiro,men,35-44,basic,20311.4
+Aveiro,men,35-44,secondary,13678.3
+Aveiro,men,35-44,tertiary,10272.7
+Aveiro,men,45-54,basic,31761.0
+Aveiro,men,45-54,secondary,10791.3
+Aveiro,men,45-54,tertiary,7632.5
+Aveiro,men,55-64,basic,36150.6
+Aveiro,men,55-64,secondary,7559.3
+Aveiro,men,55-64,tertiary,3981.5
+Aveiro,men,65-74,basic,32765.9
+Aveiro,men,65-74,secondary,3125.6
+Aveiro,men,65-74,tertiary,2650.8
+Aveiro,men,75+,basic,28223.3
+Aveiro,men,75+,secondary,1103.1
+Aveiro,men,75+,tertiary,1239.8
+Aveiro,women,18-24,basic,6054.0
+Aveiro,women,18-24,secondary,13330.0
+Aveiro,women,18-24,tertiary,5488.3
+Aveiro,women,25-34,basic,6735.9
+Aveiro,women,25-34,secondary,13319.1
+Aveiro,women,25-34,tertiary,15272.7
+Aveiro,women,35-44,basic,14959.1
+Aveiro,women,35-44,secondary,14507.8
+Aveiro,women,35-44,tertiary,17042.6
+Aveiro,women,45-54,basic,30101.3
+Aveiro,women,45-54,secondary,12237.3
+Aveiro,women,45-54,tertiary,12135.4
+Aveiro,women,55-64,basic,38892.9
+Aveiro,women,55-64,secondary,8009.5
+Aveiro,women,55-64,tertiary,6218.9
+Aveiro,women,65-74,basic,38429.4
+Aveiro,women,65-74,secondary,2376.8
+Aveiro,women,65-74,tertiary,3503.7
+Aveiro,women,75+,basic,42390.4
+Aveiro,women,75+,secondary,720.6
+Aveiro,women,75+,tertiary,1776.2
+Açores,men,18-24,basic,4999.2
+Açores,men,18-24,secondary,4218.9
+Açores,men,18-24,tertiary,840.8
+Açores,men,25-34,basic,6961.8
+Açores,men,25-34,secondary,5148.3
+Açores,men,25-34,tertiary,2533.5
+Açores,men,35-44,basic,10702.3
+Açores,men,35-44,secondary,4471.8
+Açores,men,35-44,tertiary,2805.7
+Açores,men,45-54,basic,12745.1
+Açores,men,45-54,secondary,2578.9
+Açores,men,45-54,tertiary,2048.1
+Açores,men,55-64,basic,12425.9
+Açores,men,55-64,secondary,1959.9
+Açores,men,55-64,tertiary,1310.9
+Açores,men,65-74,basic,8594.0
+Açores,men,65-74,secondary,877.9
+Açores,men,65-74,tertiary,827.5
+Açores,men,75+,basic,5478.5
+Açores,men,75+,secondary,283.7
+Açores,men,75+,tertiary,303.4
+Açores,women,18-24,basic,3369.6
+Açores,women,18-24,secondary,4793.1
+Açores,women,18-24,tertiary,1467.2
+Açores,women,25-34,basic,4592.2
+Açores,women,25-34,secondary,5459.1
+Açores,women,25-34,tertiary,4501.6
+Açores,women,35-44,basic,7840.8
+Açores,women,35-44,secondary,5159.3
+Açores,women,35-44,tertiary,5332.0
+Açores,women,45-54,basic,10884.5
+Açores,women,45-54,secondary,3305.5
+Açores,women,45-54,tertiary,3523.3
+Açores,women,55-64,basic,12186.2
+Açores,women,55-64,secondary,2122.6
+Açores,women,55-64,tertiary,2008.6
+Açores,women,65-74,basic,9647.7
+Açores,women,65-74,secondary,703.4
+Açores,women,65-74,tertiary,1124.0
+Açores,women,75+,basic,9801.3
+Açores,women,75+,secondary,294.6
+Açores,women,75+,tertiary,563.8
+Beja,men,18-24,basic,1845.0
+Beja,men,18-24,secondary,2453.9
+Beja,men,18-24,tertiary,464.5
+Beja,men,25-34,basic,2865.4
+Beja,men,25-34,secondary,3133.3
+Beja,men,25-34,tertiary,1320.3
+Beja,men,35-44,basic,4375.7
+Beja,men,35-44,secondary,2907.9
+Beja,men,35-44,tertiary,1368.3
+Beja,men,45-54,basic,6196.0
+Beja,men,45-54,secondary,1954.1
+Beja,men,45-54,tertiary,1089.8
+Beja,men,55-64,basic,7249.2
+Beja,men,55-64,secondary,1423.4
+Beja,men,55-64,tertiary,780.4
+Beja,men,65-74,basic,6924.1
+Beja,men,65-74,secondary,576.5
+Beja,men,65-74,tertiary,537.6
+Beja,men,75+,basic,6831.0
+Beja,men,75+,secondary,162.4
+Beja,men,75+,tertiary,188.6
+Beja,women,18-24,basic,1364.9
+Beja,women,18-24,secondary,2095.8
+Beja,women,18-24,tertiary,760.4
+Beja,women,25-34,basic,1438.7
+Beja,women,25-34,secondary,2332.4
+Beja,women,25-34,tertiary,2062.8
+Beja,women,35-44,basic,2370.2
+Beja,women,35-44,secondary,3171.8
+Beja,women,35-44,tertiary,2703.5
+Beja,women,45-54,basic,4252.2
+Beja,women,45-54,secondary,2817.7
+Beja,women,45-54,tertiary,2032.1
+Beja,women,55-64,basic,6366.1
+Beja,women,55-64,secondary,2020.0
+Beja,women,55-64,tertiary,1399.2
+Beja,women,65-74,basic,7630.2
+Beja,women,65-74,secondary,613.4
+Beja,women,65-74,tertiary,680.8
+Beja,women,75+,basic,11223.2
+Beja,women,75+,secondary,161.9
+Beja,women,75+,tertiary,254.5
+Braga,men,18-24,basic,9915.7
+Braga,men,18-24,secondary,19385.6
+Braga,men,18-24,tertiary,4982.8
+Braga,men,25-34,basic,13894.5
+Braga,men,25-34,secondary,19331.6
+Braga,men,25-34,tertiary,13349.6
+Braga,men,35-44,basic,27109.7
+Braga,men,35-44,secondary,16159.0
+Braga,men,35-44,tertiary,12419.7
+Braga,men,45-54,basic,42231.9
+Braga,men,45-54,secondary,11891.1
+Braga,men,45-54,tertiary,8158.9
+Braga,men,55-64,basic,45473.5
+Braga,men,55-64,secondary,7139.8
+Braga,men,55-64,tertiary,4268.4
+Braga,men,65-74,basic,37462.4
+Braga,men,65-74,secondary,2819.8
+Braga,men,65-74,tertiary,2596.3
+Braga,men,75+,basic,27341.5
+Braga,men,75+,secondary,937.8
+Braga,men,75+,tertiary,1062.6
+Braga,women,18-24,basic,6832.7
+Braga,women,18-24,secondary,18040.8
+Braga,women,18-24,tertiary,7835.2
+Braga,women,25-34,basic,8137.2
+Braga,women,25-34,secondary,17115.2
+Braga,women,25-34,tertiary,21181.1
+Braga,women,35-44,basic,21990.4
+Braga,women,35-44,secondary,17954.2
+Braga,women,35-44,tertiary,20100.1
+Braga,women,45-54,basic,41719.3
+Braga,women,45-54,secondary,13964.3
+Braga,women,45-54,tertiary,12293.9
+Braga,women,55-64,basic,48945.9
+Braga,women,55-64,secondary,7427.2
+Braga,women,55-64,tertiary,6301.4
+Braga,women,65-74,basic,43499.9
+Braga,women,65-74,secondary,2049.5
+Braga,women,65-74,tertiary,3579.5
+Braga,women,75+,basic,42294.8
+Braga,women,75+,secondary,668.6
+Braga,women,75+,tertiary,1686.9
+Bragança,men,18-24,basic,1119.7
+Bragança,men,18-24,secondary,2157.2
+Bragança,men,18-24,tertiary,522.0
+Bragança,men,25-34,basic,1465.2
+Bragança,men,25-34,secondary,2063.9
+Bragança,men,25-34,tertiary,1375.6
+Bragança,men,35-44,basic,2764.8
+Bragança,men,35-44,secondary,2134.5
+Bragança,men,35-44,tertiary,1474.7
+Bragança,men,45-54,basic,4744.7
+Bragança,men,45-54,secondary,1750.2
+Bragança,men,45-54,tertiary,1098.9
+Bragança,men,55-64,basic,6919.3
+Bragança,men,55-64,secondary,1325.3
+Bragança,men,55-64,tertiary,748.7
+Bragança,men,65-74,basic,7881.3
+Bragança,men,65-74,secondary,682.1
+Bragança,men,65-74,tertiary,611.7
+Bragança,men,75+,basic,8865.7
+Bragança,men,75+,secondary,195.9
+Bragança,men,75+,tertiary,206.8
+Bragança,women,18-24,basic,897.7
+Bragança,women,18-24,secondary,1895.2
+Bragança,women,18-24,tertiary,920.5
+Bragança,women,25-34,basic,899.2
+Bragança,women,25-34,secondary,1604.9
+Bragança,women,25-34,tertiary,2346.7
+Bragança,women,35-44,basic,1681.7
+Bragança,women,35-44,secondary,2140.5
+Bragança,women,35-44,tertiary,2769.1
+Bragança,women,45-54,basic,3430.4
+Bragança,women,45-54,secondary,2144.1
+Bragança,women,45-54,tertiary,2130.0
+Bragança,women,55-64,basic,6455.8
+Bragança,women,55-64,secondary,1865.3
+Bragança,women,55-64,tertiary,1305.3
+Bragança,women,65-74,basic,8457.7
+Bragança,women,65-74,secondary,638.7
+Bragança,women,65-74,tertiary,946.8
+Bragança,women,75+,basic,12283.1
+Bragança,women,75+,secondary,152.0
+Bragança,women,75+,tertiary,387.5
+Castelo Branco,men,18-24,basic,1637.0
+Castelo Branco,men,18-24,secondary,3085.5
+Castelo Branco,men,18-24,tertiary,920.7
+Castelo Branco,men,25-34,basic,1894.0
+Castelo Branco,men,25-34,secondary,3225.7
+Castelo Branco,men,25-34,tertiary,2285.3
+Castelo Branco,men,35-44,basic,3885.4
+Castelo Branco,men,35-44,secondary,3535.5
+Castelo Branco,men,35-44,tertiary,2331.8
+Castelo Branco,men,45-54,basic,6307.2
+Castelo Branco,men,45-54,secondary,3044.8
+Castelo Branco,men,45-54,tertiary,1867.9
+Castelo Branco,men,55-64,basic,9316.1
+Castelo Branco,men,55-64,secondary,2299.6
+Castelo Branco,men,55-64,tertiary,1218.2
+Castelo Branco,men,65-74,basic,10247.3
+Castelo Branco,men,65-74,secondary,1197.5
+Castelo Branco,men,65-74,tertiary,864.5
+Castelo Branco,men,75+,basic,10893.9
+Castelo Branco,men,75+,secondary,378.8
+Castelo Branco,men,75+,tertiary,369.3
+Castelo Branco,women,18-24,basic,1260.5
+Castelo Branco,women,18-24,secondary,2692.0
+Castelo Branco,women,18-24,tertiary,1243.5
+Castelo Branco,women,25-34,basic,1015.5
+Castelo Branco,women,25-34,secondary,2631.2
+Castelo Branco,women,25-34,tertiary,3361.7
+Castelo Branco,women,35-44,basic,2323.0
+Castelo Branco,women,35-44,secondary,3760.1
+Castelo Branco,women,35-44,tertiary,4002.1
+Castelo Branco,women,45-54,basic,5182.9
+Castelo Branco,women,45-54,secondary,3743.7
+Castelo Branco,women,45-54,tertiary,3040.9
+Castelo Branco,women,55-64,basic,9020.5
+Castelo Branco,women,55-64,secondary,2729.2
+Castelo Branco,women,55-64,tertiary,1912.1
+Castelo Branco,women,65-74,basic,11414.9
+Castelo Branco,women,65-74,secondary,893.1
+Castelo Branco,women,65-74,tertiary,1067.4
+Castelo Branco,women,75+,basic,17636.6
+Castelo Branco,women,75+,secondary,208.8
+Castelo Branco,women,75+,tertiary,461.0
+Coimbra,men,18-24,basic,3849.5
+Coimbra,men,18-24,secondary,7501.8
+Coimbra,men,18-24,tertiary,2137.5
+Coimbra,men,25-34,basic,4362.9
+Coimbra,men,25-34,secondary,7717.9
+Coimbra,men,25-34,tertiary,6298.2
+Coimbra,men,35-44,basic,9029.7
+Coimbra,men,35-44,secondary,8072.5
+Coimbra,men,35-44,tertiary,7083.8
+Coimbra,men,45-54,basic,14930.8
+Coimbra,men,45-54,secondary,6963.6
+Coimbra,men,45-54,tertiary,5538.6
+Coimbra,men,55-64,basic,18338.8
+Coimbra,men,55-64,secondary,5036.6
+Coimbra,men,55-64,tertiary,3884.8
+Coimbra,men,65-74,basic,18967.5
+Coimbra,men,65-74,secondary,2543.2
+Coimbra,men,65-74,tertiary,2981.6
+Coimbra,men,75+,basic,19401.3
+Coimbra,men,75+,secondary,934.8
+Coimbra,men,75+,tertiary,1488.6
+Coimbra,women,18-24,basic,2942.0
+Coimbra,women,18-24,secondary,6873.5
+Coimbra,women,18-24,tertiary,3433.5
+Coimbra,women,25-34,basic,2514.4
+Coimbra,women,25-34,secondary,6032.6
+Coimbra,women,25-34,tertiary,9752.1
+Coimbra,women,35-44,basic,5681.1
+Coimbra,women,35-44,secondary,8326.0
+Coimbra,women,35-44,tertiary,12128.0
+Coimbra,women,45-54,basic,12916.7
+Coimbra,women,45-54,secondary,8051.5
+Coimbra,women,45-54,tertiary,9203.0
+Coimbra,women,55-64,basic,19514.9
+Coimbra,women,55-64,secondary,5440.9
+Coimbra,women,55-64,tertiary,6064.2
+Coimbra,women,65-74,basic,23289.0
+Coimbra,women,65-74,secondary,1950.7
+Coimbra,women,65-74,tertiary,3609.7
+Coimbra,women,75+,basic,31259.4
+Coimbra,women,75+,secondary,661.8
+Coimbra,women,75+,tertiary,1991.7
+Faro,men,18-24,basic,5760.3
+Faro,men,18-24,secondary,6899.7
+Faro,men,18-24,tertiary,1376.8
+Faro,men,25-34,basic,7108.2
+Faro,men,25-34,secondary,9154.2
+Faro,men,25-34,tertiary,4389.8
+Faro,men,35-44,basic,11498.4
+Faro,men,35-44,secondary,9335.6
+Faro,men,35-44,tertiary,5835.8
+Faro,men,45-54,basic,15682.6
+Faro,men,45-54,secondary,8021.5
+Faro,men,45-54,tertiary,4707.2
+Faro,men,55-64,basic,17328.9
+Faro,men,55-64,secondary,5790.6
+Faro,men,55-64,tertiary,2995.5
+Faro,men,65-74,basic,18332.1
+Faro,men,65-74,secondary,3255.1
+Faro,men,65-74,tertiary,2821.7
+Faro,men,75+,basic,16595.0
+Faro,men,75+,secondary,1120.9
+Faro,men,75+,tertiary,1111.1
+Faro,women,18-24,basic,4245.8
+Faro,women,18-24,secondary,6792.3
+Faro,women,18-24,tertiary,2291.3
+Faro,women,25-34,basic,4723.3
+Faro,women,25-34,secondary,8413.9
+Faro,women,25-34,tertiary,7590.3
+Faro,women,35-44,basic,7917.6
+Faro,women,35-44,secondary,10330.4
+Faro,women,35-44,tertiary,10485.6
+Faro,women,45-54,basic,12806.6
+Faro,women,45-54,secondary,10303.0
+Faro,women,45-54,tertiary,7942.9
+Faro,women,55-64,basic,17385.9
+Faro,women,55-64,secondary,7284.8
+Faro,women,55-64,tertiary,4493.2
+Faro,women,65-74,basic,19982.6
+Faro,women,65-74,secondary,3309.5
+Faro,women,65-74,tertiary,2774.8
+Faro,women,75+,basic,23473.1
+Faro,women,75+,secondary,1013.6
+Faro,women,75+,tertiary,1083.1
+Guarda,men,18-24,basic,1278.6
+Guarda,men,18-24,secondary,2477.6
+Guarda,men,18-24,tertiary,630.5
+Guarda,men,25-34,basic,1669.4
+Guarda,men,25-34,secondary,2399.5
+Guarda,men,25-34,tertiary,1494.3
+Guarda,men,35-44,basic,3446.7
+Guarda,men,35-44,secondary,2519.2
+Guarda,men,35-44,tertiary,1524.9
+Guarda,men,45-54,basic,5675.6
+Guarda,men,45-54,secondary,2016.3
+Guarda,men,45-54,tertiary,1280.4
+Guarda,men,55-64,basic,8506.5
+Guarda,men,55-64,secondary,1519.5
+Guarda,men,55-64,tertiary,826.9
+Guarda,men,65-74,basic,9005.5
+Guarda,men,65-74,secondary,689.5
+Guarda,men,65-74,tertiary,612.7
+Guarda,men,75+,basic,9952.9
+Guarda,men,75+,secondary,196.6
+Guarda,men,75+,tertiary,253.3
+Guarda,women,18-24,basic,975.3
+Guarda,women,18-24,secondary,2147.1
+Guarda,women,18-24,tertiary,1077.3
+Guarda,women,25-34,basic,917.8
+Guarda,women,25-34,secondary,1938.0
+Guarda,women,25-34,tertiary,2485.0
+Guarda,women,35-44,basic,2248.4
+Guarda,women,35-44,secondary,2717.6
+Guarda,women,35-44,tertiary,2743.5
+Guarda,women,45-54,basic,4633.8
+Guarda,women,45-54,secondary,2438.6
+Guarda,women,45-54,tertiary,2277.4
+Guarda,women,55-64,basic,8306.8
+Guarda,women,55-64,secondary,1825.0
+Guarda,women,55-64,tertiary,1471.7
+Guarda,women,65-74,basic,10019.2
+Guarda,women,65-74,secondary,561.4
+Guarda,women,65-74,tertiary,885.3
+Guarda,women,75+,basic,15487.9
+Guarda,women,75+,secondary,170.4
+Guarda,women,75+,tertiary,444.0
+Leiria,men,18-24,basic,5169.8
+Leiria,men,18-24,secondary,8764.5
+Leiria,men,18-24,tertiary,2407.8
+Leiria,men,25-34,basic,6089.5
+Leiria,men,25-34,secondary,9884.0
+Leiria,men,25-34,tertiary,5855.9
+Leiria,men,35-44,basic,11573.7
+Leiria,men,35-44,secondary,9866.4
+Leiria,men,35-44,tertiary,5815.6
+Leiria,men,45-54,basic,18325.9
+Leiria,men,45-54,secondary,7876.8
+Leiria,men,45-54,tertiary,4475.7
+Leiria,men,55-64,basic,21782.0
+Leiria,men,55-64,secondary,5089.8
+Leiria,men,55-64,tertiary,2484.0
+Leiria,men,65-74,basic,22086.5
+Leiria,men,65-74,secondary,2199.3
+Leiria,men,65-74,tertiary,1808.7
+Leiria,men,75+,basic,21083.3
+Leiria,men,75+,secondary,796.9
+Leiria,men,75+,tertiary,672.8
+Leiria,women,18-24,basic,3734.0
+Leiria,women,18-24,secondary,8072.8
+Leiria,women,18-24,tertiary,3605.2
+Leiria,women,25-34,basic,3486.5
+Leiria,women,25-34,secondary,8076.9
+Leiria,women,25-34,tertiary,9408.7
+Leiria,women,35-44,basic,7434.0
+Leiria,women,35-44,secondary,10789.7
+Leiria,women,35-44,tertiary,10906.8
+Leiria,women,45-54,basic,15750.0
+Leiria,women,45-54,secondary,10009.3
+Leiria,women,45-54,tertiary,7584.6
+Leiria,women,55-64,basic,22805.6
+Leiria,women,55-64,secondary,5946.0
+Leiria,women,55-64,tertiary,4083.4
+Leiria,women,65-74,basic,25672.4
+Leiria,women,65-74,secondary,1998.2
+Leiria,women,65-74,tertiary,2160.9
+Leiria,women,75+,basic,31230.8
+Leiria,women,75+,secondary,512.5
+Leiria,women,75+,tertiary,922.7
+Lisboa,men,18-24,basic,27124.5
+Lisboa,men,18-24,secondary,40521.8
+Lisboa,men,18-24,tertiary,12403.2
+Lisboa,men,25-34,basic,28250.3
+Lisboa,men,25-34,secondary,46839.6
+Lisboa,men,25-34,tertiary,45906.9
+Lisboa,men,35-44,basic,43340.9
+Lisboa,men,35-44,secondary,48006.9
+Lisboa,men,35-44,tertiary,49900.3
+Lisboa,men,45-54,basic,58798.6
+Lisboa,men,45-54,secondary,43786.3
+Lisboa,men,45-54,tertiary,41881.4
+Lisboa,men,55-64,basic,62526.1
+Lisboa,men,55-64,secondary,28202.2
+Lisboa,men,55-64,tertiary,25459.5
+Lisboa,men,65-74,basic,66881.2
+Lisboa,men,65-74,secondary,13648.9
+Lisboa,men,65-74,tertiary,18229.1
+Lisboa,men,75+,basic,66360.1
+Lisboa,men,75+,secondary,7009.3
+Lisboa,men,75+,tertiary,11291.4
+Lisboa,women,18-24,basic,21406.5
+Lisboa,women,18-24,secondary,39094.2
+Lisboa,women,18-24,tertiary,17721.3
+Lisboa,women,25-34,basic,20870.9
+Lisboa,women,25-34,secondary,39776.7
+Lisboa,women,25-34,tertiary,63810.6
+Lisboa,women,35-44,basic,33240.4
+Lisboa,women,35-44,secondary,46657.8
+Lisboa,women,35-44,tertiary,74478.0
+Lisboa,women,45-54,basic,53288.3
+Lisboa,women,45-54,secondary,48226.2
+Lisboa,women,45-54,tertiary,61425.2
+Lisboa,women,55-64,basic,71057.0
+Lisboa,women,55-64,secondary,33659.4
+Lisboa,women,55-64,tertiary,35123.0
+Lisboa,women,65-74,basic,89711.0
+Lisboa,women,65-74,secondary,16382.6
+Lisboa,women,65-74,tertiary,20882.9
+Lisboa,women,75+,basic,114785.2
+Lisboa,women,75+,secondary,8162.6
+Lisboa,women,75+,tertiary,11729.2
+Madeira,men,18-24,basic,3523.1
+Madeira,men,18-24,secondary,5009.4
+Madeira,men,18-24,tertiary,1207.3
+Madeira,men,25-34,basic,4295.4
+Madeira,men,25-34,secondary,5114.8
+Madeira,men,25-34,tertiary,2969.1
+Madeira,men,35-44,basic,8189.2
+Madeira,men,35-44,secondary,4961.5
+Madeira,men,35-44,tertiary,3548.6
+Madeira,men,45-54,basic,12567.1
+Madeira,men,45-54,secondary,3904.8
+Madeira,men,45-54,tertiary,2762.8
+Madeira,men,55-64,basic,13522.2
+Madeira,men,55-64,secondary,2373.2
+Madeira,men,55-64,tertiary,1440.9
+Madeira,men,65-74,basic,9982.4
+Madeira,men,65-74,secondary,895.1
+Madeira,men,65-74,tertiary,717.6
+Madeira,men,75+,basic,6613.0
+Madeira,men,75+,secondary,329.2
+Madeira,men,75+,tertiary,304.5
+Madeira,women,18-24,basic,2479.3
+Madeira,women,18-24,secondary,5130.3
+Madeira,women,18-24,tertiary,1774.6
+Madeira,women,25-34,basic,2897.8
+Madeira,women,25-34,secondary,4631.3
+Madeira,women,25-34,tertiary,4813.2
+Madeira,women,35-44,basic,5604.1
+Madeira,women,35-44,secondary,5745.5
+Madeira,women,35-44,tertiary,6260.4
+Madeira,women,45-54,basic,10685.0
+Madeira,women,45-54,secondary,5072.6
+Madeira,women,45-54,tertiary,4880.9
+Madeira,women,55-64,basic,14621.0
+Madeira,women,55-64,secondary,3138.1
+Madeira,women,55-64,tertiary,2648.5
+Madeira,women,65-74,basic,13100.0
+Madeira,women,65-74,secondary,918.8
+Madeira,women,65-74,tertiary,1098.2
+Madeira,women,75+,basic,13735.6
+Madeira,women,75+,secondary,355.6
+Madeira,women,75+,tertiary,555.2
+Portalegre,men,18-24,basic,1205.1
+Portalegre,men,18-24,secondary,1784.2
+Portalegre,men,18-24,tertiary,410.0
+Portalegre,men,25-34,basic,1460.2
+Portalegre,men,25-34,secondary,1952.5
+Portalegre,men,25-34,tertiary,934.4
+Portalegre,men,35-44,basic,2738.4
+Portalegre,men,35-44,secondary,2016.3
+Portalegre,men,35-44,tertiary,1093.7
+Portalegre,men,45-54,basic,4389.2
+Portalegre,men,45-54,secondary,1720.3
+Portalegre,men,45-54,tertiary,920.2
+Portalegre,men,55-64,basic,5458.6
+Portalegre,men,55-64,secondary,1349.3
+Portalegre,men,55-64,tertiary,660.8
+Portalegre,men,65-74,basic,5305.6
+Portalegre,men,65-74,secondary,601.2
+Portalegre,men,65-74,tertiary,514.9
+Portalegre,men,75+,basic,6283.3
+Portalegre,men,75+,secondary,205.6
+Portalegre,men,75+,tertiary,203.9
+Portalegre,women,18-24,basic,997.5
+Portalegre,women,18-24,secondary,1672.2
+Portalegre,women,18-24,tertiary,680.7
+Portalegre,women,25-34,basic,906.1
+Portalegre,women,25-34,secondary,1704.4
+Portalegre,women,25-34,tertiary,1589.2
+Portalegre,women,35-44,basic,1797.8
+Portalegre,women,35-44,secondary,2265.5
+Portalegre,women,35-44,tertiary,2048.0
+Portalegre,women,45-54,basic,3495.2
+Portalegre,women,45-54,secondary,2145.1
+Portalegre,women,45-54,tertiary,1693.1
+Portalegre,women,55-64,basic,5293.3
+Portalegre,women,55-64,secondary,1539.2
+Portalegre,women,55-64,tertiary,1059.9
+Portalegre,women,65-74,basic,6240.4
+Portalegre,women,65-74,secondary,500.6
+Portalegre,women,65-74,tertiary,570.0
+Portalegre,women,75+,basic,9875.9
+Portalegre,women,75+,secondary,137.0
+Portalegre,women,75+,tertiary,274.9
+Porto,men,18-24,basic,21479.7
+Porto,men,18-24,secondary,38049.4
+Porto,men,18-24,tertiary,9751.7
+Porto,men,25-34,basic,28309.6
+Porto,men,25-34,secondary,38173.6
+Porto,men,25-34,tertiary,30518.6
+Porto,men,35-44,basic,49437.2
+Porto,men,35-44,secondary,34246.4
+Porto,men,35-44,tertiary,31071.1
+Porto,men,45-54,basic,76920.8
+Porto,men,45-54,secondary,28054.0
+Porto,men,45-54,tertiary,23159.6
+Porto,men,55-64,basic,84788.2
+Porto,men,55-64,secondary,19089.8
+Porto,men,55-64,tertiary,13214.5
+Porto,men,65-74,basic,73796.6
+Porto,men,65-74,secondary,8646.3
+Porto,men,65-74,tertiary,9153.2
+Porto,men,75+,basic,56731.4
+Porto,men,75+,secondary,3483.1
+Porto,men,75+,tertiary,4630.4
+Porto,women,18-24,basic,15933.1
+Porto,women,18-24,secondary,36160.1
+Porto,women,18-24,tertiary,14766.6
+Porto,women,25-34,basic,19576.6
+Porto,women,25-34,secondary,34425.4
+Porto,women,25-34,tertiary,44830.3
+Porto,women,35-44,basic,40402.5
+Porto,women,35-44,secondary,36211.0
+Porto,women,35-44,tertiary,47855.1
+Porto,women,45-54,basic,77079.3
+Porto,women,45-54,secondary,31211.3
+Porto,women,45-54,tertiary,35330.8
+Porto,women,55-64,basic,95783.8
+Porto,women,55-64,secondary,20999.0
+Porto,women,55-64,tertiary,18871.6
+Porto,women,65-74,basic,90864.3
+Porto,women,65-74,secondary,7410.3
+Porto,women,65-74,tertiary,11274.8
+Porto,women,75+,basic,89654.5
+Porto,women,75+,secondary,2995.9
+Porto,women,75+,tertiary,5835.0
+Santarém,men,18-24,basic,5194.7
+Santarém,men,18-24,secondary,7813.2
+Santarém,men,18-24,tertiary,1928.3
+Santarém,men,25-34,basic,5680.0
+Santarém,men,25-34,secondary,8231.7
+Santarém,men,25-34,tertiary,4557.5
+Santarém,men,35-44,basic,10914.6
+Santarém,men,35-44,secondary,8908.3
+Santarém,men,35-44,tertiary,4806.7
+Santarém,men,45-54,basic,16533.8
+Santarém,men,45-54,secondary,7912.3
+Santarém,men,45-54,tertiary,4159.6
+Santarém,men,55-64,basic,19859.1
+Santarém,men,55-64,secondary,5613.0
+Santarém,men,55-64,tertiary,2662.8
+Santarém,men,65-74,basic,20111.8
+Santarém,men,65-74,secondary,2496.9
+Santarém,men,65-74,tertiary,1865.4
+Santarém,men,75+,basic,21058.5
+Santarém,men,75+,secondary,901.9
+Santarém,men,75+,tertiary,821.6
+Santarém,women,18-24,basic,3864.7
+Santarém,women,18-24,secondary,7028.5
+Santarém,women,18-24,tertiary,3010.7
+Santarém,women,25-34,basic,3406.7
+Santarém,women,25-34,secondary,6979.4
+Santarém,women,25-34,tertiary,7326.3
+Santarém,women,35-44,basic,7170.2
+Santarém,women,35-44,secondary,9430.3
+Santarém,women,35-44,tertiary,9246.4
+Santarém,women,45-54,basic,14189.7
+Santarém,women,45-54,secondary,9230.0
+Santarém,women,45-54,tertiary,7423.7
+Santarém,women,55-64,basic,20747.8
+Santarém,women,55-64,secondary,5925.4
+Santarém,women,55-64,tertiary,4490.7
+Santarém,women,65-74,basic,24395.5
+Santarém,women,65-74,secondary,1900.2
+Santarém,women,65-74,tertiary,2176.2
+Santarém,women,75+,basic,34589.0
+Santarém,women,75+,secondary,606.2
+Santarém,women,75+,tertiary,1082.3
+Setúbal,men,18-24,basic,11159.8
+Setúbal,men,18-24,secondary,15805.9
+Setúbal,men,18-24,tertiary,3964.9
+Setúbal,men,25-34,basic,11196.5
+Setúbal,men,25-34,secondary,19018.0
+Setúbal,men,25-34,tertiary,11979.9
+Setúbal,men,35-44,basic,19278.4
+Setúbal,men,35-44,secondary,21716.6
+Setúbal,men,35-44,tertiary,14304.3
+Setúbal,men,45-54,basic,26060.5
+Setúbal,men,45-54,secondary,19120.8
+Setúbal,men,45-54,tertiary,12086.7
+Setúbal,men,55-64,basic,28904.1
+Setúbal,men,55-64,secondary,11803.1
+Setúbal,men,55-64,tertiary,6806.6
+Setúbal,men,65-74,basic,32969.1
+Setúbal,men,65-74,secondary,5972.3
+Setúbal,men,65-74,tertiary,4607.2
+Setúbal,men,75+,basic,31752.5
+Setúbal,men,75+,secondary,2242.1
+Setúbal,men,75+,tertiary,2000.6
+Setúbal,women,18-24,basic,8726.3
+Setúbal,women,18-24,secondary,15328.3
+Setúbal,women,18-24,tertiary,5593.8
+Setúbal,women,25-34,basic,8831.7
+Setúbal,women,25-34,secondary,16759.9
+Setúbal,women,25-34,tertiary,18252.4
+Setúbal,women,35-44,basic,14247.7
+Setúbal,women,35-44,secondary,21287.1
+Setúbal,women,35-44,tertiary,24160.2
+Setúbal,women,45-54,basic,22441.3
+Setúbal,women,45-54,secondary,21088.2
+Setúbal,women,45-54,tertiary,18980.5
+Setúbal,women,55-64,basic,32333.0
+Setúbal,women,55-64,secondary,14338.9
+Setúbal,women,55-64,tertiary,9704.3
+Setúbal,women,65-74,basic,42037.3
+Setúbal,women,65-74,secondary,5831.6
+Setúbal,women,65-74,tertiary,4569.4
+Setúbal,women,75+,basic,48604.8
+Setúbal,women,75+,secondary,1690.4
+Setúbal,women,75+,tertiary,1831.9
+Viana do Castelo,men,18-24,basic,2163.1
+Viana do Castelo,men,18-24,secondary,4569.4
+Viana do Castelo,men,18-24,tertiary,1105.7
+Viana do Castelo,men,25-34,basic,2918.2
+Viana do Castelo,men,25-34,secondary,4991.7
+Viana do Castelo,men,25-34,tertiary,2705.7
+Viana do Castelo,men,35-44,basic,6413.6
+Viana do Castelo,men,35-44,secondary,4501.2
+Viana do Castelo,men,35-44,tertiary,2683.7
+Viana do Castelo,men,45-54,basic,9832.5
+Viana do Castelo,men,45-54,secondary,3399.5
+Viana do Castelo,men,45-54,tertiary,2087.7
+Viana do Castelo,men,55-64,basic,11765.1
+Viana do Castelo,men,55-64,secondary,2222.1
+Viana do Castelo,men,55-64,tertiary,1185.2
+Viana do Castelo,men,65-74,basic,12130.6
+Viana do Castelo,men,65-74,secondary,967.2
+Viana do Castelo,men,65-74,tertiary,973.4
+Viana do Castelo,men,75+,basic,11709.7
+Viana do Castelo,men,75+,secondary,339.1
+Viana do Castelo,men,75+,tertiary,348.2
+Viana do Castelo,women,18-24,basic,1631.8
+Viana do Castelo,women,18-24,secondary,4213.4
+Viana do Castelo,women,18-24,tertiary,1687.3
+Viana do Castelo,women,25-34,basic,1708.0
+Viana do Castelo,women,25-34,secondary,4216.8
+Viana do Castelo,women,25-34,tertiary,4469.5
+Viana do Castelo,women,35-44,basic,4748.7
+Viana do Castelo,women,35-44,secondary,5105.6
+Viana do Castelo,women,35-44,tertiary,4802.5
+Viana do Castelo,women,45-54,basic,9189.1
+Viana do Castelo,women,45-54,secondary,4229.4
+Viana do Castelo,women,45-54,tertiary,3484.6
+Viana do Castelo,women,55-64,basic,13091.4
+Viana do Castelo,women,55-64,secondary,2642.9
+Viana do Castelo,women,55-64,tertiary,1946.2
+Viana do Castelo,women,65-74,basic,14873.1
+Viana do Castelo,women,65-74,secondary,805.7
+Viana do Castelo,women,65-74,tertiary,1220.7
+Viana do Castelo,women,75+,basic,19154.7
+Viana do Castelo,women,75+,secondary,260.6
+Viana do Castelo,women,75+,tertiary,467.6
+Vila Real,men,18-24,basic,1914.0
+Vila Real,men,18-24,secondary,3336.7
+Vila Real,men,18-24,tertiary,827.0
+Vila Real,men,25-34,basic,2388.1
+Vila Real,men,25-34,secondary,3175.6
+Vila Real,men,25-34,tertiary,1975.2
+Vila Real,men,35-44,basic,4756.6
+Vila Real,men,35-44,secondary,3178.7
+Vila Real,men,35-44,tertiary,2108.7
+Vila Real,men,45-54,basic,7985.4
+Vila Real,men,45-54,secondary,2621.0
+Vila Real,men,45-54,tertiary,1787.3
+Vila Real,men,55-64,basic,11385.2
+Vila Real,men,55-64,secondary,1878.6
+Vila Real,men,55-64,tertiary,1141.1
+Vila Real,men,65-74,basic,11639.7
+Vila Real,men,65-74,secondary,823.7
+Vila Real,men,65-74,tertiary,829.2
+Vila Real,men,75+,basic,10796.4
+Vila Real,men,75+,secondary,294.2
+Vila Real,men,75+,tertiary,282.2
+Vila Real,women,18-24,basic,1448.0
+Vila Real,women,18-24,secondary,3026.1
+Vila Real,women,18-24,tertiary,1332.7
+Vila Real,women,25-34,basic,1527.6
+Vila Real,women,25-34,secondary,2798.6
+Vila Real,women,25-34,tertiary,3365.1
+Vila Real,women,35-44,basic,3296.6
+Vila Real,women,35-44,secondary,3598.8
+Vila Real,women,35-44,tertiary,3949.3
+Vila Real,women,45-54,basic,6817.8
+Vila Real,women,45-54,secondary,3195.9
+Vila Real,women,45-54,tertiary,3064.9
+Vila Real,women,55-64,basic,11482.9
+Vila Real,women,55-64,secondary,2296.2
+Vila Real,women,55-64,tertiary,1922.3
+Vila Real,women,65-74,basic,12639.1
+Vila Real,women,65-74,secondary,733.5
+Vila Real,women,65-74,tertiary,1109.1
+Vila Real,women,75+,basic,16308.5
+Vila Real,women,75+,secondary,213.0
+Vila Real,women,75+,tertiary,522.6
+Viseu,men,18-24,basic,3914.2
+Viseu,men,18-24,secondary,6896.6
+Viseu,men,18-24,tertiary,1706.2
+Viseu,men,25-34,basic,4907.2
+Viseu,men,25-34,secondary,6676.6
+Viseu,men,25-34,tertiary,3834.1
+Viseu,men,35-44,basic,9781.0
+Viseu,men,35-44,secondary,6478.1
+Viseu,men,35-44,tertiary,4137.4
+Viseu,men,45-54,basic,15312.6
+Viseu,men,45-54,secondary,4960.4
+Viseu,men,45-54,tertiary,3261.9
+Viseu,men,55-64,basic,19226.1
+Viseu,men,55-64,secondary,3069.0
+Viseu,men,55-64,tertiary,1902.6
+Viseu,men,65-74,basic,19395.3
+Viseu,men,65-74,secondary,1322.4
+Viseu,men,65-74,tertiary,1387.6
+Viseu,men,75+,basic,18762.8
+Viseu,men,75+,secondary,483.2
+Viseu,men,75+,tertiary,628.3
+Viseu,women,18-24,basic,2838.2
+Viseu,women,18-24,secondary,6533.0
+Viseu,women,18-24,tertiary,2673.7
+Viseu,women,25-34,basic,3007.1
+Viseu,women,25-34,secondary,6013.9
+Viseu,women,25-34,tertiary,6467.2
+Viseu,women,35-44,basic,7285.0
+Viseu,women,35-44,secondary,7237.5
+Viseu,women,35-44,tertiary,7408.6
+Viseu,women,45-54,basic,14053.9
+Viseu,women,45-54,secondary,5757.1
+Viseu,women,45-54,tertiary,5371.4
+Viseu,women,55-64,basic,20844.0
+Viseu,women,55-64,secondary,3373.2
+Viseu,women,55-64,tertiary,3094.7
+Viseu,women,65-74,basic,22288.6
+Viseu,women,65-74,secondary,1009.8
+Viseu,women,65-74,tertiary,1771.8
+Viseu,women,75+,basic,28671.6
+Viseu,women,75+,secondary,354.3
+Viseu,women,75+,tertiary,904.0
+Évora,men,18-24,basic,1750.4
+Évora,men,18-24,secondary,2823.0
+Évora,men,18-24,tertiary,711.4
+Évora,men,25-34,basic,2097.4
+Évora,men,25-34,secondary,3180.2
+Évora,men,25-34,tertiary,1693.8
+Évora,men,35-44,basic,4072.9
+Évora,men,35-44,secondary,3395.9
+Évora,men,35-44,tertiary,1864.7
+Évora,men,45-54,basic,6188.7
+Évora,men,45-54,secondary,2683.0
+Évora,men,45-54,tertiary,1576.0
+Évora,men,55-64,basic,7351.6
+Évora,men,55-64,secondary,1938.3
+Évora,men,55-64,tertiary,1109.5
+Évora,men,65-74,basic,6979.4
+Évora,men,65-74,secondary,788.3
+Évora,men,65-74,tertiary,835.7
+Évora,men,75+,basic,8006.8
+Évora,men,75+,secondary,285.3
+Évora,men,75+,tertiary,329.3
+Évora,women,18-24,basic,1313.5
+Évora,women,18-24,secondary,2525.3
+Évora,women,18-24,tertiary,1021.9
+Évora,women,25-34,basic,1314.9
+Évora,women,25-34,secondary,2623.2
+Évora,women,25-34,tertiary,2747.2
+Évora,women,35-44,basic,2500.5
+Évora,women,35-44,secondary,3720.5
+Évora,women,35-44,tertiary,3392.2
+Évora,women,45-54,basic,4912.3
+Évora,women,45-54,secondary,3400.7
+Évora,women,45-54,tertiary,2906.0
+Évora,women,55-64,basic,7022.0
+Évora,women,55-64,secondary,2209.1
+Évora,women,55-64,tertiary,1772.7
+Évora,women,65-74,basic,8322.0
+Évora,women,65-74,secondary,756.9
+Évora,women,65-74,tertiary,985.5
+Évora,women,75+,basic,12413.8
+Évora,women,75+,secondary,192.9
+Évora,women,75+,tertiary,420.4

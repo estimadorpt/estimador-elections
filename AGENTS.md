@@ -99,7 +99,8 @@ pytest tests/test_dataset.py  # Run specific test file
 
 2025-05-18 is the last historical election. The legislative model of record is the random walk
 (`src/forecast_rw.py`, chosen by the November 2026 six-election backtest; `docs/bias_test_2026-11-24.md`
-for the bias forms that were tested and not adopted). Read the "if the election were today" estimate
+for the bias forms that were tested and not adopted). A party's leans add up to zero only over the firms
+that ever asked about it, the owner's choice of 24 December 2026 (`docs/house_reference_2026-12-24.md`). Read the "if the election were today" estimate
 with `pixi run nowcast`; once an election is called, `pixi run forecast <YYYY-MM-DD>`. Both use
 4 x 2000+2000 draws (about 50 minutes on the Mac), write `outputs/WIP_legislative_..._rw_<date>`, and
 check the gate on every value in `run.json`: rename the folder `ACCEPTED_` only when it passes. Set
@@ -110,6 +111,18 @@ run hourly by launchd (`ops/launchd/pt.estimador.nowcast.plist`) from the dedica
 `~/code/estimador-elections-live`, refits when the poll feed holds new polls, renames the run
 `ACCEPTED_` only when the gate passes, exports it with `src/export_nowcast_web.py` and pushes the
 data to estimador-web's main. The runbook is `docs/live_nowcast.md`.
+
+**What the export writes beside the estimate**: the 308 municipalities (`src/election_night/municipality_files.py`,
+`municipalities.json`), what stands behind it (`src/nowcast_context.py`, `context.json`: past misses, joint lists, what each
+poll changed, JPP's seat in Madeira, governments at the same month) and every estimate published so far (`src/nowcast_history.py`, `history.json` and
+`history.csv`; `--rebuild` makes them again from estimador-web's git log). A failure there prints a note and never holds the
+estimate back.
+
+**How governments, Presidents and leaders are rated** (`src/popularity.py`): one level a month since 2009 from
+every firm's ratings in the released ERC set, each firm with a lean and a slope of its own (some pull every rating
+towards the middle, so a plain average misleads). The election model does not read it. Its output is on the site since
+the owner's yes of 24 December 2026 and is made again by hand after each new release of ratings (the module's docstring
+has the command); the released ratings themselves stay in estimador-data's ignored `data/`.
 
 **Vote transfers** (`src/vote_transfers/`, `docs/vote_transfers.md`): one table from every survey, the
 official totals and a correction for switchers who forget, for "2025 to now", for past pairs, by

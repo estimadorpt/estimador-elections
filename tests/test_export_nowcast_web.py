@@ -5,7 +5,7 @@ import os
 
 import pytest
 
-from src.export_nowcast_web import REQUIRED, ExportRefused, attach_vote_shares, check_run, national_rows, polls_since, seat_draws
+from src.export_nowcast_web import REQUIRED, ExportRefused, attach_vote_shares, beside, check_run, national_rows, polls_since, seat_draws
 
 PARTIES = ["PS", "CH", "AD"]
 
@@ -128,3 +128,12 @@ def test_vote_shares_refuse_misaligned_draws():
         attach_vote_shares(seats, nat, ["PS", "CH", "AD"])
     with pytest.raises(ExportRefused, match="point at"):
         attach_vote_shares([{"PS": 1, "original_sample_id": 9}], nat, ["PS", "CH", "AD"])
+
+
+def test_what_stands_beside_the_estimate_never_holds_it_back(capsys):
+    def fails():
+        raise KeyError("a parish the map lacks")
+
+    assert beside("municipalities.json", fails) is None
+    assert "no new municipalities.json" in capsys.readouterr().err
+    assert beside("municipalities.json", lambda: {"places": {}}) == {"places": {}}
