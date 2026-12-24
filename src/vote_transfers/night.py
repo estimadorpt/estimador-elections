@@ -1,15 +1,14 @@
 """A transfer table before any survey of the new vote exists: election night, or one place.
 
 The links between parties (the table's odds ratios) are taken from a table that is known and fitted to
-new totals. Tests, in docs/vote_transfers.md: the links of 2022 to 2024 on the totals of 2025 put about
-10% of votes in a different place from the best later estimate, against 19% if nobody switched; over
-six pairs of New Zealand elections, whose true tables are published, 2% to 5%. The campaign polls did
-not improve it.
+new totals. Over six pairs of New Zealand elections, whose true tables are published, this puts 2% to
+5% of votes in the wrong place (docs/vote_transfers.md).
 
-    pixi run python -m src.vote_transfers.night --links links.json --projection votes.json --out night.json
+    pixi run python -m src.vote_transfers.night --links links.json --projection votes.npz --out night.json
 
-`votes.json` holds the projection's draws of the national vote: {"as_of", "previous", "draws": n x 10},
-people in each of `CATEGORIES`.
+`votes.npz` is what `python -m src.election_night.export_web --draws` writes: `votes` (moments x draws x
+lists, national votes with abstention, so a row adds up to the roll), `lists` (their names) and `counted`
+(the share of votes counted at each moment). The last moment is used.
 """
 
 from __future__ import annotations
@@ -18,15 +17,17 @@ import argparse
 import json
 import os
 import sys
+from datetime import datetime, timezone
 
 import numpy as np
 
-from . import CATEGORIES
+from . import ABSTAINED, CATEGORIES, OTHER
 from .nowcast import SCHEMA, summarise
+from .results import parish_results
 
-# How much a link moves (sd of its logarithm). From one election to the next: 0.54 between 2022 to
-# 2024 and 2024 to 2025. From the country to one place: 0.35 holds nine in ten of the true tables of
-# New Zealand's electorates.
+# How much a link moves (sd of its logarithm). From one election to the next, set on Portugal's two past
+# pairs. From the country to one place, 0.35 holds nine in ten of the true tables of New Zealand's
+# electorates.
 CHANGE_BETWEEN_ELECTIONS = 0.55
 CHANGE_BETWEEN_PLACES = 0.35
 
@@ -59,6 +60,25 @@ def night_draws(
     return fit_totals(moved, np.repeat((rows / rows.sum())[None], len(cols), 0), people)
 
 
+# The projection's lists that this table does not name: other lists, and blank and null votes.
+LISTS = {"OTH": OTHER, "BN": OTHER, "ABS": ABSTAINED}
+
+
+def read_projection(path: str) -> tuple:
+    """The last moment's draws over `CATEGORIES` (n x K), and the share of votes counted by then."""
+    with np.load(path, allow_pickle=False) as f:
+        votes, lists, counted = f["votes"][-1].astype(float), [str(x) for x in f["lists"]], float(f["counted"][-1])
+    names = [LISTS.get(x, x) for x in lists]
+    if set(names) != set(CATEGORIES):
+        raise ValueError(f"the projection's lists are {', '.join(lists)}")
+    if votes.shape[1] != len(names) or not np.isfinite(votes).all() or (votes < 0).any():
+        raise ValueError("the projection's votes are incomplete")
+    draws = np.zeros((len(votes), len(CATEGORIES)))
+    for i, name in enumerate(names):
+        draws[:, CATEGORIES.index(name)] += votes[:, i]
+    return np.maximum(draws, 1.0), counted  # one vote at least: an empty list would lock the fit
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--links", required=True, help="the last pair's table (pairs.py; estimador-data, private)")
@@ -67,19 +87,25 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     with open(args.links, encoding="utf-8") as f:
         links = json.load(f)
-    with open(args.projection, encoding="utf-8") as f:
-        projection = json.load(f)
-    for name, value in (("links", links["categories"]), ("projection", projection["categories"])):
-        if list(value) != list(CATEGORIES):
-            print(f"TRANSFERS REFUSED: {name} is not over {', '.join(CATEGORIES)}", file=sys.stderr)
-            return 2
-    drawn = night_draws(
-        np.array(links["table"]), np.array(projection["previous"], float), np.array(projection["draws"], float)
-    )
+    if list(links["categories"]) != list(CATEGORIES):
+        print(f"TRANSFERS REFUSED: the links are not over {', '.join(CATEGORIES)}", file=sys.stderr)
+        return 2
+    try:
+        votes, counted = read_projection(args.projection)
+    except (OSError, KeyError, ValueError) as e:
+        print(f"TRANSFERS REFUSED: {e}", file=sys.stderr)
+        return 2
+    previous = links["pair"][1]
+    drawn = night_draws(np.array(links["table"]), parish_results(previous).to_numpy().sum(0), votes)
     out = {
         "schema": SCHEMA,
         "kind": "vote-transfers-night",
-        "run": {"as_of": projection["as_of"], "links": links["pair"], "draws": len(drawn)},
+        "run": {
+            "previous": previous,
+            "counted": round(counted, 4),
+            "draws": len(drawn),
+            "made_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        },
         **summarise(drawn),
     }
     with open(args.out + ".tmp", "w", encoding="utf-8") as f:

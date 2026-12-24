@@ -59,7 +59,7 @@ Mac. **Never commit them, or a table made from them, here or in estimador-web by
 D=~/code/estimador-data/data/polls/past_vote
 pixi run transfers-pairs --surveys $D --out $D                     # past pairs: 15 s
 pixi run transfers --web ../estimador-web --tables $D/tables.csv --history $D/history.json --out /tmp/look.json
-pixi run transfers-night --links $D/links_2024_2025.json --projection votes.json --out night.json
+pixi run transfers-night --links $D/links_2024_2025.json --projection votes.npz --out night.json
 ```
 
 Without `--out`, `transfers` writes `vote_transfers.json` into the web checkout, and the website shows

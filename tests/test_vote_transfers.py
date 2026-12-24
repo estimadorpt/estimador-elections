@@ -11,7 +11,9 @@ import pytest
 from src.vote_transfers import ABSTAINED, CATEGORIES, OTHER, PARTIES
 from src.vote_transfers import nowcast as nc
 from src.vote_transfers.model import Survey, TransferModel, recall
-from src.vote_transfers.night import fit_totals, night_draws
+from src.vote_transfers.night import fit_totals
+from src.vote_transfers.night import main as night_main
+from src.vote_transfers.night import night_draws, read_projection
 from src.vote_transfers.results import national_result, parish_pair, parish_results
 from src.vote_transfers.tables import COLUMNS, read_tables
 
@@ -81,6 +83,25 @@ def test_the_night_holds_the_projection_of_each_draw():
     np.testing.assert_allclose(out.sum(1), votes, atol=1e-6)
     share = out[:, 0, 0] / out[:, 0].sum(1)
     assert share.std() > 0.02  # the links' own doubt is in the draws
+
+
+def test_the_night_reads_the_projection_and_refuses_a_broken_one(tmp_path, capsys):
+    lists = list(CATEGORIES[:8]) + ["OTH", "BN", "ABS"]
+    votes = np.random.default_rng(1).dirichlet(np.r_[COLS[:8], COLS[8] / 2, COLS[8] / 2, COLS[9]] * 400, (2, 40)) * 1e6
+    file, links, out = tmp_path / "votes.npz", tmp_path / "links.json", tmp_path / "night.json"
+    np.savez(file, votes=votes, lists=np.array(lists), counted=np.array([0.2, 0.6]))
+    links.write_text(json.dumps({"pair": [2024, 2025], "categories": CATEGORIES, "table": _truth().tolist()}))
+    draws, counted = read_projection(str(file))
+    assert counted == 0.6
+    np.testing.assert_allclose(draws[:, 8], votes[1, :, 8] + votes[1, :, 9])
+    assert night_main(["--links", str(links), "--projection", str(file), "--out", str(out)]) == 0
+    made = json.loads(out.read_text())
+    assert made["run"]["previous"] == 2025 and made["run"]["counted"] == 0.6
+    for row in made["to"].values():
+        assert sum(v[0] for v in row.values()) == pytest.approx(100, abs=1)
+    np.savez(file, votes=votes[..., :10], lists=np.array(lists[:10]), counted=np.array([0.2, 0.6]))
+    assert night_main(["--links", str(links), "--projection", str(file), "--out", str(out)]) == 2
+    assert "TRANSFERS REFUSED" in capsys.readouterr().err
 
 
 def test_official_results_add_up():
