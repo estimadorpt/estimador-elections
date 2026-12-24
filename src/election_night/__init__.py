@@ -11,7 +11,7 @@ out, and gives votes and seats with their margins.
     learn.py        the sizes of those links, by maximum likelihood on past elections
     projection.py   the projection itself
     replay.py       past nights replayed against simpler methods
-    feed.py         the official results feed
+    cartogram.py    Portugal drawn by votes, for the map
     export_web.py   the files the website reads
 
 Method, tests and limits: docs/election_night.md.
