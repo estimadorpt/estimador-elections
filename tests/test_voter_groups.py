@@ -17,6 +17,7 @@ from src.voter_groups import (
     build,
     by_page_group,
     cross_table,
+    origins,
     redraw,
     shares,
 )
@@ -138,6 +139,27 @@ def test_everyone_of_65_or_more_is_one_band_on_the_page():
     page = by_page_group(cells)
     assert page.shape == (36, 2) and page.sum() == cells.sum()
     assert page[18 + 5 * 3, 0] == 6
+
+
+def test_origins_are_shares_of_each_partys_votes():
+    women, degree = SEXES.index("women"), EDUCATION.index("tertiary")
+    chega, away = OPTIONS.index("CH"), OPTIONS.index("ABS")
+    cells = np.ones((36, 12))
+    cells[:, [chega, away]] = 0
+    cells[(women * 6 + 1) * 3 + degree, chega] = 30  # women of 25 to 34 with a degree
+    # Men of 65 or more without one.
+    cells[((1 - women) * 6 + 5) * 3 + (degree + 1) % 3, chega] = 70
+    cells[0, away] = 5
+    out = origins(cells)
+    assert out.shape == (1 + len(PARTIES) + 1, len(BANDS) + 2)
+    of_chega = out[1 + PARTIES.index("CH")]
+    np.testing.assert_allclose(of_chega, [0, 0.3, 0, 0, 0, 0.7, 0.3, 0.3])
+    of_ps = out[1 + PARTIES.index("PS")]
+    np.testing.assert_allclose(of_ps, [1 / 6] * 6 + [1 / 2, 1 / 3])
+    # Ten other options hold sixty votes at each age.
+    voters = np.array([60, 90, 60, 60, 60, 130]) / 460
+    np.testing.assert_allclose(out[0, :6], voters)
+    np.testing.assert_allclose(out[-1, :6], np.eye(6)[0])
 
 
 def test_edges_that_disagree_with_nothing_leave_the_weights_alone():

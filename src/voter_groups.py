@@ -367,13 +367,31 @@ def shares(cells) -> np.ndarray:
     return np.concatenate([cells[..., :VOTED] / voters, away], axis=-1)
 
 
+def origins(cells) -> np.ndarray:
+    """Where the votes come from: everyone's, each party's, and those who stayed at home (rows), by
+    how much of them is of each age band, women and graduates (columns)."""
+    voters = cells[..., :VOTED].sum(-1, keepdims=True)
+    lists = cells[..., [OPTIONS.index(p) for p in [*PARTIES, "ABS"]]]
+    people = np.concatenate([voters, lists], axis=-1)
+    people = people.reshape(
+        *cells.shape[:-2], len(SEXES), len(BANDS), len(EDUCATION), -1
+    )
+    ages = people.sum((-4, -2))
+    women = people[..., [SEXES.index("women")], :, :, :].sum((-3, -2))
+    graduates = people[..., [EDUCATION.index("tertiary")], :].sum((-4, -3))
+    parts = np.concatenate([ages, women, graduates], axis=-2)
+    return np.swapaxes(parts / ages.sum(-2, keepdims=True), -1, -2)
+
+
 def precision(draws) -> dict:
     """The margins of the page's 36 groups, from the draws.
 
-    `low` and `high` are the 5th and 95th percentiles of `shares` for the whole country, in percent;
-    `first` is how often each party leads the group, and `first_by_band` how often it leads an age.
+    `low` and `high` are the 5th and 95th percentiles of `shares` for the whole country, in percent,
+    and `origins` holds the same of `origins`; `first` is how often each party leads the group, and
+    `first_by_band` how often it leads an age.
     """
     low, high = np.percentile(100 * shares(draws), [5, 95], axis=0)
+    from_low, from_high = np.percentile(100 * origins(draws), [5, 95], axis=0)
     ages = draws.reshape(len(draws), 2, len(BANDS), 3, -1).sum((1, 3))
 
     def leads(votes):
@@ -391,6 +409,7 @@ def precision(draws) -> dict:
         "high": rows(high, 1),
         "first": rows(leads(draws), 3),
         "first_by_band": rows(leads(ages), 3),
+        "origins": {"low": rows(from_low, 1), "high": rows(from_high, 1)},
     }
 
 
