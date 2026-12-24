@@ -28,7 +28,9 @@ the polling error of the estimate, how differently each party's earlier voters t
 and, for places, how far one place may differ from the country. Step 4 narrows the draws more than it
 earns, so each also gets a random change of its links, with the size that made New Zealand's ranges hold.
 
-Undecided people and those who would not vote are left out. A group that the polls together interviewed
+Undecided people and those who would not vote are left out where a poll publishes them apart (Pitagórica).
+Aximage has already shared its undecided out among the parties, partly by their earlier vote, so its tables
+can read a little more loyal than its respondents. A group that the polls together interviewed
 fewer than 100 times (`MIN_PEOPLE`) has no row in the page's file, and no balance with abstention is given
 for today: its size is an assumption (`NEW_VOTERS`).
 
@@ -99,6 +101,7 @@ the page as soon as the file is there.
 
 **Publishing.** The hourly job (`docs/live_nowcast.md`) writes the file after each new estimate only
 if `TRANSFERS` names the folder above. The owner allowed the use of the breakdowns on this page on 24
-December 2026. To turn the page on: add `TRANSFERS` to the environment of `ops/launchd/pt.estimador.nowcast.plist`,
-reload the job, and run `scripts/nowcast_daily.sh --publish-run outputs/ACCEPTED_...` with it set. To
-turn it off: unset it and delete the file from estimador-web's main.
+December 2026, and the page went up that night. The setting is in the environment of
+`ops/launchd/pt.estimador.nowcast.plist`. After new surveys or a change of the model, refresh the page without
+a new fit: `TRANSFERS=$D scripts/nowcast_daily.sh --publish-run outputs/ACCEPTED_...`. To turn the page
+off: unset it, reload the job, and delete the two files from estimador-web's main.

@@ -7,7 +7,7 @@
   pushes the page's data to estimador-web's main.
 
   This file is not installed by anything. Install (paths are for Bernardo's Mac Studio):
-    git -C ~/code/estimador-web worktree add --detach ~/code/estimador-web-nowcast-publish origin/main
+    git -C ~/code/estimador-web worktree add -d ~/code/estimador-web-nowcast-publish origin/main
     cp ~/code/estimador-elections-live/ops/launchd/pt.estimador.nowcast.plist ~/Library/LaunchAgents/
     launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/pt.estimador.nowcast.plist
   Run now: launchctl kickstart gui/$(id -u)/pt.estimador.nowcast
@@ -29,6 +29,8 @@
   <dict>
     <key>PATH</key><string>/Users/bernardocaldas/.pixi/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
     <key>HOME</key><string>/Users/bernardocaldas</string>
+    <!-- The surveys' tables for the page "Quem mudou" (docs/vote_transfers.md); without it the page is no longer refreshed. -->
+    <key>TRANSFERS</key><string>/Users/bernardocaldas/code/estimador-data/data/polls/past_vote</string>
   </dict>
   <key>StartInterval</key><integer>3600</integer>
   <key>RunAtLoad</key><false/>
