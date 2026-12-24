@@ -164,6 +164,28 @@ def largest_other(year: int) -> Dict[str, float]:
     return (v.max(axis=1) / v.sum(axis=1).clip(lower=1)).to_dict()
 
 
+@lru_cache(maxsize=None)
+def cds_apart(year: int) -> pd.Series:
+    """Votes by parish of a CDS list that stood apart from PSD's (2009, 2011, 2019, most of 2022).
+
+    Everywhere in this package the two are added up as AD, as they have stood since 2024. Seats are
+    another matter: D'Hondt gives two lists fewer than it gives their sum."""
+    d = _lists(year)
+    own = d[[c for c in d.columns if c.upper().startswith("CDS")]]
+    return own.apply(pd.to_numeric, errors="coerce").fillna(0).sum(axis=1).astype(float)
+
+
+def cds_before(year: int) -> Dict[str, float]:
+    """The part of AD's votes that a CDS list of its own had, by constituency, the last time before
+    `year` that it stood there."""
+    out = {}
+    for y in [y for y in ELECTIONS if y < year]:
+        by_district = lambda v: v.groupby(v.index.map(district_of)).sum()
+        own = by_district(cds_apart(y))
+        out.update((own / by_district(results(y).AD))[own > 0].to_dict())
+    return out
+
+
 # --- the merger of 2013 ------------------------------------------------------------------------
 
 
@@ -300,6 +322,7 @@ class Transition:
     registered0: np.ndarray
     votes1: np.ndarray
     registered1: np.ndarray
+    cds1: np.ndarray  # of AD's votes1, those of a CDS list of its own
     traits: pd.DataFrame
     place: np.ndarray  # km north, km east
     municipality: np.ndarray
@@ -319,7 +342,7 @@ class Transition:
 def transition(first: int, second: int) -> Transition:
     before, after = (
         results(first)[CATEGORIES + ["registered"]],
-        results(second)[CATEGORIES + ["registered"]],
+        results(second)[CATEGORIES + ["registered"]].assign(cds=cds_apart(second)),
     )
     t = traits()
     numbers = t.drop(columns=["name", "population"]).astype(float)
@@ -347,6 +370,7 @@ def transition(first: int, second: int) -> Transition:
         registered0=before.registered.values,
         votes1=after[CATEGORIES].values,
         registered1=after.registered.values,
+        cds1=after.cds.values,
         traits=numbers.drop(columns=["lat", "lon"]),
         place=numbers[["lat", "lon"]].values * np.array([111.0, 85.0]),
         municipality=mun,
@@ -372,6 +396,7 @@ def upcoming() -> Transition:
         registered0=roll,
         votes1=votes.copy(),
         registered1=roll.copy(),
+        cds1=np.zeros(len(ix)),
         traits=numbers.drop(columns=["lat", "lon"]),
         place=numbers[["lat", "lon"]].values * np.array([111.0, 85.0]),
         municipality=mun,

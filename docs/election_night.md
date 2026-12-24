@@ -1,8 +1,9 @@
 # Election night projection
 
 `src/election_night/` turns a partial count into votes and seats with margins. It was written in
-December 2026 and replayed on the nights of 2015, 2019, 2022, 2024 and 2025. The website shows the
-2025 replay at `/eleicoes/noite-eleitoral`.
+December 2026 and replayed on the nights of 2015, 2019, 2022, 2024 and 2025, that of 2019 at the times
+the parishes really came in. The website shows the last four at `/eleicoes/noite-eleitoral`, with a needle
+for who wins and by how much.
 
 ## The problem
 
@@ -31,7 +32,11 @@ guide to the result.
 4. **What is still out.** The process gives every uncounted parish a mean and a joint error. The polls
    (and an exit poll, if one is given) enter last, as measurements of the national total, so they fade by
    themselves as the count grows.
-5. **Seats.** 4,000 draws of votes by constituency go through D'Hondt.
+5. **Seats.** 4,000 draws of votes by constituency go through D'Hondt. PSD and CDS are one party
+   throughout (AD), but where they stood apart (2019, most of 2022) the seats are those of two lists.
+6. **The needle.** For each pair of the three big parties, how far ahead the second is in votes and in
+   seats: the mean, the 90% range and the chance of being ahead (`export_web.leads`). The page puts the
+   needle between the two parties likeliest to win.
 
 ## What the replays show
 
@@ -52,10 +57,10 @@ five nights of the largest error on the big parties, in points (three simulated 
 `regression` is a ridge regression of the change on past vote, size, turnout, census traits and
 constituency, close to what the Washington Post's elex-model does with its default settings.
 
-- Seats in the wrong party, of 226: 10.5 before the count, 4.9 at 1%, 3.2 at 5%, 2.2 at 20%, 0.9 at 50%.
-- The 90% margins held 84 to 91% of the time up to a third of the count, 90 to 99% after it.
+- Seats in the wrong party, of 226: 11.1 before the count, 5.5 at 1%, 3.7 at 5%, 2.2 at 20%, 0.9 at 50%.
+- The 90% margins held 84 to 92% of the time up to a third of the count, 90 to 99% after it.
 - The real winner in seats had 98% or more from 0.5% counted in four of the nights. In 2024, when AD and
-  PS finished two seats apart, one replay gave the runner-up 78% at 5% counted.
+  PS finished two seats apart, one replay gave the runner-up 80% at 5% counted.
 - Other orders of publication (one seed each, error at 1% and 5% counted):
 
 | order | count | regression | projection |
@@ -67,11 +72,42 @@ constituency, close to what the Washington Post's elex-model does with its defau
 | south first | 11.4, 2.8 | 6.1, 2.3 | 2.2, 1.3 |
 | at random | 4.4, 2.3 | 1.0, 0.3 | 0.6, 0.1 |
 
+## The night of 2019, by the clock
+
+One count was recorded as it happened: Nuno Moniz saved the totals of every district every five minutes
+on 6 October 2019 (*Real-time Election Results: Portugal 2019*, UCI Machine Learning Repository,
+https://doi.org/10.24432/C5NS5M, CC BY 4.0). `scripts/rebuild_count_2019.py` finds which parishes came in
+at each step, as the set whose final votes add up to what the district gained, and `clock.py` serves the
+result (`data/election_night/arrivals_2019.csv`). The number of parishes agrees with the official one at
+every time, the voters within 0.2%. Of the 3,136 rows, 999 were in at the first count and 649 are the only
+set that fits; for the others it is the closest found, so another run can swap parishes of like size.
+
+Largest error on the two big parties, in points:
+
+| time | votes counted | count | uniform swing | regression | projection |
+|---|---|---|---|---|---|
+| 20:10 | 6% | 6.4 | 2.3 | 1.1 | 0.2 |
+| 20:50 | 15% | 4.9 | 2.1 | 0.2 | 0.9 |
+| 21:00 | 29% | 3.5 | 1.9 | 0.6 | 0.6 |
+| 21:30 | 47% | 2.7 | 1.5 | 0.1 | 0.1 |
+| 22:00 | 66% | 1.8 | 0.9 | 0.1 | 0.1 |
+| 23:00 | 92% | 0.5 | | 0.0 | 0.0 |
+
+- The projection is never more than 0.9 points off, and has PS first in 99% of the draws from the first
+  count on. Between 20:50 and 21:20 the regression did better on the two big parties, and the 90% margins
+  held for only 6 to 8 of the ten categories; outside that half hour they held for 7 to 10.
+- There is no "1% counted" on a real night. The first official figures, just after 20:00 when the Azores
+  close, already hold the villages: 952 parishes and 6% of the votes in 2019, 1,353 parishes and 9% in
+  2025. The replays on the website start at 8%.
+- Counts are taken back. At 22:25 a parish of Fafe was withdrawn for five minutes, and until 21:20 a
+  typing error had 206 votes of PSD down as PNR's in Viseu. A live reader must accept both.
+
 ## What to keep in mind
 
-- **The order of publication is simulated.** Nobody kept the real one. `replay.order(…, "size")` (log of
-  the roll plus noise of 0.9, the Azores an hour later) lands within half a point of the counts reported
-  on the night of 2025 at 20:14 (1,227 parishes) and at 21:00. The next night should be recorded.
+- **The order of publication is simulated for every night but 2019.** Nobody kept the real one.
+  `replay.order(…, "size")` (log of the roll plus noise of 0.9, the Azores an hour later) lands within half
+  a point of the counts reported by the news in 2024 and 2025. An order fitted to the times of 2019 did no
+  better on those reports. The next night should be recorded.
 - **The margins' width was set on these same nights.** One factor, `SPREAD = 2.2`, multiplies every link
   variance. The next night may go worse than the table says.
 - **Where it misses early.** The most educated city parishes report last and are the least like the first
@@ -95,6 +131,7 @@ python -m src.election_night.learn                     # links.json, about 90 se
 python -m src.election_night.replay --orders size --seeds 3 --jobs 3 --out outputs/night_replay.parquet
 python -m src.election_night.export_web --web ../estimador-web --record outputs/night_replay.parquet
 python -m src.election_night.export_web --draws outputs/night_2025.npz   # the national votes, draw by draw
+python scripts/rebuild_count_2019.py <folder of UCI 513>   # the times of 2019, about 15 minutes on two cores
 ```
 
 Before any count the same model gives the vote in each municipality: see `docs/municipalities.md`.

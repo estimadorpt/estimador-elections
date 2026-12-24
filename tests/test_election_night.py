@@ -3,9 +3,10 @@
 import numpy as np
 import pytest
 
-from src.election_night import replay
+from src.election_night import clock, replay
 from src.election_night.covariance import Parishes
 from src.election_night.expected import swing
+from src.election_night.export_web import leads
 from src.election_night.learn import correlation, variances
 from src.election_night.parishes import (
     CATEGORIES,
@@ -178,3 +179,71 @@ def test_the_2025_count_gives_the_official_domestic_seats():
     assert z.sum() == 226
     got = dict(zip(CATEGORIES, z.tolist()))
     assert {k: got.get(k, 0) for k in official} == official
+
+
+@pytest.mark.parametrize(
+    "year, ps, ad, first_count",
+    [(2019, 106, 82, 0.061), (2022, 117, 76, None)],
+)
+def test_psd_and_cds_win_seats_as_the_two_lists_they_were(year, ps, ad, first_count):
+    n = replay.night(year)
+    votes, z = replay.result(n)
+    assert z.sum() == 226
+    assert (z[1], z[0]) == (ps, ad)
+    # one list with the votes of both would have won more
+    together = seats(
+        (n.in_district.T @ n.t.votes1)[None],
+        n.district_names,
+        replay.seats_by_district(year),
+        largest_other(year),
+    )
+    assert together[0, :, 0].sum() > ad
+    # and the part of CDS is read from the parishes in, not from the final count
+    none = np.zeros(len(n.t), bool)
+    assert set(replay.cds_part(n, none)) == set(replay.cds_part(n, ~none))
+    if first_count:
+        counted = clock.counted_by(n.t.codes, "20:10")
+        assert counted.sum() == 952
+        cast = n.p.cast1
+        assert cast[counted].sum() / cast.sum() == pytest.approx(first_count, abs=0.001)
+
+
+# --- the needle ---
+
+
+def test_the_lead_is_signed_towards_the_second_party_and_a_tie_counts_half():
+    share = np.zeros((4, 9))
+    share[:, 0], share[:, 1] = [0.30, 0.31, 0.32, 0.29], 0.30  # AD, PS
+    z = np.zeros((4, 9), int)
+    z[:, 0], z[:, 1] = [80, 81, 79, 82], 80
+    lead = leads(share, z)["PS-AD"]
+    assert lead["votes"][1] == pytest.approx(0.5)
+    assert lead["votes"][3] == pytest.approx(0.625)  # ahead twice, level once
+    assert lead["seats"][1] == pytest.approx(0.5)
+    assert lead["seats"][3] == pytest.approx(0.625)
+    assert lead["votes"][0] < lead["votes"][1] < lead["votes"][2]
+
+
+# --- the clock of 2019 ---
+
+
+def test_the_2019_night_ends_with_every_parish_in():
+    codes = transition(2015, 2019).codes
+    times = clock.times()
+    assert times[0] == "20:10"
+    assert clock.minute("00:30") > clock.minute("23:55")
+    assert clock.counted_by(codes, times[-1]).all()
+    grows = [clock.counted_by(codes, t).sum() for t in times[::6]]
+    assert grows == sorted(grows)
+    assert sorted(clock.sequence(codes)) == list(range(len(codes)))
+
+
+def test_a_parish_withdrawn_during_the_night_is_not_counted_until_it_is_back():
+    d = clock.arrivals()
+    back = d[d["in"] < 0].iloc[0]
+    before = d[(d.code == back.code) & (d.minute < back.minute)]
+    after = d[(d.code == back.code) & (d.minute > back.minute)]
+    seen = lambda t: bool(clock.counted_by([back.code], t)[0])
+    assert seen(before.time.iloc[-1])
+    assert not seen(back.time)
+    assert seen(after.time.iloc[-1])

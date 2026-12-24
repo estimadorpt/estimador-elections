@@ -281,15 +281,22 @@ def seats(
     districts: Sequence[str],
     seat_map: Dict[str, int],
     other: Dict[str, float],
+    cds: Optional[Dict[str, float]] = None,
 ) -> np.ndarray:
     """Seats (n, districts, 9 lists). The last list is the largest of the others: it stands with the
-    share `other` of their votes it had last time in that constituency (JPP in Madeira).
+    share `other` of their votes it had last time in that constituency (JPP in Madeira). `cds` is the
+    part of AD's votes that went to a CDS list of its own, where there was one: AD's seats are then
+    those of the two lists together.
     """
     out = np.zeros((votes.shape[0], len(districts), 9), int)
     for j, d in enumerate(districts):
-        v = votes[:, j, :9].copy()
+        apart = (cds or {}).get(d, 0.0)
+        v = np.column_stack([votes[:, j, :9], apart * votes[:, j, 0]])
+        v[:, 0] *= 1 - apart
         v[:, 8] *= other.get(d, 0.0)
-        out[:, j] = dhondt(v, seat_map[d])
+        z = dhondt(v, seat_map[d])
+        out[:, j] = z[:, :9]
+        out[:, j, 0] += z[:, 9]
     return out
 
 

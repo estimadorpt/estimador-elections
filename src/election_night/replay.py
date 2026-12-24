@@ -36,6 +36,7 @@ from .parishes import (
     INPUTS,
     PAIRS,
     K,
+    cds_before,
     largest_other,
     transition,
 )
@@ -53,6 +54,9 @@ BIG = {
 }
 
 
+CDS_WEIGHT = 5000  # votes
+
+
 @lru_cache(maxsize=None)
 def polls_before(year: int) -> Dict[str, float]:
     with open(os.path.join(INPUTS, "polls_before.json"), encoding="utf-8") as f:
@@ -68,6 +72,23 @@ def seats_by_district(year: int) -> Dict[str, int]:
 def night(year: int, **options) -> Night:
     first = next(a for a, b in PAIRS if b == year)
     return Night(transition(first, year), polls_before(year), **options)
+
+
+def cds_part(n: Night, counted: np.ndarray) -> Dict[str, float]:
+    """The part of AD's votes that a CDS list of its own holds, in the constituencies where one stands:
+    the parishes counted so far, leaning on the last time it stood there (`CDS_WEIGHT` votes).
+    """
+    here = lambda v, which: np.bincount(
+        n.district_no[which], v[which], len(n.district_names)
+    )
+    stands = here(n.t.cds1, slice(None)) > 0  # known before the vote, from the ballot
+    own, both = here(n.t.cds1, counted), here(n.t.votes1[:, 0], counted)
+    before = cds_before(n.t.second) if stands.any() else {}
+    return {
+        d: (own[j] + CDS_WEIGHT * before.get(d, 0.15)) / (both[j] + CDS_WEIGHT)
+        for j, d in enumerate(n.district_names)
+        if stands[j]
+    }
 
 
 def order(n: Night, kind: str = "size", seed: int = 0) -> np.ndarray:
@@ -156,6 +177,22 @@ def simpler(n: Night, counted: np.ndarray) -> Dict[str, np.ndarray]:
     return out
 
 
+def result(n: Night) -> Tuple[np.ndarray, np.ndarray]:
+    """The final votes of the country by category, and the seats of the nine lists."""
+    votes = (n.in_district.T @ n.t.votes1)[None]
+    own = np.bincount(n.district_no, n.t.cds1) / np.bincount(
+        n.district_no, n.t.votes1[:, 0]
+    )
+    z = seats(
+        votes,
+        n.district_names,
+        seats_by_district(n.t.second),
+        largest_other(n.t.second),
+        dict(zip(n.district_names, own)),
+    )
+    return votes[0].sum(0), z[0].sum(0)
+
+
 # --- exit polls --------------------------------------------------------------------------------
 
 
@@ -229,9 +266,7 @@ def _job(a) -> list:
     cats, truth = CATEGORIES, n.p.t.votes1.sum(0) / n.p.cast1.sum()
     other = largest_other(n.t.first)
     seat = seats_by_district(year)
-    true_seats = seats(
-        (n.in_district.T @ n.t.votes1)[None], n.district_names, seat, other
-    )[0].sum(0)
+    true_seats = result(n)[1]
     first = int(np.argmax(true_seats))
     versions = {"ours": {}, "no polls": {"polls": False}}
     if exits:
@@ -258,12 +293,11 @@ def _job(a) -> list:
                             },
                         }
                     )
-            state = n.update(counted)
+            state, cds = n.update(counted), cds_part(n, counted)
             for name, options_ in versions.items():
                 v = n.draws(state, n=1000, seed=seed, **options_)
-                s, z = national_shares(v), seats(v, n.district_names, seat, other).sum(
-                    1
-                )
+                s = national_shares(v)
+                z = seats(v, n.district_names, seat, other, cds).sum(1)
                 low, q1, q3, high = np.quantile(s, [0.05, 0.25, 0.75, 0.95], axis=0)
                 zlow, zhigh = np.quantile(z, [0.05, 0.95], axis=0)
                 tie = np.random.default_rng(0).random(z.shape) * 0.01
