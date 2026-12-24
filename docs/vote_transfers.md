@@ -27,6 +27,7 @@ the polling error of the estimate and, for places, how far one place may differ 
 | The same, forgetting 5% to 25% | 4.8% with, 3.2% without |
 | The same, no forgetting | 7.5% with, 2.2% without |
 | New Zealand's true split votes, 30% of splits hidden from the survey | 1.9% with, 5.6% without; the two cross at about 20% hidden |
+| New Zealand, a simulated survey of 1,350 fitted to the national totals | 3.0% to 3.7% misplaced over seven elections (20% to 27% if nobody splits) |
 | New Zealand, results by polling place only, no survey | 3.0% to 4.4% misplaced over seven elections |
 | Election night, six pairs of New Zealand elections | 2% to 5% |
 | One place: New Zealand's national links on each electorate's totals | 3% to 4% on average, 18% at worst |
