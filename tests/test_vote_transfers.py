@@ -14,6 +14,7 @@ from src.vote_transfers.model import Survey, TransferModel, recall
 from src.vote_transfers.night import fit_totals
 from src.vote_transfers.night import main as night_main
 from src.vote_transfers.night import night_draws, read_projection
+from src.vote_transfers.pairs import with_parishes
 from src.vote_transfers.results import national_result, parish_pair, parish_results
 from src.vote_transfers.tables import COLUMNS, read_tables
 
@@ -83,6 +84,22 @@ def test_the_night_holds_the_projection_of_each_draw():
     np.testing.assert_allclose(out.sum(1), votes, atol=1e-6)
     share = out[:, 0, 0] / out[:, 0].sum(1)
     assert share.std() > 0.02  # the links' own doubt is in the draws
+
+
+def test_parishes_mend_a_survey_that_leans_and_keep_every_total():
+    rng = np.random.default_rng(3)
+    truth = _truth(4)
+    town = np.repeat(np.arange(12), 15)
+    links = (truth / truth.sum(1, keepdims=True)) * np.exp(rng.normal(0, 0.2, (12, K, K)))[town]
+    earlier = 3000 * rng.dirichlet(ROWS * 25, len(town)) + 1
+    tables = links / links.sum(2, keepdims=True) * earlier[:, :, None]
+    true, later = tables.sum(0) / tables.sum(), tables.sum(1)
+    leaning = true * np.exp(rng.normal(0, 0.4, (K, K)))
+    leaning = fit_totals(leaning, earlier.sum(0), later.sum(0)) / earlier.sum()
+    moved = with_parishes(leaning, town, earlier, later)
+    assert _misplaced(moved, true) < 0.8 * _misplaced(leaning, true)
+    np.testing.assert_allclose(moved.sum(1), earlier.sum(0) / earlier.sum(), atol=1e-6)
+    np.testing.assert_allclose(moved.sum(0), later.sum(0) / earlier.sum(), atol=1e-6)
 
 
 def test_the_night_reads_the_projection_and_refuses_a_broken_one(tmp_path, capsys):

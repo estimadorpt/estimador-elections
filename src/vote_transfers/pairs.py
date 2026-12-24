@@ -1,5 +1,10 @@
 """The tables between two past elections, for the country and for each mainland município.
 
+The surveys' model gives a first table. Every parish's results then move it: each município gets a table
+of its own that fits its parishes, and the sum of those tables and the surveys' settle on one in between.
+On New Zealand's true counts, and on a polling house left out of Portugal's two pairs, this beats either
+source alone (docs/vote_transfers.md).
+
     pixi run python -m src.vote_transfers.pairs --surveys <folder> --out <folder>
 
 `--surveys` holds surveys_<first>_<second>.json, the surveys of each pair as `Survey` fields. Like
@@ -27,8 +32,15 @@ from .model import Survey, TransferModel
 from .night import CHANGE_BETWEEN_PLACES, fit_totals
 from .results import parish_pair, parish_results
 
-DRAWS, SEED = 1500, 5
+DRAWS, SEED = 200, 5  # draws of the surveys' model, each taken through the parishes
+CHANGES = 5  # changes of the links per draw, so 1,000 tables
 PLACE_DRAWS = 200
+# How far each round goes from the surveys' table to the parishes'. Between 0.9 and 0.98 the tests
+# barely tell the values apart.
+PARISH_WEIGHT, ROUNDS = 0.95, 40
+# What the draws leave out: with this change of the links (sd of the logarithm) the 90% ranges held
+# 96% of New Zealand's true shares; without it, 62%.
+LEFT_OUT = 0.2
 SHOWN = ("AD", "PS", "CH", ABSTAINED)
 
 
@@ -41,11 +53,36 @@ def read_surveys(path: str) -> List[Survey]:
     ]
 
 
-def fit_pair(surveys: List[Survey], first: int, second: int) -> Tuple[TransferModel, np.ndarray, float]:
-    """The model, its draws (shares of the roll) and the roll, on the mainland's official totals."""
+def with_parishes(table: np.ndarray, town: np.ndarray, earlier: np.ndarray, later: np.ndarray) -> np.ndarray:
+    """The surveys' `table` moved by the parishes (`earlier` and `later`, parishes x K people; `town`
+    numbers each one's município). Shares of the roll, on the parishes' totals."""
+    k = table.shape[0]
+    rows, cols = earlier.sum(0), later.sum(0)
+    surveys = fit_totals(table, rows, cols)
+    links = np.repeat((surveys / surveys.sum(1, keepdims=True))[None], town.max() + 1, 0)
+    for _ in range(ROUNDS):
+        towns = np.zeros(links.shape)
+        np.add.at(towns, town, fit_totals(links[town], earlier, later, steps=8))
+        country = towns.sum(0)
+        middle = fit_totals(country**PARISH_WEIGHT * (surveys + 1e-3) ** (1 - PARISH_WEIGHT), rows, cols, steps=60)
+        links = towns * (middle / np.maximum(country, 1e-9)) + 1e-6
+        links /= links.sum(2, keepdims=True)
+    return fit_totals(links[town], earlier, later, steps=40).sum(0) / rows.sum()
+
+
+def fit_pair(surveys: List[Survey], first: int, second: int) -> Tuple[np.ndarray, np.ndarray, float]:
+    """The table, its draws (shares of the roll) and the roll, on the mainland's official totals."""
     rows, cols = parish_results(first, True).sum().to_numpy(), parish_results(second, True).sum().to_numpy()
+    roll, cols = rows.sum(), cols * rows.sum() / cols.sum()
     model = TransferModel(surveys, rows, cols, len(CATEGORIES) - 1).fit()
-    return model, model.draws(DRAWS, seed=SEED), float(rows.sum())
+    codes, earlier, later = parish_pair(first, second)
+    town = np.unique([c[:4] for c in codes], return_inverse=True)[1]
+    table = fit_totals(with_parishes(model.table, town, earlier, later), rows, cols) / roll
+    draws = np.stack([with_parishes(t, town, earlier, later) for t in model.draws(DRAWS, seed=SEED)])
+    draws = np.repeat(draws, CHANGES, 0)
+    draws *= np.exp(np.random.default_rng(SEED).normal(0, LEFT_OUT, draws.shape))
+    people = (np.repeat(m[None], len(draws), 0) for m in (rows, cols))
+    return table, fit_totals(draws, *people) / roll, float(roll)
 
 
 def again(tables: np.ndarray) -> Dict[str, Dict[str, list]]:
@@ -71,7 +108,7 @@ def net(tables: np.ndarray, scale: float = 1.0) -> List[dict]:
     return sorted(out, key=lambda r: -r["votes"][0])
 
 
-def by_municipio(table: np.ndarray, draws: np.ndarray, first: int, second: int) -> Dict[str, list]:
+def by_municipio(draws: np.ndarray, first: int, second: int) -> Dict[str, list]:
     """The national links fitted to every parish's totals and added up by município. The margins
     carry the doubt in the links and how far one place may differ from the country."""
     codes, a, b = parish_pair(first, second)
@@ -107,19 +144,19 @@ def main(argv=None) -> int:
         return 2
     history = []
     for first, second in ((int(a), int(b)) for a, b in found):
-        model, draws, roll = fit_pair(
+        table, draws, roll = fit_pair(
             read_surveys(os.path.join(args.surveys, f"surveys_{first}_{second}.json")), first, second
         )
         save(
             f"links_{first}_{second}.json",
-            {"pair": [first, second], "categories": CATEGORIES, "table": model.table.tolist()},
+            {"pair": [first, second], "categories": CATEGORIES, "table": table.tolist()},
         )
         history.append(
             {"from": first, "to": second, "again": {p: again(draws)[p] for p in PARTIES}, "net": net(draws, roll)}
         )
-        latest = (model.table, draws, first, second)
+        latest = (draws, first, second)
     save("history.json", history)
-    first, second = latest[2:]
+    first, second = latest[1:]
     save(
         f"places_{first}_{second}.json",
         {"schema": 1, "kind": "vote-transfers-places", "from": first, "to": second, "places": by_municipio(*latest)},
