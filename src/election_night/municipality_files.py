@@ -28,13 +28,13 @@ import pandas as pd
 
 from .municipalities import SHOWN_OTHER, other_lists, tenths
 from .parishes import (
-    _COLUMN,
     _NOT_LISTS,
     CATEGORIES,
     DISTRICTS,
     ELECTIONS,
     INPUTS,
     _lists,
+    column_of,
     district_of,
     results,
     traits,
@@ -90,10 +90,10 @@ def came_first(year: int, digits: int = 4) -> pd.Series:
     if (
         year in COALITION_BY_REGION
     ):  # one coalition, under another name in some districts
-        kin = [c for c in names if _COLUMN.get(c.upper().replace(" ", "")) == "AD"]
+        kin = [c for c in names if column_of(c) == "AD"]
         v.loc["", "AD"] = v.loc["", kin].sum()
     top = v.idxmax(axis=1)
-    return top.map(lambda c: _COLUMN.get(c.upper().replace(" ", ""), c))
+    return top.map(lambda c: column_of(c) or c)
 
 
 def like_its_people(folds: int = 5) -> pd.DataFrame:

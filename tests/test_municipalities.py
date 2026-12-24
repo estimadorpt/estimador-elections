@@ -61,7 +61,7 @@ def test_the_next_election_starts_from_the_last_and_reads_nothing_after_it():
 def test_of_a_presidential_election_only_the_party_whose_leader_ran_counts():
     assert between("presidenciais_2021").columns.tolist() == ["CH", "votes"]
     now = between("presidenciais_2026")
-    assert len(now) == 308 and now.columns.tolist() == ["CH", "votes"]
+    assert len(now) == 3092 and now.columns.tolist() == ["CH", "votes"]
     assert now.CH.sum() / now.votes.sum() == pytest.approx(0.228, abs=0.002)
 
 

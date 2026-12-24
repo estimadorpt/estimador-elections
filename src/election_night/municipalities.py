@@ -21,7 +21,7 @@ import os
 import time
 from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
-from typing import Dict, List, Optional, Tuple
+from typing import List, Optional, Tuple
 
 import numpy as np
 import pandas as pd
@@ -30,13 +30,12 @@ from .covariance import OUTPUTS, Parishes, history, links, shared_links
 from .expected import NEW, swing
 from .learn import correlation, variances
 from .parishes import (
-    _COLUMN,
     _NOT_LISTS,
-    CATEGORIES,
     PARTIES,
     K,
     Transition,
     _lists,
+    column_of,
     upcoming,
 )
 from .projection import CARRY_SD, OTHER_ERROR, UNPOLLED_ERROR
@@ -52,11 +51,7 @@ def other_lists(year: int) -> pd.DataFrame:
     """By municipality: the largest of the lists that are not among the eight, its share of all votes
     cast there, and the part of the 'other lists' votes that it holds."""
     d = _lists(year)
-    names = [
-        c
-        for c in d.columns
-        if c not in _NOT_LISTS and c.upper().replace(" ", "") not in _COLUMN
-    ]
+    names = [c for c in d.columns if c not in _NOT_LISTS and column_of(c) is None]
     mun = d.index.str[:4]
     v = d[names].apply(pd.to_numeric, errors="coerce").fillna(0).groupby(mun).sum()
     cast = pd.to_numeric(d.number_voters, errors="coerce").groupby(mun).sum()

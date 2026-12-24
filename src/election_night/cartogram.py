@@ -64,6 +64,8 @@ def layout(place: np.ndarray, votes: np.ndarray, district: np.ndarray) -> dict:
     bottom = (p[mainland] + side[mainland, None] / 2).max(0)[1]
     for name, shorter in SHORTER.items():
         here = district == name
+        if not here.any():
+            continue
         q = pushed_apart(east_south[here] * scale * shorter, side[here])
         q -= (q - side[here, None] / 2).min(0)
         size = (q + side[here, None] / 2).max(0)

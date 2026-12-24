@@ -11,7 +11,7 @@ at `/eleicoes/proximas-legislativas/concelhos` and `/eleicoes/concelho/<name>`.
    of all votes cast, as in the official results, so they are a little lower than on the live page.
 2. **The rule.** For every draw, each parish gets its last result moved to the country's new shares: a
    falling party loses in proportion everywhere, a rising one gains half in proportion and half evenly.
-   Chega's part also carries a quarter of how each municipality voted for André Ventura in January 2026
+   Chega's part also carries a quarter of how each parish voted for André Ventura in January 2026
    against what its 2025 vote suggested.
 3. **What no poll can see.** How a place departs from the rule is drawn with the links of the election
    night (`covariance.py`): shared with neighbours, the district, places like it. The variances are the

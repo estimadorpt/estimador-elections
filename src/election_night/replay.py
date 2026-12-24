@@ -21,7 +21,7 @@ import os
 import time
 from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
-from typing import Dict, Optional, Tuple
+from typing import Dict, List, Optional, Tuple
 
 import numpy as np
 import pandas as pd
@@ -35,7 +35,9 @@ from .parishes import (
     ELECTIONS,
     INPUTS,
     PAIRS,
+    PARTIES,
     K,
+    Transition,
     cds_before,
     largest_other,
     transition,
@@ -69,19 +71,30 @@ def seats_by_district(year: int) -> Dict[str, int]:
     return {name[d]: int(n) for d, n in seat_map(ELECTIONS[year]).items()}
 
 
+def not_standing(t: Transition) -> List[str]:
+    """The parties without a list of their own that year (Chega and Iniciativa Liberal in 2015): the
+    ballot is known before the vote."""
+    return [p for k, p in enumerate(PARTIES) if t.votes1[:, k].sum() == 0]
+
+
 def night(year: int, **options) -> Night:
     first = next(a for a, b in PAIRS if b == year)
-    return Night(transition(first, year), polls_before(year), **options)
+    t = transition(first, year)
+    return Night(t, polls_before(year), absent=not_standing(t), **options)
 
 
-def cds_part(n: Night, counted: np.ndarray) -> Dict[str, float]:
+def cds_part(
+    n: Night, counted: np.ndarray, stands: Optional[np.ndarray] = None
+) -> Dict[str, float]:
     """The part of AD's votes that a CDS list of its own holds, in the constituencies where one stands:
     the parishes counted so far, leaning on the last time it stood there (`CDS_WEIGHT` votes).
+    `stands` says where that is, a mask over the constituencies: the ballot is known before the vote.
     """
     here = lambda v, which: np.bincount(
         n.district_no[which], v[which], len(n.district_names)
     )
-    stands = here(n.t.cds1, slice(None)) > 0  # known before the vote, from the ballot
+    if stands is None:
+        stands = here(n.t.cds1, slice(None)) > 0
     own, both = here(n.t.cds1, counted), here(n.t.votes1[:, 0], counted)
     before = cds_before(n.t.second) if stands.any() else {}
     return {

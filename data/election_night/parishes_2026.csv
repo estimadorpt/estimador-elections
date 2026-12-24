@@ -1,0 +1,3260 @@
+district,municipality,parish,code,roll
+Aveiro,Águeda,Aguada de Cima,010103,3597
+Aveiro,Águeda,Fermentelos,010109,2809
+Aveiro,Águeda,Macinhata do Vouga,010112,2990
+Aveiro,Águeda,Valongo do Vouga,010119,4205
+Aveiro,Águeda,Borralha,010121,1877
+Aveiro,Águeda,Águeda,010121,9769
+Aveiro,Águeda,Aguada de Baixo,010122,1215
+Aveiro,Águeda,Barrô,010122,1617
+Aveiro,Águeda,Agadão,010123,304
+Aveiro,Águeda,Belazaima do Chão,010123,464
+Aveiro,Águeda,Castanheira do Vouga,010123,541
+Aveiro,Águeda,Recardães e Espinhel,010124,5297
+Aveiro,Águeda,Travassô e Óis da Ribeira,010125,2019
+Aveiro,Águeda,"Trofa, Segadães e Lamas do Vouga",010126,4062
+Aveiro,Águeda,Préstimo e Macieira de Alcoba,010127,747
+Aveiro,Albergaria-a-Velha,Alquerubim,010202,2081
+Aveiro,Albergaria-a-Velha,Angeja,010203,1757
+Aveiro,Albergaria-a-Velha,Branca,010204,4987
+Aveiro,Albergaria-a-Velha,Ribeira de Fráguas,010206,1397
+Aveiro,Albergaria-a-Velha,Albergaria-a-Velha e Valmaior,010209,9684
+Aveiro,Albergaria-a-Velha,São João de Loure e Frossos,010210,2516
+Aveiro,Anadia,Avelãs de Caminho,010304,1027
+Aveiro,Anadia,Avelãs de Cima,010305,1788
+Aveiro,Anadia,Moita,010307,2052
+Aveiro,Anadia,Sangalhos,010309,3500
+Aveiro,Anadia,São Lourenço do Bairro,010310,2203
+Aveiro,Anadia,Vila Nova de Monsarros,010312,1486
+Aveiro,Anadia,Vilarinho do Bairro,010313,2570
+Aveiro,Anadia,"Amoreira da Gândara, Paredes do Bairro e Ancas",010316,2410
+Aveiro,Anadia,Arcos e Mogofores,010317,5469
+Aveiro,Anadia,"Tamengos, Aguim e Óis do Bairro",010318,2942
+Aveiro,Arouca,Alvarenga,010402,928
+Aveiro,Arouca,Chave,010407,1167
+Aveiro,Arouca,Escariz,010409,1903
+Aveiro,Arouca,Fermedo,010411,1140
+Aveiro,Arouca,Mansores,010413,994
+Aveiro,Arouca,Moldes,010414,1081
+Aveiro,Arouca,Rossas,010415,1350
+Aveiro,Arouca,Santa Eulália,010416,1990
+Aveiro,Arouca,São Miguel do Mato,010417,609
+Aveiro,Arouca,Tropeço,010418,1026
+Aveiro,Arouca,Urrô,010419,876
+Aveiro,Arouca,Várzea,010420,462
+Aveiro,Arouca,Arouca e Burgo,010421,4759
+Aveiro,Arouca,Cabreiros e Albergaria da Serra,010422,231
+Aveiro,Arouca,Canelas e Espiunca,010423,994
+Aveiro,Arouca,Covelo de Paivó e Janarde,010424,180
+Aveiro,Aveiro,Aradas,010501,8420
+Aveiro,Aveiro,Cacia,010502,6255
+Aveiro,Aveiro,Esgueira,010505,11620
+Aveiro,Aveiro,Oliveirinha,010508,4155
+Aveiro,Aveiro,São Bernardo,010510,4600
+Aveiro,Aveiro,São Jacinto,010511,816
+Aveiro,Aveiro,Santa Joana,010513,7124
+Aveiro,Aveiro,Eixo e Eirol,010515,5411
+Aveiro,Aveiro,"Requeixo, Nossa Senhora de Fátima e Nariz",010516,4061
+Aveiro,Aveiro,Glória e Vera Cruz,010517,17701
+Aveiro,Castelo de Paiva,Fornos,010602,1130
+Aveiro,Castelo de Paiva,Real,010606,1038
+Aveiro,Castelo de Paiva,Santa Maria de Sardoura,010607,2013
+Aveiro,Castelo de Paiva,São Martinho de Sardoura,010608,1588
+Aveiro,Castelo de Paiva,Paraíso,010610,761
+Aveiro,Castelo de Paiva,Pedorido,010610,1214
+Aveiro,Castelo de Paiva,Raiva,010610,1906
+Aveiro,Castelo de Paiva,Bairros,010611,1695
+Aveiro,Castelo de Paiva,Sobrado,010611,2698
+Aveiro,Espinho,Espinho,010702,9998
+Aveiro,Espinho,Paramos,010704,3019
+Aveiro,Espinho,Silvalde,010705,5630
+Aveiro,Espinho,Anta,010706,9501
+Aveiro,Espinho,Guetim,010706,1182
+Aveiro,Estarreja,Avanca,010801,5328
+Aveiro,Estarreja,Pardilhó,010805,3830
+Aveiro,Estarreja,Salreu,010806,3295
+Aveiro,Estarreja,Beduído,010808,6920
+Aveiro,Estarreja,Veiros,010808,2207
+Aveiro,Estarreja,Canelas e Fermelã,010809,2525
+Aveiro,Santa Maria da Feira,Argoncilhe,010901,7563
+Aveiro,Santa Maria da Feira,Arrifana,010902,5623
+Aveiro,Santa Maria da Feira,Escapães,010904,3071
+Aveiro,Santa Maria da Feira,Fiães,010907,6758
+Aveiro,Santa Maria da Feira,Fornos,010908,3054
+Aveiro,Santa Maria da Feira,Lourosa,010913,7734
+Aveiro,Santa Maria da Feira,Milheirós de Poiares,010914,3288
+Aveiro,Santa Maria da Feira,Mozelos,010916,6625
+Aveiro,Santa Maria da Feira,Nogueira da Regedoura,010917,5277
+Aveiro,Santa Maria da Feira,São Paio de Oleiros,010918,3451
+Aveiro,Santa Maria da Feira,Paços de Brandão,010919,4375
+Aveiro,Santa Maria da Feira,Rio Meão,010921,4496
+Aveiro,Santa Maria da Feira,Romariz,010922,2768
+Aveiro,Santa Maria da Feira,Sanguedo,010924,3194
+Aveiro,Santa Maria da Feira,Santa Maria de Lamas,010925,4417
+Aveiro,Santa Maria da Feira,São João de Ver,010926,9896
+Aveiro,Santa Maria da Feira,Caldas de São Jorge,010932,2513
+Aveiro,Santa Maria da Feira,Pigeiros,010932,993
+Aveiro,Santa Maria da Feira,Canedo,010933,5678
+Aveiro,Santa Maria da Feira,Vale,010933,1642
+Aveiro,Santa Maria da Feira,Vila Maior,010933,1413
+Aveiro,Santa Maria da Feira,Gião,010934,1700
+Aveiro,Santa Maria da Feira,Guisande,010934,1175
+Aveiro,Santa Maria da Feira,Lobão,010934,5361
+Aveiro,Santa Maria da Feira,Louredo,010934,1276
+Aveiro,Santa Maria da Feira,"Santa Maria da Feira, Travanca, Sanfins e Espargo",010935,17703
+Aveiro,Santa Maria da Feira,Mosteirô,010936,1836
+Aveiro,Santa Maria da Feira,São Miguel de Souto,010936,4261
+Aveiro,Ílhavo,Gafanha da Encarnação,011005,5211
+Aveiro,Ílhavo,Gafanha da Nazaré,011006,14111
+Aveiro,Ílhavo,Gafanha do Carmo,011007,1798
+Aveiro,Ílhavo,Ílhavo (São Salvador),011008,15268
+Aveiro,Mealhada,Barcouço,011102,1878
+Aveiro,Mealhada,Casal Comba,011103,2866
+Aveiro,Mealhada,Luso,011104,2157
+Aveiro,Mealhada,Pampilhosa,011106,3501
+Aveiro,Mealhada,Vacariça,011107,1559
+Aveiro,Mealhada,Antes,011109,850
+Aveiro,Mealhada,Mealhada,011109,3880
+Aveiro,Mealhada,Ventosa do Bairro,011109,937
+Aveiro,Murtosa,Bunheiro,011201,2410
+Aveiro,Murtosa,Monte,011202,1557
+Aveiro,Murtosa,Murtosa,011203,3196
+Aveiro,Murtosa,Torreira,011204,2831
+Aveiro,Oliveira de Azeméis,Carregosa,011301,3056
+Aveiro,Oliveira de Azeméis,Cesar,011302,2801
+Aveiro,Oliveira de Azeméis,Fajões,011303,2712
+Aveiro,Oliveira de Azeméis,Loureiro,011304,3361
+Aveiro,Oliveira de Azeméis,Macieira de Sarnes,011305,1629
+Aveiro,Oliveira de Azeméis,Ossela,011310,1782
+Aveiro,Oliveira de Azeméis,São Martinho da Gândara,011315,1759
+Aveiro,Oliveira de Azeméis,São Roque,011318,4597
+Aveiro,Oliveira de Azeméis,Vila de Cucujães,011319,9304
+Aveiro,Oliveira de Azeméis,Nogueira do Cravo,011320,2499
+Aveiro,Oliveira de Azeméis,Pindelo,011320,2211
+Aveiro,Oliveira de Azeméis,"O. Azeméis, Riba-Ul, Ul, Macinhata Seixa, Madail",011321,18676
+Aveiro,Oliveira de Azeméis,"Pinheiro da Bemposta, Travanca e Palmaz",011322,6346
+Aveiro,Oliveira do Bairro,Oiã,011403,6894
+Aveiro,Oliveira do Bairro,Oliveira do Bairro,011404,5721
+Aveiro,Oliveira do Bairro,Palhaça,011405,2446
+Aveiro,Oliveira do Bairro,"Bustos, Troviscal e Mamarrosa",011407,5880
+Aveiro,Ovar,Cortegaça,011502,3439
+Aveiro,Ovar,Esmoriz,011503,11192
+Aveiro,Ovar,Maceda,011504,3205
+Aveiro,Ovar,Válega,011507,6251
+Aveiro,Ovar,Arada,011509,2941
+Aveiro,Ovar,Ovar,011509,16665
+Aveiro,Ovar,São João,011509,5665
+Aveiro,Ovar,São Vicente de Pereira Jusã,011509,1966
+Aveiro,São João da Madeira,São João da Madeira,011601,19279
+Aveiro,Sever do Vouga,Couto de Esteves,011702,685
+Aveiro,Sever do Vouga,Pessegueiro do Vouga,011704,1572
+Aveiro,Sever do Vouga,Rocas do Vouga,011705,1428
+Aveiro,Sever do Vouga,Sever do Vouga,011706,2331
+Aveiro,Sever do Vouga,Talhadas,011708,1044
+Aveiro,Sever do Vouga,Cedrim,011710,680
+Aveiro,Sever do Vouga,Paradela,011710,567
+Aveiro,Sever do Vouga,Dornelas,011711,505
+Aveiro,Sever do Vouga,Silva Escura,011711,1319
+Aveiro,Vagos,Calvão,011801,2036
+Aveiro,Vagos,Gafanha da Boa Hora,011804,3293
+Aveiro,Vagos,Ouca,011805,1647
+Aveiro,Vagos,Sosa,011807,2746
+Aveiro,Vagos,Santo André de Vagos,011810,2002
+Aveiro,Vagos,Covão do Lobo,011812,874
+Aveiro,Vagos,Fonte de Angeão,011812,1262
+Aveiro,Vagos,Ponte de Vagos,011813,1893
+Aveiro,Vagos,Santa Catarina,011813,912
+Aveiro,Vagos,Santo António,011814,1606
+Aveiro,Vagos,Vagos,011814,4331
+Aveiro,Vale de Cambra,Arões,011901,1154
+Aveiro,Vale de Cambra,São Pedro de Castelões,011902,6256
+Aveiro,Vale de Cambra,Cepelos,011903,1200
+Aveiro,Vale de Cambra,Junqueira,011905,827
+Aveiro,Vale de Cambra,Macieira de Cambra,011906,4032
+Aveiro,Vale de Cambra,Roge,011907,1485
+Aveiro,Vale de Cambra,"Vila Chã, Codal e Vila Cova de Perrinho",011910,4711
+Beja,Aljustrel,Ervidel,020102,797
+Beja,Aljustrel,Messejana,020103,695
+Beja,Aljustrel,São João de Negrilhos,020104,1184
+Beja,Aljustrel,Aljustrel,020106,4392
+Beja,Aljustrel,Rio de Moinhos,020106,631
+Beja,Almodôvar,Rosário,020203,548
+Beja,Almodôvar,Santa Cruz,020205,457
+Beja,Almodôvar,São Barnabé,020206,318
+Beja,Almodôvar,Aldeia dos Fernandes,020208,505
+Beja,Almodôvar,Almodôvar,020209,3074
+Beja,Almodôvar,Senhora da Graça dos Padrões,020209,273
+Beja,Almodôvar,Gomes Aires,020210,275
+Beja,Almodôvar,Santa Clara-a-Nova,020210,416
+Beja,Alvito,Alvito,020301,972
+Beja,Alvito,Vila Nova da Baronia,020302,929
+Beja,Barrancos,Barrancos,020401,1262
+Beja,Beja,Baleizão,020502,719
+Beja,Beja,Beringel,020503,1102
+Beja,Beja,Cabeça Gorda,020504,1125
+Beja,Beja,Nossa Senhora das Neves,020506,1314
+Beja,Beja,Santa Clara de Louredo,020510,535
+Beja,Beja,São Matias,020516,423
+Beja,Beja,Albernoa e Trindade,020519,724
+Beja,Beja,Beja (Salvador e Santa Maria da Feira),020520,8883
+Beja,Beja,Beja (Santiago Maior e São João Baptista),020521,11252
+Beja,Beja,Salvada e Quintos,020522,1035
+Beja,Beja,Santa Vitória e Mombeja,020523,726
+Beja,Beja,Trigaches e São Brissos,020524,488
+Beja,Castro Verde,Entradas,020603,542
+Beja,Castro Verde,Santa Bárbara de Padrões,020604,723
+Beja,Castro Verde,São Marcos da Ataboeira,020605,261
+Beja,Castro Verde,Castro Verde e Casével,020606,4468
+Beja,Cuba,Cuba,020701,2541
+Beja,Cuba,Faro do Alentejo,020702,434
+Beja,Cuba,Vila Alva,020703,318
+Beja,Cuba,Vila Ruiva,020704,344
+Beja,Ferreira do Alentejo,Figueira dos Cavaleiros,020803,986
+Beja,Ferreira do Alentejo,Odivelas,020804,371
+Beja,Ferreira do Alentejo,Alfundão,020807,690
+Beja,Ferreira do Alentejo,Peroguarda,020807,252
+Beja,Ferreira do Alentejo,Canhestros,020808,338
+Beja,Ferreira do Alentejo,Ferreira do Alentejo,020808,3474
+Beja,Mértola,Alcaria Ruiva,020901,567
+Beja,Mértola,Corte do Pinto,020902,685
+Beja,Mértola,Espírito Santo,020903,276
+Beja,Mértola,Mértola,020904,2158
+Beja,Mértola,Santana de Cambas,020905,626
+Beja,Mértola,São João dos Caldeireiros,020906,431
+Beja,Mértola,"S.Mig. Pinheiro, S.Pedro Solis, S.Sebastião Carros",020910,711
+Beja,Moura,Amareleja,021001,1910
+Beja,Moura,Póvoa de São Miguel,021002,665
+Beja,Moura,Sobral da Adiça,021008,738
+Beja,Moura,Santo Agostinho e São João Baptista e Santo Amador,021009,7117
+Beja,Moura,Safara,021010,783
+Beja,Moura,Santo Aleixo da Restauração,021010,565
+Beja,Odemira,Relíquias,021102,612
+Beja,Odemira,Sabóia,021103,703
+Beja,Odemira,São Luís,021106,1507
+Beja,Odemira,São Martinho das Amoreiras,021107,622
+Beja,Odemira,Vila Nova de Milfontes,021111,4396
+Beja,Odemira,Luzianes-Gare,021115,232
+Beja,Odemira,Boavista dos Pinheiros,021116,1349
+Beja,Odemira,Longueira/Almograve,021117,1065
+Beja,Odemira,Colos,021118,713
+Beja,Odemira,Santa Clara-a-Velha,021119,506
+Beja,Odemira,São Salvador e Santa Maria,021120,2428
+Beja,Odemira,São Teotónio,021121,4525
+Beja,Odemira,Bicos,021122,367
+Beja,Odemira,Vale de Santiago,021122,371
+Beja,Ourique,Ourique,021203,2310
+Beja,Ourique,Santana da Serra,021206,562
+Beja,Ourique,Garvão,021207,533
+Beja,Ourique,Santa Luzia,021207,257
+Beja,Ourique,Panoias e Conceição,021208,464
+Beja,Serpa,Brinches,021302,808
+Beja,Serpa,Pias,021303,2117
+Beja,Serpa,Vila Verde de Ficalho,021307,1115
+Beja,Serpa,Serpa (Salvador e Santa Maria),021308,4955
+Beja,Serpa,Vale de Vargo,021309,766
+Beja,Serpa,Vila Nova de São Bento,021309,2364
+Beja,Vidigueira,Pedrógão,021401,829
+Beja,Vidigueira,Selmes,021402,652
+Beja,Vidigueira,Vidigueira,021403,2330
+Beja,Vidigueira,Vila de Frades,021404,725
+Braga,Amares,Barreiros,030102,699
+Braga,Amares,Bico,030104,737
+Braga,Amares,Caires,030105,839
+Braga,Amares,Carrazedo,030107,750
+Braga,Amares,Dornelas,030108,478
+Braga,Amares,Fiscal,030111,682
+Braga,Amares,Goães,030112,531
+Braga,Amares,Lago,030113,1775
+Braga,Amares,Rendufe,030118,1046
+Braga,Amares,Bouro (Santa Maria),030119,662
+Braga,Amares,Bouro (Santa Marta),030120,442
+Braga,Amares,Amares e Figueiredo,030125,2632
+Braga,Amares,"Caldelas, Sequeiros e Paranhos",030126,1082
+Braga,Amares,"Ferreiros, Prozelo e Besteiros",030127,4297
+Braga,Amares,Torre e Portela,030128,550
+Braga,Amares,"Vilela, Seramil e Paredes Secas",030129,510
+Braga,Barcelos,Abade de Neiva,030201,1894
+Braga,Barcelos,Aborim,030202,736
+Braga,Barcelos,Adães,030203,662
+Braga,Barcelos,Airó,030205,891
+Braga,Barcelos,Aldreu,030206,712
+Braga,Barcelos,Alvelos,030208,1856
+Braga,Barcelos,Arcozelo,030209,10821
+Braga,Barcelos,Areias,030210,905
+Braga,Barcelos,Balugães,030212,748
+Braga,Barcelos,Barcelinhos,030213,1757
+Braga,Barcelos,Barqueiros,030215,1772
+Braga,Barcelos,Cambeses,030216,1210
+Braga,Barcelos,Carapeços,030218,2000
+Braga,Barcelos,Carvalhal,030220,1185
+Braga,Barcelos,Carvalhas,030221,649
+Braga,Barcelos,Cossourado,030224,723
+Braga,Barcelos,Cristelo,030228,1603
+Braga,Barcelos,Fornelos,030234,699
+Braga,Barcelos,Fragoso,030235,1931
+Braga,Barcelos,Gilmonde,030237,1413
+Braga,Barcelos,Lama,030242,1119
+Braga,Barcelos,Lijó,030243,2173
+Braga,Barcelos,Macieira de Rates,030244,1600
+Braga,Barcelos,Manhente,030245,1704
+Braga,Barcelos,Martim,030247,1988
+Braga,Barcelos,Moure,030252,826
+Braga,Barcelos,Oliveira,030254,977
+Braga,Barcelos,Palme,030255,938
+Braga,Barcelos,Panque,030256,605
+Braga,Barcelos,Paradela,030257,730
+Braga,Barcelos,Pereira,030259,1134
+Braga,Barcelos,Perelhal,030260,1576
+Braga,Barcelos,Pousa,030261,1989
+Braga,Barcelos,Remelhe,030263,1208
+Braga,Barcelos,Roriz,030264,1871
+Braga,Barcelos,Rio Covo (Santa Eugénia),030265,1426
+Braga,Barcelos,Galegos (Santa Maria),030268,2561
+Braga,Barcelos,Galegos (São Martinho),030272,1731
+Braga,Barcelos,Tamel (São Veríssimo),030277,2741
+Braga,Barcelos,Silva,030279,805
+Braga,Barcelos,Ucha,030282,1304
+Braga,Barcelos,Várzea,030283,1635
+Braga,Barcelos,Vila Seca,030287,974
+Braga,Barcelos,Alheira e Igreja Nova,030290,1469
+Braga,Barcelos,Alvito (São Pedro e São Martinho) e Couto,030291,1294
+Braga,Barcelos,Areias de Vilar e Encourados,030292,1653
+Braga,Barcelos,Barcelos,030293,4282
+Braga,Barcelos,Vila Boa,030293,2072
+Braga,Barcelos,Vila Frescaínha (São Martinho),030293,2315
+Braga,Barcelos,Vila Frescaínha (São Pedro),030293,1587
+Braga,Barcelos,Campo e Tamel (São Pedro Fins),030294,1355
+Braga,Barcelos,Carreira e Fonte Coberta,030295,1869
+Braga,Barcelos,"Chorente, Góios, Courel, Pedra Furada e Gueral",030296,2266
+Braga,Barcelos,Creixomil e Mariz,030297,1069
+Braga,Barcelos,Durrães e Tregosa,030298,1300
+Braga,Barcelos,Gamil e Midões,030299,1269
+Braga,Barcelos,"Milhazes, Vilar de Figos e Faria",0302FA,1845
+Braga,Barcelos,Negreiros e Chavão,0302FB,2099
+Braga,Barcelos,Quintiães e Aguiar,0302FC,984
+Braga,Barcelos,Sequeade e Bastuço (São João e Santo Estevão),0302FD,1756
+Braga,Barcelos,Rio Covo (Santa Eulália),0302FE,835
+Braga,Barcelos,Silveiros,0302FE,959
+Braga,Barcelos,Tamel (Santa Leocádia) e Vilar do Monte,0302FF,1174
+Braga,Barcelos,"Viatodos, Grimancelos, Minhotães, Monte Fralães",0302FG,3560
+Braga,Barcelos,Vila Cova e Feitos,0302FH,2257
+Braga,Braga,Adaúfe,030301,3487
+Braga,Braga,Espinho,030312,1037
+Braga,Braga,Esporões,030313,1622
+Braga,Braga,Figueiredo,030315,1067
+Braga,Braga,Gualtar,030319,5833
+Braga,Braga,Lamas,030322,737
+Braga,Braga,Mire de Tibães,030325,2183
+Braga,Braga,Padim da Graça,030330,1447
+Braga,Braga,Palmeira,030331,5187
+Braga,Braga,Pedralva,030334,1116
+Braga,Braga,Priscos,030336,1271
+Braga,Braga,Ruilhe,030338,1070
+Braga,Braga,Braga (São Vicente),030349,11469
+Braga,Braga,Braga (São Vítor),030351,25067
+Braga,Braga,Sequeira,030354,1674
+Braga,Braga,Sobreposta,030355,1284
+Braga,Braga,Tadim,030356,1067
+Braga,Braga,Tebosa,030357,995
+Braga,Braga,Arentim e Cunha,030363,1328
+Braga,Braga,"Braga (Maximinos, Sé e Cividade)",030364,12788
+Braga,Braga,Braga (São José de São Lázaro e São João do Souto),030365,12168
+Braga,Braga,Cabreiros e Passos (São Julião),030366,2011
+Braga,Braga,"Celeirós, Aveleda e Vimieiro",030367,6037
+Braga,Braga,Crespos e Pousada,030368,1226
+Braga,Braga,Escudeiros e Penso (Santo Estêvão e São Vicente),030369,1707
+Braga,Braga,Este (São Pedro e São Mamede),030370,3910
+Braga,Braga,Ferreiros e Gondizalves,030371,8622
+Braga,Braga,Guisande e Oliveira (São Pedro),030372,977
+Braga,Braga,Lomar e Arcos,030373,6337
+Braga,Braga,"Merelim (São Paio), Panoias e Parada de Tibães",030374,4492
+Braga,Braga,Merelim (São Pedro) e Frossos,030375,3970
+Braga,Braga,Morreira e Trandeiras,030376,1296
+Braga,Braga,"Nogueira, Fraião e Lamaçães",030377,13762
+Braga,Braga,Nogueiró e Tenões,030378,4935
+Braga,Braga,"Real, Dume e Semelhe",030379,12223
+Braga,Braga,Santa Lucrécia de Algeriz e Navarra,030380,899
+Braga,Braga,Vilaça e Fradelos,030381,1496
+Braga,Cabeceiras de Basto,Abadim,030401,518
+Braga,Cabeceiras de Basto,Basto,030404,917
+Braga,Cabeceiras de Basto,Bucos,030405,547
+Braga,Cabeceiras de Basto,Cabeceiras de Basto,030406,668
+Braga,Cabeceiras de Basto,Cavez,030407,1544
+Braga,Cabeceiras de Basto,Faia,030408,536
+Braga,Cabeceiras de Basto,Pedraça,030413,730
+Braga,Cabeceiras de Basto,Rio Douro,030415,934
+Braga,Cabeceiras de Basto,Alvite e Passos,030418,1102
+Braga,Cabeceiras de Basto,Arco de Baúlhe e Vila Nune,030419,2072
+Braga,Cabeceiras de Basto,Gondiães e Vilar de Cunhas,030420,567
+Braga,Cabeceiras de Basto,Outeiro,030421,1088
+Braga,Cabeceiras de Basto,Painzela,030421,887
+Braga,Cabeceiras de Basto,Refojos de Basto,030421,4825
+Braga,Celorico de Basto,Agilde,030501,1110
+Braga,Celorico de Basto,Arnóia,030502,1439
+Braga,Celorico de Basto,Borba de Montanha,030503,1127
+Braga,Celorico de Basto,Codeçoso,030508,379
+Braga,Celorico de Basto,Fervença,030510,1078
+Braga,Celorico de Basto,Moreira do Castelo,030515,560
+Braga,Celorico de Basto,Rego,030517,1121
+Braga,Celorico de Basto,Ribas,030518,849
+Braga,Celorico de Basto,Basto (São Clemente),030520,1345
+Braga,Celorico de Basto,Vale de Bouro,030521,677
+Braga,Celorico de Basto,"Britelo, Gémeos e Ourilhe",030523,3393
+Braga,Celorico de Basto,Caçarilhe e Infesta,030524,597
+Braga,Celorico de Basto,Canedo de Basto e Corgo,030525,1139
+Braga,Celorico de Basto,Carvalho e Basto (Santa Tecla),030526,814
+Braga,Celorico de Basto,"Veade, Gagos e Molares",030527,1651
+Braga,Esposende,Antas,030601,2064
+Braga,Esposende,Forjães,030608,2472
+Braga,Esposende,Gemeses,030610,1038
+Braga,Esposende,Vila Chã,030615,1304
+Braga,Esposende,Apúlia,030616,4451
+Braga,Esposende,Fão,030616,3323
+Braga,Esposende,Belinho,030617,1894
+Braga,Esposende,Mar,030617,1031
+Braga,Esposende,Esposende,030618,3804
+Braga,Esposende,Gandra,030618,1353
+Braga,Esposende,Marinhas,030618,6570
+Braga,Esposende,Fonte Boa e Rio Tinto,030619,1677
+Braga,Esposende,Curvos,030620,735
+Braga,Esposende,Palmeira de Faro,030620,2148
+Braga,Fafe,Armil,030705,639
+Braga,Fafe,Estorãos,030708,1947
+Braga,Fafe,Fafe,030709,15033
+Braga,Fafe,Fornelos,030712,1542
+Braga,Fafe,Golães,030714,2032
+Braga,Fafe,Medelo,030716,1376
+Braga,Fafe,Paços,030719,1025
+Braga,Fafe,Quinchães,030722,2204
+Braga,Fafe,Regadas,030723,1549
+Braga,Fafe,Revelhe,030724,751
+Braga,Fafe,Ribeiros,030725,567
+Braga,Fafe,Arões (Santa Cristina),030726,1469
+Braga,Fafe,São Gens,030728,1720
+Braga,Fafe,Silvares (São Martinho),030729,1273
+Braga,Fafe,Arões (São Romão),030730,3425
+Braga,Fafe,Travassós,030733,1652
+Braga,Fafe,Vinhós,030736,689
+Braga,Fafe,"Aboim, Felgueiras, Gontim e Pedraído",030737,1057
+Braga,Fafe,Agrela e Serafão,030738,1136
+Braga,Fafe,Antime e Silvares (São Clemente),030739,1997
+Braga,Fafe,"Ardegão, Arnozela e Seidões",030740,1078
+Braga,Fafe,Cepães e Fareja,030741,2076
+Braga,Fafe,Freitas e Vila Cova,030742,768
+Braga,Fafe,Monte e Queimadela,030743,1044
+Braga,Fafe,Moreira do Rei e Várzea Cova,030744,1937
+Braga,Guimarães,Aldão,030801,1300
+Braga,Guimarães,Azurém,030804,7920
+Braga,Guimarães,Barco,030806,1382
+Braga,Guimarães,Brito,030807,4317
+Braga,Guimarães,Caldelas,030808,5837
+Braga,Guimarães,Costa,030812,4414
+Braga,Guimarães,Creixomil,030813,8549
+Braga,Guimarães,Fermentões,030815,4925
+Braga,Guimarães,Gonça,030820,854
+Braga,Guimarães,Gondar,030821,2287
+Braga,Guimarães,Guardizela,030823,2108
+Braga,Guimarães,Infantas,030824,1544
+Braga,Guimarães,Longos,030827,1364
+Braga,Guimarães,Lordelo,030828,3672
+Braga,Guimarães,Mesão Frio,030830,4120
+Braga,Guimarães,Moreira de Cónegos,030831,4229
+Braga,Guimarães,Nespereira,030832,2322
+Braga,Guimarães,Pencelo,030835,1134
+Braga,Guimarães,Pinheiro,030836,1056
+Braga,Guimarães,Polvoreira,030837,3066
+Braga,Guimarães,Ponte,030838,6169
+Braga,Guimarães,Ronfe,030840,4128
+Braga,Guimarães,Prazins (Santa Eufémia),030842,1197
+Braga,Guimarães,Selho (São Cristóvão),030850,1969
+Braga,Guimarães,Selho (São Jorge),030854,5294
+Braga,Guimarães,Candoso (São Martinho),030857,1230
+Braga,Guimarães,Sande (São Martinho),030858,2342
+Braga,Guimarães,São Torcato,030865,3102
+Braga,Guimarães,Serzedelo,030866,3228
+Braga,Guimarães,Silvares,030868,2053
+Braga,Guimarães,Urgezes,030871,5054
+Braga,Guimarães,Abação e Gémeos,030875,2431
+Braga,Guimarães,Airão (Santa Maria),030876,1472
+Braga,Guimarães,Airão São João,030876,694
+Braga,Guimarães,Vermil,030876,1025
+Braga,Guimarães,Arosa e Castelões,030877,679
+Braga,Guimarães,Atães e Rendufe,030878,2395
+Braga,Guimarães,Briteiros Santo Estêvão e Donim,030879,2034
+Braga,Guimarães,Briteiros São Salvador e Briteiros Santa Leocádia,030880,1714
+Braga,Guimarães,Candoso São Tiago e Mascotelos,030881,3276
+Braga,Guimarães,Conde,030882,1188
+Braga,Guimarães,Gandarela,030882,954
+Braga,Guimarães,"Leitões, Oleiros e Figueiredo",030883,1295
+Braga,Guimarães,"Oliveira, São Paio e São Sebastião",030884,6846
+Braga,Guimarães,Corvite,030885,864
+Braga,Guimarães,Prazins Santo Tirso,030885,1000
+Braga,Guimarães,Sande São Lourenço e Balazar,030886,1679
+Braga,Guimarães,Sande (São Clemente),030887,1462
+Braga,Guimarães,Sande (Vila Nova),030887,1721
+Braga,Guimarães,Selho São Lourenço e Gominhães,030888,2015
+Braga,Guimarães,Calvos,030889,962
+Braga,Guimarães,Serzedo,030889,1115
+Braga,Guimarães,"Souto Santa Maria, Souto São Salvador e Gondomar",030890,2186
+Braga,Guimarães,São Faustino,030891,869
+Braga,Guimarães,Tabuadelo,030891,1475
+Braga,Póvoa de Lanhoso,Covelas,030906,398
+Braga,Póvoa de Lanhoso,Ferreiros,030908,358
+Braga,Póvoa de Lanhoso,Galegos,030912,591
+Braga,Póvoa de Lanhoso,Garfe,030913,1129
+Braga,Póvoa de Lanhoso,Geraz do Minho,030914,546
+Braga,Póvoa de Lanhoso,Lanhoso,030915,747
+Braga,Póvoa de Lanhoso,Monsul,030917,721
+Braga,Póvoa de Lanhoso,Póvoa de Lanhoso (Nossa Senhora do Amparo),030919,5361
+Braga,Póvoa de Lanhoso,Rendufinho,030921,689
+Braga,Póvoa de Lanhoso,Santo Emilião,030922,876
+Braga,Póvoa de Lanhoso,São João de Rei,030923,408
+Braga,Póvoa de Lanhoso,Serzedelo,030924,713
+Braga,Póvoa de Lanhoso,Sobradelo da Goma,030925,733
+Braga,Póvoa de Lanhoso,Taíde,030926,1839
+Braga,Póvoa de Lanhoso,Travassos,030927,634
+Braga,Póvoa de Lanhoso,Vilela,030929,634
+Braga,Póvoa de Lanhoso,Águas Santas e Moure,030930,598
+Braga,Póvoa de Lanhoso,Calvos e Frades,030931,752
+Braga,Póvoa de Lanhoso,Campos e Louredo,030932,1478
+Braga,Póvoa de Lanhoso,Esperança e Brunhais,030933,625
+Braga,Póvoa de Lanhoso,Fonte Arcada e Oliveira,030934,1693
+Braga,Póvoa de Lanhoso,"Verim, Friande e Ajude",030935,668
+Braga,Terras de Bouro,Balança,031001,315
+Braga,Terras de Bouro,Campo do Gerês,031003,165
+Braga,Terras de Bouro,Carvalheira,031004,312
+Braga,Terras de Bouro,Covide,031008,318
+Braga,Terras de Bouro,Gondoriz,031009,282
+Braga,Terras de Bouro,Moimenta,031010,729
+Braga,Terras de Bouro,Ribeira,031012,214
+Braga,Terras de Bouro,Rio Caldo,031013,773
+Braga,Terras de Bouro,Souto,031014,482
+Braga,Terras de Bouro,Valdosende,031015,548
+Braga,Terras de Bouro,Vilar da Veiga,031017,1082
+Braga,Terras de Bouro,Chamoim e Vilar,031018,387
+Braga,Terras de Bouro,Chorense e Monte,031019,508
+Braga,Terras de Bouro,Cibões e Brufe,031020,314
+Braga,Vieira do Minho,Cantelães,031105,665
+Braga,Vieira do Minho,Eira Vedra,031107,648
+Braga,Vieira do Minho,Guilhofrei,031108,944
+Braga,Vieira do Minho,Louredo,031109,416
+Braga,Vieira do Minho,Mosteiro,031110,673
+Braga,Vieira do Minho,Parada de Bouro,031111,450
+Braga,Vieira do Minho,Pinheiro,031112,384
+Braga,Vieira do Minho,Rossas,031113,1555
+Braga,Vieira do Minho,Salamonde,031115,365
+Braga,Vieira do Minho,Tabuaças,031118,891
+Braga,Vieira do Minho,Vieira do Minho,031120,2292
+Braga,Vieira do Minho,Anissó e Soutelo,031122,354
+Braga,Vieira do Minho,Anjos e Vilar do Chão,031123,559
+Braga,Vieira do Minho,Caniçada e Soengas,031124,577
+Braga,Vieira do Minho,Ruivães e Campos,031125,741
+Braga,Vieira do Minho,Ventosa e Cova,031126,594
+Braga,Vila Nova de Famalicão,Bairro,031204,3003
+Braga,Vila Nova de Famalicão,Brufe,031206,2054
+Braga,Vila Nova de Famalicão,Castelões,031210,1779
+Braga,Vila Nova de Famalicão,Cruz,031212,1514
+Braga,Vila Nova de Famalicão,Delães,031213,3630
+Braga,Vila Nova de Famalicão,Fradelos,031215,3511
+Braga,Vila Nova de Famalicão,Gavião,031216,3527
+Braga,Vila Nova de Famalicão,Joane,031219,7186
+Braga,Vila Nova de Famalicão,Landim,031221,2599
+Braga,Vila Nova de Famalicão,Louro,031223,2006
+Braga,Vila Nova de Famalicão,Lousado,031224,3544
+Braga,Vila Nova de Famalicão,Mogege,031225,1782
+Braga,Vila Nova de Famalicão,Nine,031227,3013
+Braga,Vila Nova de Famalicão,Pedome,031230,1854
+Braga,Vila Nova de Famalicão,Pousada de Saramagos,031232,2072
+Braga,Vila Nova de Famalicão,Requião,031233,2845
+Braga,Vila Nova de Famalicão,Riba de Ave,031234,3075
+Braga,Vila Nova de Famalicão,Ribeirão,031235,8231
+Braga,Vila Nova de Famalicão,Oliveira (Santa Maria),031239,3198
+Braga,Vila Nova de Famalicão,Vale (São Martinho),031241,1852
+Braga,Vila Nova de Famalicão,Oliveira (São Mateus),031242,2238
+Braga,Vila Nova de Famalicão,Vermoim,031247,2702
+Braga,Vila Nova de Famalicão,Vilarinho das Cambas,031249,1200
+Braga,Vila Nova de Famalicão,Antas e Abade de Vermoim,031250,6663
+Braga,Vila Nova de Famalicão,Arnoso (Santa Maria e Santa Eulália) e Sezures,031251,3222
+Braga,Vila Nova de Famalicão,Avidos,031252,1495
+Braga,Vila Nova de Famalicão,Lagoa,031252,798
+Braga,Vila Nova de Famalicão,Carreira e Bente,031253,2270
+Braga,Vila Nova de Famalicão,Cabeçudos,031254,1102
+Braga,Vila Nova de Famalicão,Esmeriz,031254,2213
+Braga,Vila Nova de Famalicão,Cavalões,031255,1546
+Braga,Vila Nova de Famalicão,Gondifelos,031255,2465
+Braga,Vila Nova de Famalicão,Outiz,031255,768
+Braga,Vila Nova de Famalicão,"Lemenhe, Mouquim e Jesufrei",031256,2853
+Braga,Vila Nova de Famalicão,Novais,031257,1010
+Braga,Vila Nova de Famalicão,Ruivães,031257,1745
+Braga,Vila Nova de Famalicão,Seide,031258,1437
+Braga,Vila Nova de Famalicão,"Vale (São Cosme), Telhado e Portela",031259,4869
+Braga,Vila Nova de Famalicão,Vila Nova de Famalicão e Calendário,031260,18822
+Braga,Vila Verde,Atiães,031304,482
+Braga,Vila Verde,Cabanelas,031308,1903
+Braga,Vila Verde,Cervães,031309,1848
+Braga,Vila Verde,Coucieiro,031311,523
+Braga,Vila Verde,Dossãos,031313,421
+Braga,Vila Verde,Freiriz,031316,1014
+Braga,Vila Verde,Gême,031317,473
+Braga,Vila Verde,Lage,031323,2762
+Braga,Vila Verde,Lanhas,031324,616
+Braga,Vila Verde,Loureira,031325,1085
+Braga,Vila Verde,Moure,031328,1393
+Braga,Vila Verde,Oleiros,031330,1231
+Braga,Vila Verde,Parada de Gatim,031331,731
+Braga,Vila Verde,Pico,031335,534
+Braga,Vila Verde,Ponte,031337,459
+Braga,Vila Verde,Sabariz,031340,461
+Braga,Vila Verde,Vila de Prado,031342,4295
+Braga,Vila Verde,Prado (São Miguel),031350,673
+Braga,Vila Verde,Soutelo,031352,2156
+Braga,Vila Verde,Turiz,031354,1851
+Braga,Vila Verde,Valdreu,031355,461
+Braga,Vila Verde,Aboim da Nóbrega e Gondomar,031359,893
+Braga,Vila Verde,Ribeira do Neiva,031360,3414
+Braga,Vila Verde,Carreiras (São Miguel) e Carreiras (Santiago),031361,893
+Braga,Vila Verde,Escariz (São Mamede) e Escariz (São Martinho),031362,713
+Braga,Vila Verde,"Esqueiros, Nevogilde e Travassós",031363,877
+Braga,Vila Verde,Marrancos e Arcozelo,031364,881
+Braga,Vila Verde,Oriz (Santa Marinha) e Oriz (São Miguel),031365,532
+Braga,Vila Verde,"Pico de Regalados, Gondiães e Mós",031366,1394
+Braga,Vila Verde,"Sande, Vilarinho, Barros e Gomide",031367,1280
+Braga,Vila Verde,"Valbom (São Pedro), Passô e Valbom (São Martinho)",031368,563
+Braga,Vila Verde,Vade,031369,1638
+Braga,Vila Verde,Vila Verde e Barbudo,031370,6862
+Braga,Vizela,Santa Eulália,031401,4897
+Braga,Vizela,Infias,031404,1687
+Braga,Vizela,Vizela (Santo Adrião),031406,2125
+Braga,Vizela,Caldas de Vizela (São Miguel e São João),031408,10228
+Braga,Vizela,Tagilde,031409,1570
+Braga,Vizela,Vizela (São Paio),031409,1459
+Bragança,Alfândega da Fé,Alfândega da Fé,040102,1906
+Bragança,Alfândega da Fé,Cerejais,040103,187
+Bragança,Alfândega da Fé,Sambade,040111,474
+Bragança,Alfândega da Fé,Vilar Chão,040118,262
+Bragança,Alfândega da Fé,Vilarelhos,040119,266
+Bragança,Alfândega da Fé,Vilares de Vilariça,040120,271
+Bragança,Alfândega da Fé,"Agrobom, Saldonha e Vale Pereiro",040121,310
+Bragança,Alfândega da Fé,"Eucisia, Gouveia e Valverde",040122,388
+Bragança,Alfândega da Fé,Ferradosa e Sendim da Serra,040123,239
+Bragança,Alfândega da Fé,Gebelim e Soeima,040124,355
+Bragança,Alfândega da Fé,Parada e Sendim da Ribeira,040125,202
+Bragança,Alfândega da Fé,Pombal e Vales,040126,182
+Bragança,Bragança,Alfaião,040201,195
+Bragança,Bragança,Babe,040203,252
+Bragança,Bragança,Baçal,040204,507
+Bragança,Bragança,Carragosa,040206,213
+Bragança,Bragança,Castro de Avelãs,040209,354
+Bragança,Bragança,Coelhoso,040210,431
+Bragança,Bragança,Donai,040212,500
+Bragança,Bragança,Espinhosela,040213,273
+Bragança,Bragança,França,040215,267
+Bragança,Bragança,Gimonde,040216,424
+Bragança,Bragança,Gondesende,040217,182
+Bragança,Bragança,Gostei,040218,425
+Bragança,Bragança,Grijó de Parada,040219,318
+Bragança,Bragança,Macedo do Mato,040221,239
+Bragança,Bragança,Mós,040224,235
+Bragança,Bragança,Nogueira,040225,495
+Bragança,Bragança,Outeiro,040226,295
+Bragança,Bragança,Parâmio,040229,208
+Bragança,Bragança,Pinela,040230,299
+Bragança,Bragança,Quintanilha,040232,250
+Bragança,Bragança,Quintela de Lampaças,040233,245
+Bragança,Bragança,Rabal,040234,252
+Bragança,Bragança,Rebordãos,040236,539
+Bragança,Bragança,Salsas,040239,375
+Bragança,Bragança,Samil,040240,1206
+Bragança,Bragança,Santa Comba de Rossas,040241,299
+Bragança,Bragança,São Pedro de Sarracenos,040244,369
+Bragança,Bragança,Sendas,040246,213
+Bragança,Bragança,Serapicos,040247,295
+Bragança,Bragança,Sortes,040248,286
+Bragança,Bragança,Zoio,040249,151
+Bragança,Bragança,Aveleda e Rio de Onor,040250,354
+Bragança,Bragança,Castrelos e Carrazedo,040251,250
+Bragança,Bragança,"Izeda, Calvelhe e Paradinha Nova",040252,1111
+Bragança,Bragança,Parada e Faílde,040253,795
+Bragança,Bragança,Rebordainhos e Pombares,040254,211
+Bragança,Bragança,Rio Frio e Milhão,040255,374
+Bragança,Bragança,São Julião de Palácios e Deilão,040256,459
+Bragança,Bragança,"Sé, Santa Maria e Meixedo",040257,20737
+Bragança,Carrazeda de Ansiães,Carrazeda de Ansiães,040304,1521
+Bragança,Carrazeda de Ansiães,Fonte Longa,040306,255
+Bragança,Carrazeda de Ansiães,Linhares,040308,404
+Bragança,Carrazeda de Ansiães,Marzagão,040309,325
+Bragança,Carrazeda de Ansiães,Parambos,040311,192
+Bragança,Carrazeda de Ansiães,Pereiros,040312,191
+Bragança,Carrazeda de Ansiães,Pinhal do Norte,040313,243
+Bragança,Carrazeda de Ansiães,Pombal,040314,227
+Bragança,Carrazeda de Ansiães,Seixo de Ansiães,040316,267
+Bragança,Carrazeda de Ansiães,Vilarinho da Castanheira,040318,483
+Bragança,Carrazeda de Ansiães,Amedo e Zedes,040320,474
+Bragança,Carrazeda de Ansiães,Belver e Mogo de Malta,040321,376
+Bragança,Carrazeda de Ansiães,Castanheiro do Norte e Ribalonga,040322,426
+Bragança,Carrazeda de Ansiães,"Lavandeira, Beira Grande e Selores",040323,361
+Bragança,Freixo de Espada à Cinta,Ligares,040404,293
+Bragança,Freixo de Espada à Cinta,Poiares,040406,319
+Bragança,Freixo de Espada à Cinta,Freixo de Espada à Cinta e Mazouco,040407,1843
+Bragança,Freixo de Espada à Cinta,Lagoaça e Fornos,040408,436
+Bragança,Macedo de Cavaleiros,Amendoeira,040502,440
+Bragança,Macedo de Cavaleiros,Arcas,040503,335
+Bragança,Macedo de Cavaleiros,Carrapatas,040507,208
+Bragança,Macedo de Cavaleiros,Chacim,040509,350
+Bragança,Macedo de Cavaleiros,Cortiços,040510,330
+Bragança,Macedo de Cavaleiros,Corujas,040511,190
+Bragança,Macedo de Cavaleiros,Ferreira,040514,364
+Bragança,Macedo de Cavaleiros,Grijó,040515,485
+Bragança,Macedo de Cavaleiros,Lagoa,040516,337
+Bragança,Macedo de Cavaleiros,Lamalonga,040517,406
+Bragança,Macedo de Cavaleiros,Lamas,040518,281
+Bragança,Macedo de Cavaleiros,Lombo,040519,282
+Bragança,Macedo de Cavaleiros,Macedo de Cavaleiros,040520,6147
+Bragança,Macedo de Cavaleiros,Morais,040521,668
+Bragança,Macedo de Cavaleiros,Olmos,040523,227
+Bragança,Macedo de Cavaleiros,Peredo,040524,209
+Bragança,Macedo de Cavaleiros,Salselas,040526,404
+Bragança,Macedo de Cavaleiros,Sezulfe,040528,324
+Bragança,Macedo de Cavaleiros,Talhas,040530,418
+Bragança,Macedo de Cavaleiros,Vale Benfeito,040532,219
+Bragança,Macedo de Cavaleiros,Vale da Porca,040533,315
+Bragança,Macedo de Cavaleiros,Vale de Prados,040534,501
+Bragança,Macedo de Cavaleiros,Vilarinho de Agrochão,040536,226
+Bragança,Macedo de Cavaleiros,Vinhas,040538,291
+Bragança,Macedo de Cavaleiros,Ala e Vilarinho do Monte,040539,536
+Bragança,Macedo de Cavaleiros,Bornes e Burga,040540,515
+Bragança,Macedo de Cavaleiros,Castelãos e Vilar do Monte,040541,404
+Bragança,Macedo de Cavaleiros,"Espadanedo, Edroso, Murçós e Soutelo Mourisco",040542,709
+Bragança,Macedo de Cavaleiros,Podence e Santa Combinha,040543,420
+Bragança,Macedo de Cavaleiros,Talhinhas e Bagueixe,040544,404
+Bragança,Miranda do Douro,Duas Igrejas,040604,596
+Bragança,Miranda do Douro,Genísio,040605,192
+Bragança,Miranda do Douro,Malhadas,040607,383
+Bragança,Miranda do Douro,Miranda do Douro,040608,1823
+Bragança,Miranda do Douro,Palaçoulo,040609,448
+Bragança,Miranda do Douro,Picote,040611,265
+Bragança,Miranda do Douro,Póvoa,040612,186
+Bragança,Miranda do Douro,São Martinho de Angueira,040613,326
+Bragança,Miranda do Douro,Vila Chã de Braciosa,040616,319
+Bragança,Miranda do Douro,Constantim e Cicouro,040618,186
+Bragança,Miranda do Douro,Ifanes e Paradela,040619,278
+Bragança,Miranda do Douro,Sendim e Atenor,040620,1376
+Bragança,Miranda do Douro,Silva e Águas Vivas,040621,494
+Bragança,Mirandela,Abambres,040701,387
+Bragança,Mirandela,Abreiro,040702,232
+Bragança,Mirandela,Aguieiras,040703,331
+Bragança,Mirandela,Alvites,040704,260
+Bragança,Mirandela,Bouça,040708,289
+Bragança,Mirandela,Cabanelas,040709,374
+Bragança,Mirandela,Caravelas,040710,206
+Bragança,Mirandela,Carvalhais,040711,1173
+Bragança,Mirandela,Cedães,040712,342
+Bragança,Mirandela,Cobro,040713,156
+Bragança,Mirandela,Fradizela,040714,251
+Bragança,Mirandela,Frechas,040716,805
+Bragança,Mirandela,Lamas de Orelhão,040718,441
+Bragança,Mirandela,Mascarenhas,040720,552
+Bragança,Mirandela,Mirandela,040721,10745
+Bragança,Mirandela,Múrias,040722,303
+Bragança,Mirandela,Passos,040724,385
+Bragança,Mirandela,São Pedro Velho,040727,296
+Bragança,Mirandela,São Salvador,040728,216
+Bragança,Mirandela,Suçães,040729,595
+Bragança,Mirandela,Torre de Dona Chama,040730,949
+Bragança,Mirandela,Vale de Asnes,040731,281
+Bragança,Mirandela,Vale de Gouvinhas,040732,327
+Bragança,Mirandela,Vale de Salgueiro,040733,361
+Bragança,Mirandela,Vale de Telhas,040734,293
+Bragança,Mirandela,Avantos e Romeu,040738,439
+Bragança,Mirandela,"Avidagos, Navalho e Pereira",040739,456
+Bragança,Mirandela,"Barcel, Marmelos e Valverde da Gestosa",040740,388
+Bragança,Mirandela,Franco e Vila Boa,040741,302
+Bragança,Mirandela,Freixeda e Vila Verde,040742,159
+Bragança,Mogadouro,Azinhoso,040801,319
+Bragança,Mogadouro,Bemposta,040802,642
+Bragança,Mogadouro,Bruçó,040803,157
+Bragança,Mogadouro,Brunhoso,040804,373
+Bragança,Mogadouro,Castelo Branco,040807,463
+Bragança,Mogadouro,Castro Vicente,040808,315
+Bragança,Mogadouro,Meirinhos,040809,296
+Bragança,Mogadouro,Paradela,040811,145
+Bragança,Mogadouro,Penas Roias,040812,360
+Bragança,Mogadouro,Peredo da Bemposta,040813,208
+Bragança,Mogadouro,Saldanha,040815,145
+Bragança,Mogadouro,São Martinho do Peso,040817,414
+Bragança,Mogadouro,Tó,040819,170
+Bragança,Mogadouro,Travanca,040820,158
+Bragança,Mogadouro,Urrós,040821,330
+Bragança,Mogadouro,Vale da Madre,040822,147
+Bragança,Mogadouro,Vila de Ala,040826,237
+Bragança,Mogadouro,"Brunhozinho, Castanheira e Sanhoane",040829,239
+Bragança,Mogadouro,"Mogadouro, Valverde, Vale de Porco e Vilar de Rei",040830,3558
+Bragança,Mogadouro,Remondes e Soutelo,040831,458
+Bragança,Mogadouro,Vilarinho dos Galegos e Ventozelo,040832,399
+Bragança,Torre de Moncorvo,Açoreira,040901,370
+Bragança,Torre de Moncorvo,Cabeça Boa,040903,370
+Bragança,Torre de Moncorvo,Carviçais,040905,565
+Bragança,Torre de Moncorvo,Castedo,040906,153
+Bragança,Torre de Moncorvo,Horta da Vilariça,040909,278
+Bragança,Torre de Moncorvo,Larinho,040910,391
+Bragança,Torre de Moncorvo,Lousa,040911,390
+Bragança,Torre de Moncorvo,Mós,040913,166
+Bragança,Torre de Moncorvo,Torre de Moncorvo,040916,2438
+Bragança,Torre de Moncorvo,Adeganha e Cardanha,040918,592
+Bragança,Torre de Moncorvo,Felgar e Souto da Velha,040919,1006
+Bragança,Torre de Moncorvo,Felgueiras e Maçores,040920,393
+Bragança,Torre de Moncorvo,Urros e Peredo dos Castelhanos,040921,375
+Bragança,Vila Flor,Benlhevai,041002,194
+Bragança,Vila Flor,Freixiel,041005,634
+Bragança,Vila Flor,Roios,041009,146
+Bragança,Vila Flor,Samões,041010,364
+Bragança,Vila Flor,Sampaio,041011,150
+Bragança,Vila Flor,Santa Comba de Vilariça,041012,421
+Bragança,Vila Flor,Seixo de Manhoses,041013,429
+Bragança,Vila Flor,Trindade,041014,147
+Bragança,Vila Flor,Vale Frechoso,041015,161
+Bragança,Vila Flor,Assares e Lodões,041020,274
+Bragança,Vila Flor,Candoso e Carvalho de Egas,041021,296
+Bragança,Vila Flor,Valtorno e Mourão,041022,409
+Bragança,Vila Flor,Vila Flor e Nabo,041023,2249
+Bragança,Vila Flor,Vilas Boas e Vilarinho das Azenhas,041024,646
+Bragança,Vimioso,Argozelo,041103,857
+Bragança,Vimioso,Carção,041107,487
+Bragança,Vimioso,Matela,041108,271
+Bragança,Vimioso,Pinelo,041109,205
+Bragança,Vimioso,Santulhão,041110,536
+Bragança,Vimioso,Vilar Seco,041113,188
+Bragança,Vimioso,Vimioso,041114,1281
+Bragança,Vimioso,"Algoso, Campo de Víboras e Uva",041115,682
+Bragança,Vimioso,Caçarelhos e Angueira,041116,287
+Bragança,Vimioso,Vale de Frades e Avelanoso,041117,386
+Bragança,Vinhais,Agrochão,041201,236
+Bragança,Vinhais,Candedo,041203,323
+Bragança,Vinhais,Celas,041204,253
+Bragança,Vinhais,Edral,041206,210
+Bragança,Vinhais,Edrosa,041207,195
+Bragança,Vinhais,Ervedosa,041208,407
+Bragança,Vinhais,Paçó,041215,236
+Bragança,Vinhais,Penhas Juntas,041216,284
+Bragança,Vinhais,Rebordelo,041219,613
+Bragança,Vinhais,Santalha,041221,267
+Bragança,Vinhais,Tuizelo,041226,359
+Bragança,Vinhais,Vale das Fontes,041227,344
+Bragança,Vinhais,Vila Boa de Ousilhão,041229,187
+Bragança,Vinhais,Vila Verde,041230,199
+Bragança,Vinhais,Vilar de Ossos,041232,236
+Bragança,Vinhais,Vilar de Peregrinos,041233,174
+Bragança,Vinhais,Vilar Seco de Lomba,041234,220
+Bragança,Vinhais,Vinhais,041235,2135
+Bragança,Vinhais,Curopos e Vale de Janeiro,041236,329
+Bragança,Vinhais,Moimenta e Montouto,041237,274
+Bragança,Vinhais,Nunes e Ousilhão,041238,217
+Bragança,Vinhais,Quirás e Pinheiro Novo,041239,325
+Bragança,Vinhais,Sobreiro de Baixo e Alvaredos,041240,452
+Bragança,Vinhais,"Soeira, Fresulfe e Mofreita",041241,223
+Bragança,Vinhais,Travanca e Santa Cruz,041242,187
+Bragança,Vinhais,Vilar de Lomba e São Jomil,041243,270
+Castelo Branco,Belmonte,Caria,050102,1697
+Castelo Branco,Belmonte,Inguias,050104,618
+Castelo Branco,Belmonte,Maçainhas,050105,287
+Castelo Branco,Belmonte,Belmonte,050106,2625
+Castelo Branco,Belmonte,Colmeal da Torre,050106,587
+Castelo Branco,Castelo Branco,Alcains,050201,4416
+Castelo Branco,Castelo Branco,Almaceda,050202,482
+Castelo Branco,Castelo Branco,Benquerenças,050203,611
+Castelo Branco,Castelo Branco,Castelo Branco,050205,31000
+Castelo Branco,Castelo Branco,Lardosa,050211,798
+Castelo Branco,Castelo Branco,Louriçal do Campo,050212,449
+Castelo Branco,Castelo Branco,Malpica do Tejo,050214,344
+Castelo Branco,Castelo Branco,Monforte da Beira,050216,281
+Castelo Branco,Castelo Branco,Salgueiro do Campo,050220,608
+Castelo Branco,Castelo Branco,Santo André das Tojeiras,050221,544
+Castelo Branco,Castelo Branco,São Vicente da Beira,050222,946
+Castelo Branco,Castelo Branco,Sarzedas,050223,894
+Castelo Branco,Castelo Branco,Tinalhas,050225,489
+Castelo Branco,Castelo Branco,Cebolais de Cima e Retaxo,050226,1607
+Castelo Branco,Castelo Branco,Escalos de Baixo,050227,667
+Castelo Branco,Castelo Branco,Mata,050227,358
+Castelo Branco,Castelo Branco,Escalos de Cima,050228,774
+Castelo Branco,Castelo Branco,Lousa,050228,482
+Castelo Branco,Castelo Branco,Freixial e Juncal do Campo,050229,629
+Castelo Branco,Castelo Branco,Ninho do Açor,050230,322
+Castelo Branco,Castelo Branco,Sobral do Campo,050230,311
+Castelo Branco,Castelo Branco,Póvoa de Rio de Moinhos e Cafede,050231,863
+Castelo Branco,Covilhã,Aldeia de São Francisco de Assis,050302,451
+Castelo Branco,Covilhã,Boidobra,050305,2746
+Castelo Branco,Covilhã,Cortes do Meio,050308,680
+Castelo Branco,Covilhã,Dominguizo,050309,919
+Castelo Branco,Covilhã,Erada,050310,603
+Castelo Branco,Covilhã,Ferro,050311,1377
+Castelo Branco,Covilhã,Orjais,050312,628
+Castelo Branco,Covilhã,Paul,050314,1320
+Castelo Branco,Covilhã,Peraboa,050315,872
+Castelo Branco,Covilhã,São Jorge da Beira,050318,485
+Castelo Branco,Covilhã,Sobral de São Miguel,050322,297
+Castelo Branco,Covilhã,Tortosendo,050324,4689
+Castelo Branco,Covilhã,Unhais da Serra,050325,1032
+Castelo Branco,Covilhã,Verdelhos,050327,521
+Castelo Branco,Covilhã,Barco,050332,483
+Castelo Branco,Covilhã,Coutada,050332,323
+Castelo Branco,Covilhã,Cantar-Galo,050333,1695
+Castelo Branco,Covilhã,Vila do Carvalho,050333,1338
+Castelo Branco,Covilhã,Casegas,050334,389
+Castelo Branco,Covilhã,Ourondo,050334,333
+Castelo Branco,Covilhã,Covilhã e Canhoso,050335,16205
+Castelo Branco,Covilhã,Peso,050336,617
+Castelo Branco,Covilhã,Vales do Rio,050336,582
+Castelo Branco,Covilhã,Teixoso e Sarzedo,050337,3697
+Castelo Branco,Covilhã,Vale Formoso e Aldeia do Souto,050338,645
+Castelo Branco,Fundão,Alcaide,050401,561
+Castelo Branco,Fundão,Alcaria,050402,1011
+Castelo Branco,Fundão,Alcongosta,050403,378
+Castelo Branco,Fundão,Alpedrinha,050406,820
+Castelo Branco,Fundão,Barroca,050408,454
+Castelo Branco,Fundão,Bogas de Cima,050410,340
+Castelo Branco,Fundão,Capinha,050411,424
+Castelo Branco,Fundão,Castelejo,050412,627
+Castelo Branco,Fundão,Castelo Novo,050413,275
+Castelo Branco,Fundão,Fatela,050416,448
+Castelo Branco,Fundão,Lavacolhos,050419,192
+Castelo Branco,Fundão,Orca,050420,486
+Castelo Branco,Fundão,Pêro Viseu,050421,695
+Castelo Branco,Fundão,Silvares,050424,899
+Castelo Branco,Fundão,Soalheira,050425,817
+Castelo Branco,Fundão,Souto da Casa,050426,725
+Castelo Branco,Fundão,Telhado,050427,566
+Castelo Branco,Fundão,Enxames,050431,374
+Castelo Branco,Fundão,Três Povos,050432,785
+Castelo Branco,Fundão,Janeiro de Cima e Bogas de Baixo,050433,480
+Castelo Branco,Fundão,"Fundão, Valverde, Donas, A. Joanes, A. Nova Cabo",050434,11271
+Castelo Branco,Fundão,Póvoa de Atalaia e Atalaia do Campo,050435,946
+Castelo Branco,Fundão,Vale de Prazeres e Mata da Rainha,050436,1092
+Castelo Branco,Idanha-a-Nova,Aldeia de Santa Margarida,050502,203
+Castelo Branco,Idanha-a-Nova,Ladoeiro,050505,1048
+Castelo Branco,Idanha-a-Nova,Medelim,050506,174
+Castelo Branco,Idanha-a-Nova,Oledo,050509,283
+Castelo Branco,Idanha-a-Nova,Penha Garcia,050510,527
+Castelo Branco,Idanha-a-Nova,Proença-a-Velha,050511,133
+Castelo Branco,Idanha-a-Nova,Rosmaninhal,050512,410
+Castelo Branco,Idanha-a-Nova,São Miguel de Acha,050514,450
+Castelo Branco,Idanha-a-Nova,Toulões,050516,162
+Castelo Branco,Idanha-a-Nova,Idanha-a-Nova e Alcafozes,050518,1976
+Castelo Branco,Idanha-a-Nova,Monfortinho e Salvaterra do Extremo,050519,508
+Castelo Branco,Idanha-a-Nova,Monsanto e Idanha-a-Velha,050520,566
+Castelo Branco,Idanha-a-Nova,Zebreira e Segura,050521,982
+Castelo Branco,Oleiros,Álvaro,050601,155
+Castelo Branco,Oleiros,Cambas,050603,254
+Castelo Branco,Oleiros,Isna,050605,152
+Castelo Branco,Oleiros,Madeirã,050606,140
+Castelo Branco,Oleiros,Mosteiro,050607,253
+Castelo Branco,Oleiros,Orvalho,050609,446
+Castelo Branco,Oleiros,Sarnadas de São Simão,050610,164
+Castelo Branco,Oleiros,Sobral,050611,120
+Castelo Branco,Oleiros,Estreito-Vilar Barroco,050613,829
+Castelo Branco,Oleiros,Oleiros-Amieira,050614,1925
+Castelo Branco,Penamacor,Aranhas,050704,277
+Castelo Branco,Penamacor,Benquerença,050706,412
+Castelo Branco,Penamacor,Meimão,050707,229
+Castelo Branco,Penamacor,Meimoa,050708,278
+Castelo Branco,Penamacor,Penamacor,050710,1073
+Castelo Branco,Penamacor,Salvador,050711,280
+Castelo Branco,Penamacor,Vale da Senhora da Póvoa,050712,183
+Castelo Branco,Penamacor,"Aldeia do Bispo, Águas e Aldeia de João Pires",050713,811
+Castelo Branco,Penamacor,Pedrógão de São Pedro e Bemposta,050714,432
+Castelo Branco,Proença-a-Nova,Montes da Senhora,050802,568
+Castelo Branco,Proença-a-Nova,São Pedro do Esteval,050805,392
+Castelo Branco,Proença-a-Nova,Proença-a-Nova e Peral,050807,4033
+Castelo Branco,Proença-a-Nova,Sobreira Formosa e Alvito da Beira,050808,1537
+Castelo Branco,Sertã,Cabeçudo,050901,829
+Castelo Branco,Sertã,Carvalhal,050902,361
+Castelo Branco,Sertã,Castelo,050903,863
+Castelo Branco,Sertã,Pedrógão Pequeno,050911,591
+Castelo Branco,Sertã,Sertã,050912,5252
+Castelo Branco,Sertã,Troviscal,050913,655
+Castelo Branco,Sertã,Várzea dos Cavaleiros,050914,637
+Castelo Branco,Sertã,"Cernache do Bonjardim, Nesperal e Palhais",050915,3038
+Castelo Branco,Sertã,Cumeada e Marmeleiro,050916,575
+Castelo Branco,Sertã,Ermida e Figueiredo,050917,331
+Castelo Branco,Vila de Rei,Fundada,051001,451
+Castelo Branco,Vila de Rei,São João do Peso,051002,103
+Castelo Branco,Vila de Rei,Vila de Rei,051003,2124
+Castelo Branco,Vila Velha de Ródão,Fratel,051101,442
+Castelo Branco,Vila Velha de Ródão,Perais,051102,396
+Castelo Branco,Vila Velha de Ródão,Sarnadas de Ródão,051103,470
+Castelo Branco,Vila Velha de Ródão,Vila Velha de Ródão,051104,1474
+Coimbra,Arganil,Arganil,060102,3420
+Coimbra,Arganil,Benfeita,060104,294
+Coimbra,Arganil,Celavisa,060105,131
+Coimbra,Arganil,Folques,060109,289
+Coimbra,Arganil,Piódão,060111,128
+Coimbra,Arganil,Pomares,060112,361
+Coimbra,Arganil,Pombeiro da Beira,060113,765
+Coimbra,Arganil,São Martinho da Cortiça,060114,1151
+Coimbra,Arganil,Sarzedo,060115,542
+Coimbra,Arganil,Secarias,060116,334
+Coimbra,Arganil,Cepos e Teixeira,060119,184
+Coimbra,Arganil,Cerdeira e Moura da Serra,060120,319
+Coimbra,Arganil,Côja e Barril de Alva,060121,1432
+Coimbra,Arganil,Vila Cova de Alva e Anseriz,060122,437
+Coimbra,Cantanhede,Ançã,060201,2323
+Coimbra,Cantanhede,Cadima,060203,2656
+Coimbra,Cantanhede,Cordinhã,060205,981
+Coimbra,Cantanhede,Febres,060207,3401
+Coimbra,Cantanhede,Murtede,060208,1287
+Coimbra,Cantanhede,Ourentã,060209,1142
+Coimbra,Cantanhede,Tocha,060214,3400
+Coimbra,Cantanhede,São Caetano,060215,786
+Coimbra,Cantanhede,Sanguinheira,060218,1684
+Coimbra,Cantanhede,Cantanhede,060220,7243
+Coimbra,Cantanhede,Pocariça,060220,1075
+Coimbra,Cantanhede,Covões e Camarneira,060221,3144
+Coimbra,Cantanhede,Portunhos e Outil,060222,1769
+Coimbra,Cantanhede,Sepins e Bolho,060223,1752
+Coimbra,Cantanhede,Vilamar e Corticeiro de Cima,060224,1414
+Coimbra,Coimbra,Almalaguês,060301,2603
+Coimbra,Coimbra,Brasfemes,060309,1783
+Coimbra,Coimbra,Ceira,060311,3039
+Coimbra,Coimbra,Cernache,060312,3396
+Coimbra,Coimbra,Santo António dos Olivais,060318,35569
+Coimbra,Coimbra,São João do Campo,060320,1667
+Coimbra,Coimbra,São Silvestre,060324,2540
+Coimbra,Coimbra,Torres do Mondego,060329,1886
+Coimbra,Coimbra,Antuzede e Vil de Matos,060332,2632
+Coimbra,Coimbra,Assafarge e Antanhol,060333,4615
+Coimbra,Coimbra,"Sé Nova, Santa Cruz, Almedina e São Bartolomeu",060334,12036
+Coimbra,Coimbra,Eiras e São Paulo de Frades,060335,15191
+Coimbra,Coimbra,Santa Clara e Castelo Viegas,060336,10183
+Coimbra,Coimbra,São Martinho de Árvore e Lamarosa,060337,2499
+Coimbra,Coimbra,São Martinho do Bispo e Ribeira de Frades,060338,13334
+Coimbra,Coimbra,Souselas e Botão,060339,3960
+Coimbra,Coimbra,"Taveiro, Ameal e Arzila",060340,3494
+Coimbra,Coimbra,Trouxemil e Torre de Vilela,060341,3165
+Coimbra,Condeixa-a-Nova,Anobra,060401,1084
+Coimbra,Condeixa-a-Nova,Ega,060406,2313
+Coimbra,Condeixa-a-Nova,Furadouro,060407,169
+Coimbra,Condeixa-a-Nova,Zambujal,060410,332
+Coimbra,Condeixa-a-Nova,Condeixa-a-Velha e Condeixa-a-Nova,060411,7555
+Coimbra,Condeixa-a-Nova,Sebal e Belide,060412,2520
+Coimbra,Condeixa-a-Nova,Vila Seca e Bem da Fé,060413,837
+Coimbra,Figueira da Foz,Alqueidão,060502,1347
+Coimbra,Figueira da Foz,Maiorca,060507,2153
+Coimbra,Figueira da Foz,Marinha das Ondas,060508,2575
+Coimbra,Figueira da Foz,Tavarede,060512,8960
+Coimbra,Figueira da Foz,Vila Verde,060513,2527
+Coimbra,Figueira da Foz,São Pedro,060514,2596
+Coimbra,Figueira da Foz,Bom Sucesso,060515,1714
+Coimbra,Figueira da Foz,Moinhos da Gândara,060518,1002
+Coimbra,Figueira da Foz,Alhadas,060519,3063
+Coimbra,Figueira da Foz,Brenha,060519,749
+Coimbra,Figueira da Foz,Buarcos,060520,8452
+Coimbra,Figueira da Foz,São Julião da Figueira da Foz,060520,8938
+Coimbra,Figueira da Foz,Ferreira-a-Nova,060521,1153
+Coimbra,Figueira da Foz,Santana,060521,817
+Coimbra,Figueira da Foz,Lavos,060522,3204
+Coimbra,Figueira da Foz,Paião,060523,2478
+Coimbra,Figueira da Foz,Quiaios,060524,2653
+Coimbra,Góis,Alvares,060601,584
+Coimbra,Góis,Góis,060604,1716
+Coimbra,Góis,Vila Nova do Ceira,060605,808
+Coimbra,Góis,Cadafaz e Colmeal,060606,259
+Coimbra,Lousã,Serpins,060704,1517
+Coimbra,Lousã,Gândaras,060706,1114
+Coimbra,Lousã,Foz de Arouce e Casal de Ermio,060707,1183
+Coimbra,Lousã,Lousã,060708,9174
+Coimbra,Lousã,Vilarinho,060708,2419
+Coimbra,Mira,Mira,060801,6814
+Coimbra,Mira,Seixo,060802,1509
+Coimbra,Mira,Carapelhos,060803,805
+Coimbra,Mira,Praia de Mira,060804,3498
+Coimbra,Miranda do Corvo,Lamas,060901,671
+Coimbra,Miranda do Corvo,Miranda do Corvo,060902,6285
+Coimbra,Miranda do Corvo,Vila Nova,060905,736
+Coimbra,Miranda do Corvo,Semide e Rio Vide,060906,2990
+Coimbra,Montemor-o-Velho,Arazede,061002,4626
+Coimbra,Montemor-o-Velho,Carapinheira,061003,2454
+Coimbra,Montemor-o-Velho,Liceia,061005,951
+Coimbra,Montemor-o-Velho,Meãs do Campo,061006,1473
+Coimbra,Montemor-o-Velho,Pereira,061008,2961
+Coimbra,Montemor-o-Velho,Santo Varão,061009,1645
+Coimbra,Montemor-o-Velho,Seixo de Gatões,061010,1160
+Coimbra,Montemor-o-Velho,Tentúgal,061011,1679
+Coimbra,Montemor-o-Velho,Ereira,061014,524
+Coimbra,Montemor-o-Velho,"Abrunheira, Verride e Vila Nova da Barca",061015,1166
+Coimbra,Montemor-o-Velho,Montemor-o-Velho e Gatões,061016,2978
+Coimbra,Oliveira do Hospital,Aldeia das Dez,061101,388
+Coimbra,Oliveira do Hospital,Alvoco das Várzeas,061102,273
+Coimbra,Oliveira do Hospital,Avô,061103,402
+Coimbra,Oliveira do Hospital,Bobadela,061104,563
+Coimbra,Oliveira do Hospital,Lagares,061106,1197
+Coimbra,Oliveira do Hospital,Lourosa,061109,497
+Coimbra,Oliveira do Hospital,Meruge,061110,414
+Coimbra,Oliveira do Hospital,Nogueira do Cravo,061111,1912
+Coimbra,Oliveira do Hospital,São Gião,061115,329
+Coimbra,Oliveira do Hospital,Seixo da Beira,061118,1355
+Coimbra,Oliveira do Hospital,Travanca de Lagos,061119,933
+Coimbra,Oliveira do Hospital,Ervedal,061122,774
+Coimbra,Oliveira do Hospital,Vila Franca da Beira,061122,369
+Coimbra,Oliveira do Hospital,Lagos da Beira e Lajeosa,061123,1021
+Coimbra,Oliveira do Hospital,Oliveira do Hospital e São Paio de Gramaços,061124,5097
+Coimbra,Oliveira do Hospital,Penalva de Alva e São Sebastião da Feira,061125,855
+Coimbra,Oliveira do Hospital,Santa Ovaia e Vila Pouca da Beira,061126,704
+Coimbra,Pampilhosa da Serra,Cabril,061201,212
+Coimbra,Pampilhosa da Serra,Dornelas do Zêzere,061202,459
+Coimbra,Pampilhosa da Serra,Janeiro de Baixo,061204,515
+Coimbra,Pampilhosa da Serra,Pampilhosa da Serra,061206,1050
+Coimbra,Pampilhosa da Serra,Pessegueiro,061207,147
+Coimbra,Pampilhosa da Serra,Unhais-o-Velho,061209,376
+Coimbra,Pampilhosa da Serra,Fajão-Vidual,061211,238
+Coimbra,Pampilhosa da Serra,Portela do Fojo-Machio,061212,276
+Coimbra,Penacova,Carvalho,061301,710
+Coimbra,Penacova,Figueira de Lorvão,061302,2267
+Coimbra,Penacova,Lorvão,061304,3101
+Coimbra,Penacova,Penacova,061307,2723
+Coimbra,Penacova,Sazes do Lorvão,061310,666
+Coimbra,Penacova,Friúmes e Paradela,061312,704
+Coimbra,Penacova,Oliveira do Mondego e Travanca do Mondego,061313,916
+Coimbra,Penacova,São Pedro de Alva e São Paio de Mondego,061314,1653
+Coimbra,Penela,Cumeeira,061401,793
+Coimbra,Penela,Espinhal,061402,624
+Coimbra,Penela,Podentes,061403,400
+Coimbra,Penela,"São Miguel, Santa Eufémia e Rabaçal",061407,2850
+Coimbra,Soure,Alfarelos,061501,1049
+Coimbra,Soure,Figueiró do Campo,061504,1153
+Coimbra,Soure,Granja do Ulmeiro,061506,1581
+Coimbra,Soure,Samuel,061508,1023
+Coimbra,Soure,Soure,061509,6657
+Coimbra,Soure,Tapéus,061510,294
+Coimbra,Soure,Vila Nova de Anços,061511,850
+Coimbra,Soure,Vinha da Rainha,061512,1167
+Coimbra,Soure,Degracias e Pombalinho,061513,1027
+Coimbra,Soure,Gesteira e Brunhós,061514,880
+Coimbra,Tábua,Candosa,061602,563
+Coimbra,Tábua,Carapinha,061603,321
+Coimbra,Tábua,Midões,061608,1408
+Coimbra,Tábua,Mouronho,061609,673
+Coimbra,Tábua,Póvoa de Midões,061611,483
+Coimbra,Tábua,São João da Boa Vista,061612,379
+Coimbra,Tábua,Tábua,061614,3209
+Coimbra,Tábua,Ázere e Covelo,061616,746
+Coimbra,Tábua,Covas e Vila Nova de Oliveirinha,061617,1043
+Coimbra,Tábua,Espariz e Sinde,061618,829
+Coimbra,Tábua,Pinheiro de Coja e Meda de Mouros,061619,430
+Coimbra,Vila Nova de Poiares,Arrifana,061701,1205
+Coimbra,Vila Nova de Poiares,Lavegadas,061702,172
+Coimbra,Vila Nova de Poiares,Poiares (Santo André),061703,3743
+Coimbra,Vila Nova de Poiares,São Miguel de Poiares,061704,1147
+Évora,Alandroal,Santiago Maior,070103,1652
+Évora,Alandroal,Capelins (Santo António),070104,367
+Évora,Alandroal,Terena (São Pedro),070105,595
+Évora,Alandroal,"N.S. Conceição, S.Brás Matos, Juromenha",070107,1715
+Évora,Arraiolos,Arraiolos,070201,2774
+Évora,Arraiolos,Igrejinha,070202,829
+Évora,Arraiolos,Vimieiro,070206,1204
+Évora,Arraiolos,Gafanhoeira (São Pedro),070208,361
+Évora,Arraiolos,Sabugueiro,070208,298
+Évora,Arraiolos,São Gregório e Santa Justa,070209,381
+Évora,Borba,Borba (Matriz),070301,2948
+Évora,Borba,Orada,070302,528
+Évora,Borba,Rio de Moinhos,070303,1692
+Évora,Borba,Borba (São Bartolomeu),070304,523
+Évora,Estremoz,Arcos,070401,847
+Évora,Estremoz,Glória,070402,375
+Évora,Estremoz,Évora Monte (Santa Maria),070404,409
+Évora,Estremoz,São Domingos de Ana Loura,070411,236
+Évora,Estremoz,Veiros,070413,735
+Évora,Estremoz,Estremoz (Santa Maria e Santo André),070414,6739
+Évora,Estremoz,São Bento do Cortiço e Santo Estêvão,070415,570
+Évora,Estremoz,São Lourenço de Mamporcão e São Bento de Ana Loura,070416,388
+Évora,Estremoz,Ameixial (Santa Vitória e São Bento),070417,502
+Évora,Évora,Nossa Senhora da Graça do Divor,070502,365
+Évora,Évora,Nossa Senhora de Machede,070503,786
+Évora,Évora,São Bento do Mato,070506,884
+Évora,Évora,São Miguel de Machede,070509,568
+Évora,Évora,Torre de Coelheiros,070513,432
+Évora,Évora,Canaviais,070515,2748
+Évora,Évora,Bacelo e Senhora da Saúde,070522,15647
+Évora,Évora,"Évora (São Mamede, Sé, São Pedro e Santo Antão)",070523,3816
+Évora,Évora,Malagueira e Horta das Figueiras,070524,18083
+Évora,Évora,N.S. da Tourega e N.S. de Guadalupe,070525,822
+Évora,Évora,São Manços e São Vicente do Pigeiro,070526,999
+Évora,Évora,S.Sebastião da Giesteira e N.S. da Boa Fé,070527,784
+Évora,Montemor-o-Novo,Cabrela,070601,434
+Évora,Montemor-o-Novo,Santiago do Escoural,070605,927
+Évora,Montemor-o-Novo,São Cristóvão,070606,435
+Évora,Montemor-o-Novo,Ciborro,070607,557
+Évora,Montemor-o-Novo,Foros de Vale de Figueira,070610,888
+Évora,Montemor-o-Novo,Cortiçadas de Lavre,070611,565
+Évora,Montemor-o-Novo,Lavre,070611,498
+Évora,Montemor-o-Novo,Nossa Senhora da Vila,070612,5009
+Évora,Montemor-o-Novo,Nossa Senhora do Bispo,070612,3822
+Évora,Montemor-o-Novo,Silveiras,070612,387
+Évora,Mora,Brotas,070701,318
+Évora,Mora,Cabeção,070702,831
+Évora,Mora,Mora,070703,1959
+Évora,Mora,Pavia,070704,673
+Évora,Mourão,Granja,070801,488
+Évora,Mourão,Luz,070802,248
+Évora,Mourão,Mourão,070803,1396
+Évora,Portel,Monte do Trigo,070903,1006
+Évora,Portel,Portel,070905,2076
+Évora,Portel,Santana,070906,384
+Évora,Portel,Vera Cruz,070908,301
+Évora,Portel,Alqueva,070909,248
+Évora,Portel,Amieira,070909,251
+Évora,Portel,Oriola,070910,326
+Évora,Portel,São Bartolomeu do Outeiro,070910,337
+Évora,Redondo,Montoito,071001,957
+Évora,Redondo,Redondo,071002,4542
+Évora,Reguengos de Monsaraz,Corval,071102,1067
+Évora,Reguengos de Monsaraz,Monsaraz,071103,564
+Évora,Reguengos de Monsaraz,Reguengos de Monsaraz,071104,6052
+Évora,Reguengos de Monsaraz,Campo e Campinho,071106,1041
+Évora,Vendas Novas,Vendas Novas,071201,9459
+Évora,Vendas Novas,Landeira,071202,584
+Évora,Viana do Alentejo,Alcáçovas,071301,1660
+Évora,Viana do Alentejo,Viana do Alentejo,071302,2287
+Évora,Viana do Alentejo,Aguiar,071303,746
+Évora,Vila Viçosa,Bencatel,071401,1296
+Évora,Vila Viçosa,Ciladas,071402,789
+Évora,Vila Viçosa,Pardais,071404,403
+Évora,Vila Viçosa,Nossa Senhora da Conceição e São Bartolomeu,071406,4015
+Faro,Albufeira,Guia,080102,3576
+Faro,Albufeira,Paderne,080103,2802
+Faro,Albufeira,Ferreiras,080104,5649
+Faro,Albufeira,Albufeira e Olhos de Água,080106,24284
+Faro,Alcoutim,Giões,080202,159
+Faro,Alcoutim,Martim Longo,080203,808
+Faro,Alcoutim,Vaqueiros,080205,341
+Faro,Alcoutim,Alcoutim e Pereiro,080206,874
+Faro,Aljezur,Aljezur,080301,2094
+Faro,Aljezur,Bordeira,080302,270
+Faro,Aljezur,Odeceixe,080303,775
+Faro,Aljezur,Rogil,080304,858
+Faro,Castro Marim,Azinhal,080401,415
+Faro,Castro Marim,Castro Marim,080402,2983
+Faro,Castro Marim,Odeleite,080403,510
+Faro,Castro Marim,Altura,080404,1945
+Faro,Faro,Santa Bárbara de Nexe,080503,3242
+Faro,Faro,Montenegro,080506,7447
+Faro,Faro,Conceição,080507,3811
+Faro,Faro,Estoi,080507,3294
+Faro,Faro,Faro (Sé e São Pedro),080508,39128
+Faro,Lagoa,Ferragudo,080602,1532
+Faro,Lagoa,Porches,080604,1697
+Faro,Lagoa,Estômbar e Parchal,080607,7737
+Faro,Lagoa,Lagoa e Carvoeiro,080608,8102
+Faro,Lagos,Luz,080703,2351
+Faro,Lagos,Odiáxere,080704,2247
+Faro,Lagos,Barão de São João,080707,552
+Faro,Lagos,Bensafrim,080707,1189
+Faro,Lagos,São Gonçalo de Lagos,080708,17576
+Faro,Loulé,Almancil,080801,8296
+Faro,Loulé,Alte,080802,1435
+Faro,Loulé,Ameixial,080803,320
+Faro,Loulé,Boliqueime,080804,3993
+Faro,Loulé,Quarteira,080805,20757
+Faro,Loulé,Salir,080807,2172
+Faro,Loulé,Loulé (São Clemente),080808,15818
+Faro,Loulé,Loulé (São Sebastião),080809,6472
+Faro,Loulé,Benafim,080812,888
+Faro,Loulé,Querença,080812,523
+Faro,Loulé,Tôr,080812,701
+Faro,Monchique,Alferce,080901,258
+Faro,Monchique,Marmelete,080902,495
+Faro,Monchique,Monchique,080903,3451
+Faro,Olhão,Olhão,081003,12324
+Faro,Olhão,Pechão,081004,3081
+Faro,Olhão,Quelfes,081005,14949
+Faro,Olhão,Fuseta,081006,1626
+Faro,Olhão,Moncarapacho,081006,5893
+Faro,Portimão,Alvor,081101,5372
+Faro,Portimão,Mexilhoeira Grande,081102,3446
+Faro,Portimão,Portimão,081103,41926
+Faro,São Brás de Alportel,São Brás de Alportel,081201,9365
+Faro,Silves,Armação de Pêra,081303,5082
+Faro,Silves,São Bartolomeu de Messines,081305,6692
+Faro,Silves,São Marcos da Serra,081306,916
+Faro,Silves,Silves,081307,8942
+Faro,Silves,Alcantarilha,081309,2152
+Faro,Silves,Pêra,081309,1921
+Faro,Silves,Algoz,081310,3082
+Faro,Silves,Tunes,081310,2263
+Faro,Tavira,Cachopo,081401,422
+Faro,Tavira,Santa Catarina da Fonte do Bispo,081404,1253
+Faro,Tavira,Santa Luzia,081408,1222
+Faro,Tavira,Cabanas de Tavira,081410,1110
+Faro,Tavira,Conceição,081410,1492
+Faro,Tavira,Luz de Tavira,081411,2665
+Faro,Tavira,Santo Estêvão,081411,901
+Faro,Tavira,Tavira (Santa Maria e Santiago),081412,12328
+Faro,Vila do Bispo,Barão de São Miguel,081501,266
+Faro,Vila do Bispo,Budens,081502,1051
+Faro,Vila do Bispo,Sagres,081504,1463
+Faro,Vila do Bispo,Vila do Bispo e Raposeira,081506,990
+Faro,Vila Real de Santo António,Vila Nova de Cacela,081601,3344
+Faro,Vila Real de Santo António,Vila Real de Santo António,081602,10243
+Faro,Vila Real de Santo António,Monte Gordo,081603,3255
+Guarda,Aguiar da Beira,Carapito,090102,435
+Guarda,Aguiar da Beira,Cortiçada,090103,434
+Guarda,Aguiar da Beira,Dornelas,090105,621
+Guarda,Aguiar da Beira,Eirado,090106,217
+Guarda,Aguiar da Beira,Forninhos,090107,229
+Guarda,Aguiar da Beira,Pena Verde,090109,746
+Guarda,Aguiar da Beira,Pinheiro,090110,310
+Guarda,Aguiar da Beira,Aguiar da Beira e Coruche,090114,1764
+Guarda,Aguiar da Beira,Sequeiros e Gradiz,090115,482
+Guarda,Aguiar da Beira,Souto de Aguiar da Beira e Valverde,090116,499
+Guarda,Almeida,Almeida,090203,1043
+Guarda,Almeida,Castelo Bom,090207,132
+Guarda,Almeida,Freineda,090209,183
+Guarda,Almeida,Freixo,090210,172
+Guarda,Almeida,Malhada Sorda,090213,326
+Guarda,Almeida,Nave de Haver,090219,392
+Guarda,Almeida,São Pedro de Rio Seco,090224,169
+Guarda,Almeida,Vale da Mula,090227,182
+Guarda,Almeida,Vilar Formoso,090229,1791
+Guarda,Almeida,"Amoreira, Parada e Cabreira",090230,281
+Guarda,Almeida,"Azinhal, Peva e Valverde",090231,227
+Guarda,Almeida,"Castelo Mendo, Ade, Monteperobolso e Mesquitela",090232,267
+Guarda,Almeida,Junça e Naves,090233,227
+Guarda,Almeida,"Leomil, Mido, Senouras e Aldeia Nova",090234,202
+Guarda,Almeida,Malpartida e Vale de Coelha,090235,218
+Guarda,Almeida,Miuzela e Porto de Ovelha,090236,350
+Guarda,Celorico da Beira,Baraçal,090302,248
+Guarda,Celorico da Beira,Carrapichana,090304,215
+Guarda,Celorico da Beira,Forno Telheiro,090306,606
+Guarda,Celorico da Beira,Lajeosa do Mondego,090307,615
+Guarda,Celorico da Beira,Linhares,090308,245
+Guarda,Celorico da Beira,Maçal do Chão,090309,173
+Guarda,Celorico da Beira,Mesquitela,090310,224
+Guarda,Celorico da Beira,Minhocal,090311,145
+Guarda,Celorico da Beira,Prados,090312,205
+Guarda,Celorico da Beira,Ratoeira,090314,253
+Guarda,Celorico da Beira,Vale de Azares,090318,339
+Guarda,Celorico da Beira,Casas do Soeiro,090322,478
+Guarda,Celorico da Beira,Açores e Velosa,090323,481
+Guarda,Celorico da Beira,São Pedro e Santa Maria e Vila Boa do Mondego,090324,2089
+Guarda,Celorico da Beira,"Cortiçô da Serra, Vide entre Vinhas e Salgueirais",090325,372
+Guarda,Celorico da Beira,Rapa e Cadafaz,090326,255
+Guarda,Figueira de Castelo Rodrigo,Castelo Rodrigo,090403,283
+Guarda,Figueira de Castelo Rodrigo,Escalhão,090406,607
+Guarda,Figueira de Castelo Rodrigo,Figueira de Castelo Rodrigo,090408,2007
+Guarda,Figueira de Castelo Rodrigo,Mata de Lobos,090410,303
+Guarda,Figueira de Castelo Rodrigo,Vermiosa,090415,336
+Guarda,Figueira de Castelo Rodrigo,"Algodres, Vale de Afonsinho e Vilar de Amargo",090418,359
+Guarda,Figueira de Castelo Rodrigo,Almofala e Escarigo,090419,234
+Guarda,Figueira de Castelo Rodrigo,Cinco Vilas e Reigada,090420,316
+Guarda,Figueira de Castelo Rodrigo,"Freixeda Torrão, Quintã Pêro Martins, Penha Águia",090421,395
+Guarda,Figueira de Castelo Rodrigo,Colmeal e Vilar Torpim,090422,225
+Guarda,Fornos de Algodres,Algodres,090501,273
+Guarda,Fornos de Algodres,Casal Vasco,090502,178
+Guarda,Fornos de Algodres,Figueiró da Granja,090504,340
+Guarda,Fornos de Algodres,Fornos de Algodres,090505,1251
+Guarda,Fornos de Algodres,Infias,090507,228
+Guarda,Fornos de Algodres,Maceira,090509,198
+Guarda,Fornos de Algodres,Matança,090510,193
+Guarda,Fornos de Algodres,Muxagata,090511,245
+Guarda,Fornos de Algodres,Queiriz,090512,235
+Guarda,Fornos de Algodres,Cortiçô e Vila Chã,090517,172
+Guarda,Fornos de Algodres,"Juncais, Vila Ruiva e Vila Soeiro do Chão",090518,557
+Guarda,Fornos de Algodres,Sobral Pichorro e Fuinhas,090519,235
+Guarda,Gouveia,Arcozelo,090602,531
+Guarda,Gouveia,Cativelos,090603,658
+Guarda,Gouveia,Folgosinho,090605,396
+Guarda,Gouveia,Nespereira,090612,633
+Guarda,Gouveia,Paços da Serra,090613,492
+Guarda,Gouveia,Ribamondego,090614,256
+Guarda,Gouveia,São Paio,090617,700
+Guarda,Gouveia,Vila Cortês da Serra,090619,209
+Guarda,Gouveia,Vila Franca da Serra,090620,227
+Guarda,Gouveia,Vila Nova de Tazem,090621,1494
+Guarda,Gouveia,Aldeias e Mangualde da Serra,090623,414
+Guarda,Gouveia,Figueiró da Serra e Freixo da Serra,090624,341
+Guarda,Gouveia,Gouveia,090625,2974
+Guarda,Gouveia,Melo e Nabais,090626,761
+Guarda,Gouveia,Moimenta da Serra e Vinhó,090627,958
+Guarda,Gouveia,Rio Torto e Lagarinhos,090628,715
+Guarda,Guarda,Aldeia do Bispo,090703,189
+Guarda,Guarda,Aldeia Viçosa,090704,312
+Guarda,Guarda,Alvendre,090705,186
+Guarda,Guarda,Arrifana,090706,489
+Guarda,Guarda,Avelãs da Ribeira,090708,140
+Guarda,Guarda,Benespera,090709,270
+Guarda,Guarda,Casal de Cinza,090711,505
+Guarda,Guarda,Castanheira,090712,320
+Guarda,Guarda,Cavadoude,090713,258
+Guarda,Guarda,Codesseiro,090714,232
+Guarda,Guarda,Faia,090716,163
+Guarda,Guarda,Famalicão,090717,441
+Guarda,Guarda,Fernão Joanes,090718,228
+Guarda,Guarda,Gonçalo Bocas,090721,210
+Guarda,Guarda,João Antão,090722,120
+Guarda,Guarda,Maçainhas,090723,969
+Guarda,Guarda,Marmeleiro,090724,374
+Guarda,Guarda,Meios,090725,170
+Guarda,Guarda,Panoias de Cima,090728,576
+Guarda,Guarda,Pega,090729,183
+Guarda,Guarda,Pêra do Moço,090730,742
+Guarda,Guarda,Porto da Carne,090732,254
+Guarda,Guarda,Ramela,090734,171
+Guarda,Guarda,Santana da Azinha,090738,407
+Guarda,Guarda,Sobral da Serra,090744,233
+Guarda,Guarda,Vale de Estrela,090746,348
+Guarda,Guarda,Valhelhas,090747,319
+Guarda,Guarda,Vela,090748,357
+Guarda,Guarda,Videmonte,090749,343
+Guarda,Guarda,Vila Cortês do Mondego,090750,248
+Guarda,Guarda,Vila Fernando,090751,430
+Guarda,Guarda,Vila Franca do Deão,090752,138
+Guarda,Guarda,Vila Garcia,090753,297
+Guarda,Guarda,Gonçalo,090757,925
+Guarda,Guarda,Guarda,090758,22595
+Guarda,Guarda,Jarmelo São Miguel,090759,264
+Guarda,Guarda,Jarmelo São Pedro,090760,269
+Guarda,Guarda,Avelãs de Ambom e Rocamondo,090761,159
+Guarda,Guarda,Corujeira e Trinta,090762,475
+Guarda,Guarda,"Mizarela, Pêro Soares e Vila Soeiro",090763,223
+Guarda,Guarda,Pousade e Albardo,090764,251
+Guarda,Guarda,Rochoso e Monte Margarida,090765,237
+Guarda,Guarda,Adão,090766,300
+Guarda,Manteigas,Sameiro,090801,297
+Guarda,Manteigas,Manteigas (Santa Maria),090802,1245
+Guarda,Manteigas,Manteigas (São Pedro),090803,1085
+Guarda,Manteigas,Vale de Amoreira,090804,249
+Guarda,Mêda,Aveloso,090901,189
+Guarda,Mêda,Barreira,090902,198
+Guarda,Mêda,Coriscada,090905,174
+Guarda,Mêda,Longroiva,090907,246
+Guarda,Mêda,Marialva,090908,261
+Guarda,Mêda,Poço do Canto,090912,394
+Guarda,Mêda,Rabaçal,090914,230
+Guarda,Mêda,Ranhados,090915,294
+Guarda,Mêda,"Mêda, Outeiro de Gatos e Fonte Longa",090917,2255
+Guarda,Mêda,Prova e Casteição,090918,337
+Guarda,Mêda,"Vale Flor, Carvalhal e Pai Penela",090919,316
+Guarda,Pinhel,Ervedosa,091009,146
+Guarda,Pinhel,Freixedas,091010,798
+Guarda,Pinhel,Lamegal,091012,228
+Guarda,Pinhel,Lameiras,091013,207
+Guarda,Pinhel,Manigoto,091014,166
+Guarda,Pinhel,Pala,091015,521
+Guarda,Pinhel,Pinhel,091017,3130
+Guarda,Pinhel,Pínzio,091018,333
+Guarda,Pinhel,Souro Pires,091024,517
+Guarda,Pinhel,Vascoveiro,091027,187
+Guarda,Pinhel,Agregação das freguesias Sul de Pinhel,091028,370
+Guarda,Pinhel,Alverca da Beira/Bouça Cova,091029,462
+Guarda,Pinhel,Terras de Massueime,091030,260
+Guarda,Pinhel,Valbom/Bogalhal,091031,242
+Guarda,Pinhel,Alto do Palurdo,091032,239
+Guarda,Pinhel,Vale do Côa,091033,186
+Guarda,Pinhel,Vale do Massueime,091034,242
+Guarda,Pinhel,Atalaia e Safurdão,091035,232
+Guarda,Sabugal,Águas Belas,091101,183
+Guarda,Sabugal,Aldeia do Bispo,091102,230
+Guarda,Sabugal,Aldeia da Ponte,091103,301
+Guarda,Sabugal,Aldeia Velha,091106,349
+Guarda,Sabugal,Alfaiates,091107,321
+Guarda,Sabugal,Baraçal,091109,175
+Guarda,Sabugal,Bendada,091110,461
+Guarda,Sabugal,Bismula,091111,177
+Guarda,Sabugal,Casteleiro,091112,272
+Guarda,Sabugal,Cerdeira,091113,167
+Guarda,Sabugal,Fóios,091114,264
+Guarda,Sabugal,Malcata,091118,348
+Guarda,Sabugal,Nave,091120,238
+Guarda,Sabugal,Quadrazais,091123,481
+Guarda,Sabugal,Quintas de São Bartolomeu,091124,240
+Guarda,Sabugal,Rapoula do Côa,091125,180
+Guarda,Sabugal,Rebolosa,091126,223
+Guarda,Sabugal,Rendo,091127,260
+Guarda,Sabugal,Sortelha,091133,376
+Guarda,Sabugal,Souto,091134,1012
+Guarda,Sabugal,Vale de Espinho,091136,377
+Guarda,Sabugal,Vila Boa,091138,264
+Guarda,Sabugal,Vila do Touro,091139,148
+Guarda,Sabugal,"Aldeia da Ribeira, Vilar Maior e Badamalos",091141,305
+Guarda,Sabugal,Lajeosa e Forcalhos,091142,241
+Guarda,Sabugal,"Pousafoles do Bispo, Pena Lobo e Lomba",091143,372
+Guarda,Sabugal,"Ruvina, Ruivós e Vale das Éguas",091144,201
+Guarda,Sabugal,Sabugal e Aldeia de Santo António,091145,2508
+Guarda,Sabugal,Santo Estêvão e Moita,091146,358
+Guarda,Sabugal,Seixo do Côa e Vale Longo,091147,243
+Guarda,Seia,Alvoco da Serra,091201,378
+Guarda,Seia,Girabolhos,091205,310
+Guarda,Seia,Loriga,091207,778
+Guarda,Seia,Paranhos,091208,1221
+Guarda,Seia,Pinhanços,091209,623
+Guarda,Seia,Sabugueiro,091210,330
+Guarda,Seia,Sandomil,091212,639
+Guarda,Seia,Santa Comba,091213,703
+Guarda,Seia,Santiago,091216,1082
+Guarda,Seia,Sazes da Beira,091219,217
+Guarda,Seia,Teixeira,091221,147
+Guarda,Seia,Travancinha,091224,356
+Guarda,Seia,Valezim,091225,241
+Guarda,Seia,Vila Cova à Coelheira,091228,311
+Guarda,Seia,Carragozela e Várzea de Meruge,091230,488
+Guarda,Seia,Sameice e Santa Eulália,091231,493
+Guarda,Seia,Santa Marinha,091232,805
+Guarda,Seia,São Martinho,091232,542
+Guarda,Seia,Lapa dos Dinheiros,091233,219
+Guarda,Seia,Seia,091233,5270
+Guarda,Seia,São Romão,091233,2333
+Guarda,Seia,Torrozelo e Folhadosa,091234,655
+Guarda,Seia,Tourais e Lajes,091235,1459
+Guarda,Seia,Vide e Cabeça,091236,523
+Guarda,Trancoso,Aldeia Nova,091301,258
+Guarda,Trancoso,Castanheira,091303,143
+Guarda,Trancoso,Cogula,091304,149
+Guarda,Trancoso,Cótimos,091305,161
+Guarda,Trancoso,Fiães,091307,223
+Guarda,Trancoso,Granja,091309,156
+Guarda,Trancoso,Guilheiro,091310,142
+Guarda,Trancoso,Moimentinha,091311,188
+Guarda,Trancoso,Moreira de Rei,091312,436
+Guarda,Trancoso,Palhais,091313,181
+Guarda,Trancoso,Póvoa do Concelho,091314,268
+Guarda,Trancoso,Reboleiro,091315,194
+Guarda,Trancoso,Rio de Mel,091316,241
+Guarda,Trancoso,Tamanhos,091321,213
+Guarda,Trancoso,Valdujo,091325,175
+Guarda,Trancoso,Freches e Torres,091330,482
+Guarda,Trancoso,"Torre do Terrenho, Sebadelhe da Serra e Terrenho",091331,412
+Guarda,Trancoso,Trancoso (São Pedro e Santa Maria) e Souto Maior,091332,2971
+Guarda,Trancoso,Vale do Seixo e Vila Garcia,091333,219
+Guarda,Trancoso,Vila Franca das Naves e Feital,091334,853
+Guarda,Trancoso,Vilares e Carnicães,091335,285
+Guarda,Vila Nova de Foz Côa,Almendra,091401,336
+Guarda,Vila Nova de Foz Côa,Castelo Melhor,091402,214
+Guarda,Vila Nova de Foz Côa,Cedovim,091403,271
+Guarda,Vila Nova de Foz Côa,Chãs,091404,239
+Guarda,Vila Nova de Foz Côa,Custóias,091405,200
+Guarda,Vila Nova de Foz Côa,Horta,091407,233
+Guarda,Vila Nova de Foz Côa,Muxagata,091410,289
+Guarda,Vila Nova de Foz Côa,Numão,091411,235
+Guarda,Vila Nova de Foz Côa,Santa Comba,091412,261
+Guarda,Vila Nova de Foz Côa,Sebadelhe,091414,239
+Guarda,Vila Nova de Foz Côa,Seixas,091415,263
+Guarda,Vila Nova de Foz Côa,Touça,091416,206
+Guarda,Vila Nova de Foz Côa,Freixo de Numão,091418,500
+Guarda,Vila Nova de Foz Côa,Vila Nova de Foz Côa,091419,2976
+Leiria,Alcobaça,Alfeizerão,100102,3245
+Leiria,Alcobaça,Bárrio,100104,1300
+Leiria,Alcobaça,Benedita,100105,7425
+Leiria,Alcobaça,Cela,100106,2737
+Leiria,Alcobaça,Évora de Alcobaça,100108,3715
+Leiria,Alcobaça,Maiorga,100109,1596
+Leiria,Alcobaça,São Martinho do Porto,100112,2903
+Leiria,Alcobaça,Turquel,100114,3907
+Leiria,Alcobaça,Vimeiro,100116,1587
+Leiria,Alcobaça,Aljubarrota,100120,5633
+Leiria,Alcobaça,Alcobaça e Vestiaria,100121,6125
+Leiria,Alcobaça,"Coz, Alpedriz e Montes",100122,2653
+Leiria,Alcobaça,Pataias e Martingança,100123,6129
+Leiria,Alvaiázere,Almoster,100201,525
+Leiria,Alvaiázere,Maçãs de Dona Maria,100204,1414
+Leiria,Alvaiázere,Pelmá,100205,681
+Leiria,Alvaiázere,Alvaiázere,100208,1596
+Leiria,Alvaiázere,Pussos São Pedro,100209,1575
+Leiria,Ansião,Alvorge,100301,934
+Leiria,Ansião,Avelar,100303,1849
+Leiria,Ansião,Chão de Couce,100304,1625
+Leiria,Ansião,Pousaflores,100306,790
+Leiria,Ansião,Santiago da Guarda,100307,2545
+Leiria,Ansião,Ansião,100309,3231
+Leiria,Batalha,Batalha,100401,7668
+Leiria,Batalha,Reguengo do Fetal,100402,1872
+Leiria,Batalha,São Mamede,100403,3152
+Leiria,Batalha,Golpilheira,100404,1339
+Leiria,Bombarral,Carvalhal,100502,2231
+Leiria,Bombarral,Roliça,100503,2288
+Leiria,Bombarral,Pó,100505,707
+Leiria,Bombarral,Bombarral e Vale Covo,100506,6352
+Leiria,Caldas da Rainha,A dos Francos,100601,1411
+Leiria,Caldas da Rainha,Alvorninha,100602,2458
+Leiria,Caldas da Rainha,Carvalhal Benfeito,100604,1006
+Leiria,Caldas da Rainha,Foz do Arelho,100606,1252
+Leiria,Caldas da Rainha,Landal,100607,911
+Leiria,Caldas da Rainha,Nadadouro,100608,1665
+Leiria,Caldas da Rainha,Salir de Matos,100609,2243
+Leiria,Caldas da Rainha,Santa Catarina,100611,2547
+Leiria,Caldas da Rainha,Vidais,100615,929
+Leiria,Caldas da Rainha,"Nossa Senhora do Pópulo, Coto e São Gregório",100617,16237
+Leiria,Caldas da Rainha,Caldas da Rainha - Santo Onofre e Serra do Bouro,100618,10528
+Leiria,Caldas da Rainha,Tornada e Salir do Porto,100619,4007
+Leiria,Castanheira de Pêra,Castanheira de Pêra e Coentral,100703,2461
+Leiria,Figueiró dos Vinhos,Aguda,100801,908
+Leiria,Figueiró dos Vinhos,Arega,100802,686
+Leiria,Figueiró dos Vinhos,Campelo,100803,167
+Leiria,Figueiró dos Vinhos,Figueiró dos Vinhos e Bairradas,100806,3255
+Leiria,Leiria,Amor,100901,4097
+Leiria,Leiria,Arrabal,100902,2328
+Leiria,Leiria,Caranguejeira,100907,4254
+Leiria,Leiria,Coimbrão,100909,1679
+Leiria,Leiria,Maceira,100913,8380
+Leiria,Leiria,Milagres,100915,2796
+Leiria,Leiria,Regueira de Pontes,100921,1891
+Leiria,Leiria,Bajouca,100925,1770
+Leiria,Leiria,Bidoeira de Cima,100926,2132
+Leiria,Leiria,Colmeias e Memória,100932,3768
+Leiria,Leiria,"Leiria, Pousos, Barreira e Cortes",100933,29135
+Leiria,Leiria,Marrazes e Barosa,100934,21864
+Leiria,Leiria,Monte Real e Carvide,100935,5023
+Leiria,Leiria,Carreira,100936,961
+Leiria,Leiria,Monte Redondo,100936,3761
+Leiria,Leiria,Parceiros e Azoia,100937,6870
+Leiria,Leiria,Santa Catarina da Serra e Chainça,100938,4153
+Leiria,Leiria,Santa Eufémia e Boa Vista,100939,3802
+Leiria,Leiria,Ortigosa,100940,1834
+Leiria,Leiria,Souto da Carpalhosa,100940,3259
+Leiria,Marinha Grande,Marinha Grande,101001,27865
+Leiria,Marinha Grande,Vieira de Leiria,101002,5058
+Leiria,Marinha Grande,Moita,101003,1218
+Leiria,Nazaré,Famalicão,101101,1539
+Leiria,Nazaré,Nazaré,101102,9781
+Leiria,Nazaré,Valado dos Frades,101103,2651
+Leiria,Óbidos,A dos Negros,101201,1375
+Leiria,Óbidos,Amoreira,101202,952
+Leiria,Óbidos,Olho Marinho,101203,1188
+Leiria,Óbidos,Vau,101207,913
+Leiria,Óbidos,Gaeiras,101208,2149
+Leiria,Óbidos,Usseira,101209,804
+Leiria,Óbidos,"Santa Maria, São Pedro e Sobral da Lagoa",101210,3498
+Leiria,Pedrógão Grande,Graça,101301,558
+Leiria,Pedrógão Grande,Pedrógão Grande,101302,1936
+Leiria,Pedrógão Grande,Vila Facaia,101303,438
+Leiria,Peniche,Atouguia da Baleia,101402,8484
+Leiria,Peniche,Serra d'El-Rei,101405,1231
+Leiria,Peniche,Ferrel,101406,2535
+Leiria,Peniche,Peniche,101407,11993
+Leiria,Pombal,Abiul,101501,2294
+Leiria,Pombal,Almagreira,101503,2764
+Leiria,Pombal,Carnide,101504,1596
+Leiria,Pombal,Carriço,101505,3094
+Leiria,Pombal,Louriçal,101506,3948
+Leiria,Pombal,Pelariga,101508,1824
+Leiria,Pombal,Pombal,101509,15269
+Leiria,Pombal,Redinha,101510,1895
+Leiria,Pombal,Vermoil,101513,2459
+Leiria,Pombal,Vila Cã,101514,1343
+Leiria,Pombal,Meirinhas,101515,1480
+Leiria,Pombal,Guia,101518,2386
+Leiria,Pombal,Ilha,101518,1580
+Leiria,Pombal,Mata Mourisca,101518,1640
+Leiria,Pombal,Albergaria dos Doze,101519,1410
+Leiria,Pombal,Santiago de Litém,101519,1838
+Leiria,Pombal,São Simão de Litém,101519,1314
+Leiria,Porto de Mós,Alqueidão da Serra,101602,1484
+Leiria,Porto de Mós,Calvaria de Cima,101605,2128
+Leiria,Porto de Mós,Juncal,101606,2761
+Leiria,Porto de Mós,Mira de Aire,101608,3104
+Leiria,Porto de Mós,Pedreiras,101609,2196
+Leiria,Porto de Mós,São Bento,101610,704
+Leiria,Porto de Mós,Serro Ventoso,101613,792
+Leiria,Porto de Mós,Porto de Mós - São João Baptista e São Pedro,101614,5232
+Leiria,Porto de Mós,Alvados e Alcaria,101615,662
+Leiria,Porto de Mós,Arrimal e Mendiga,101616,1352
+Lisboa,Alenquer,Carnota,110106,1374
+Lisboa,Alenquer,Meca,110107,1481
+Lisboa,Alenquer,Olhalvo,110108,1727
+Lisboa,Alenquer,Ota,110109,1083
+Lisboa,Alenquer,Ventosa,110113,1772
+Lisboa,Alenquer,Vila Verde dos Francos,110114,990
+Lisboa,Alenquer,Abrigada e Cabanas de Torres,110117,3713
+Lisboa,Alenquer,Aldeia Galega da Merceana e Aldeia Gavinha,110118,2595
+Lisboa,Alenquer,Alenquer (Santo Estêvão e Triana),110119,10373
+Lisboa,Alenquer,Carregado e Cadafais,110120,11093
+Lisboa,Alenquer,Ribafria e Pereiro de Palhacana,110121,1445
+Lisboa,Arruda dos Vinhos,Arranhó,110201,2182
+Lisboa,Arruda dos Vinhos,Arruda dos Vinhos,110202,8091
+Lisboa,Arruda dos Vinhos,Cardosas,110203,728
+Lisboa,Arruda dos Vinhos,S. Tiago dos Velhos,110204,1161
+Lisboa,Azambuja,Alcoentre,110301,2307
+Lisboa,Azambuja,Aveiras de Baixo,110302,1143
+Lisboa,Azambuja,Aveiras de Cima,110303,4067
+Lisboa,Azambuja,Azambuja,110304,6960
+Lisboa,Azambuja,Vale do Paraíso,110306,796
+Lisboa,Azambuja,Vila Nova da Rainha,110307,722
+Lisboa,Azambuja,"Manique do Intendente, V.N.de S.Pedro e Maçussa",110310,1928
+Lisboa,Cadaval,Alguber,110401,729
+Lisboa,Cadaval,Peral,110407,862
+Lisboa,Cadaval,Vermelha,110409,1182
+Lisboa,Cadaval,Vilar,110410,1540
+Lisboa,Cadaval,Cadaval e Pêro Moniz,110411,3357
+Lisboa,Cadaval,Lamas e Cercal,110412,3240
+Lisboa,Cadaval,Painho e Figueiros,110413,1639
+Lisboa,Cascais,Alcabideche,110501,36246
+Lisboa,Cascais,São Domingos de Rana,110506,50413
+Lisboa,Cascais,Carcavelos e Parede,110507,37956
+Lisboa,Cascais,Cascais e Estoril,110508,52164
+Lisboa,Lisboa,Ajuda,110601,12063
+Lisboa,Lisboa,Alcântara,110602,10867
+Lisboa,Lisboa,Beato,110607,10017
+Lisboa,Lisboa,Benfica,110608,31509
+Lisboa,Lisboa,Campolide,110610,12274
+Lisboa,Lisboa,Carnide,110611,15651
+Lisboa,Lisboa,Lumiar,110618,39701
+Lisboa,Lisboa,Marvila,110621,32233
+Lisboa,Lisboa,Olivais,110633,27711
+Lisboa,Lisboa,São Domingos de Benfica,110639,29718
+Lisboa,Lisboa,Alvalade,110654,28953
+Lisboa,Lisboa,Areeiro,110655,18558
+Lisboa,Lisboa,Arroios,110656,26131
+Lisboa,Lisboa,Avenidas Novas,110657,20568
+Lisboa,Lisboa,Belém,110658,13603
+Lisboa,Lisboa,Campo de Ourique,110659,17631
+Lisboa,Lisboa,Estrela,110660,14392
+Lisboa,Lisboa,Misericórdia,110661,8790
+Lisboa,Lisboa,Parque das Nações,110662,17251
+Lisboa,Lisboa,Penha de França,110663,23058
+Lisboa,Lisboa,Santa Clara,110664,19152
+Lisboa,Lisboa,Santa Maria Maior,110665,8401
+Lisboa,Lisboa,Santo António,110666,9403
+Lisboa,Lisboa,São Vicente,110667,10321
+Lisboa,Loures,Bucelas,110702,3848
+Lisboa,Loures,Fanhões,110705,2245
+Lisboa,Loures,Loures,110707,25372
+Lisboa,Loures,Lousa,110708,2686
+Lisboa,Loures,Moscavide e Portela,110726,17217
+Lisboa,Loures,Sacavém e Prior Velho,110727,19839
+Lisboa,Loures,"Santa Iria de Azoia, São João da Talha e Bobadela",110728,37706
+Lisboa,Loures,Santo Antão e São Julião do Tojal,110729,7180
+Lisboa,Loures,Santo António dos Cavaleiros e Frielas,110730,24781
+Lisboa,Loures,"Camarate, Unhos e Apelação",110731,26994
+Lisboa,Lourinhã,Moita dos Ferreiros,110803,1594
+Lisboa,Lourinhã,Reguengo Grande,110805,1472
+Lisboa,Lourinhã,Santa Bárbara,110806,1751
+Lisboa,Lourinhã,Vimeiro,110808,1302
+Lisboa,Lourinhã,Ribamar,110810,1954
+Lisboa,Lourinhã,Atalaia,110812,1637
+Lisboa,Lourinhã,Lourinhã,110812,9821
+Lisboa,Lourinhã,Miragaia e Marteleira,110813,3278
+Lisboa,Lourinhã,São Bartolomeu dos Galegos e Moledo,110814,1450
+Lisboa,Mafra,Carvoeira,110902,2307
+Lisboa,Mafra,Encarnação,110904,4006
+Lisboa,Mafra,Ericeira,110906,9656
+Lisboa,Mafra,Mafra,110909,17189
+Lisboa,Mafra,Milharado,110911,6291
+Lisboa,Mafra,Santo Isidoro,110913,3556
+Lisboa,Mafra,Azueira e Sobral da Abelheira,110918,3774
+Lisboa,Mafra,"Enxara do Bispo, Gradil e Vila Franca do Rosário",110919,3303
+Lisboa,Mafra,Igreja Nova e Cheleiros,110920,3933
+Lisboa,Mafra,Malveira e São Miguel de Alcainça,110921,7803
+Lisboa,Mafra,Venda do Pinheiro e Santo Estêvão das Galés,110922,9090
+Lisboa,Oeiras,Barcarena,111002,12294
+Lisboa,Oeiras,Porto Salvo,111009,12977
+Lisboa,Oeiras,"Algés, Linda-a-Velha e Cruz Quebrada-Dafundo",111012,40469
+Lisboa,Oeiras,Carnaxide e Queijas,111013,30620
+Lisboa,Oeiras,"Oeiras e S.Julião da Barra, Paço de Arcos e Caxias",111014,48874
+Lisboa,Sintra,Algueirão-Mem Martins,111102,56602
+Lisboa,Sintra,Colares,111105,6563
+Lisboa,Sintra,Rio de Mouro,111108,41595
+Lisboa,Sintra,Casal de Cambra,111115,10675
+Lisboa,Sintra,Agualva e Mira-Sintra,111122,34986
+Lisboa,Sintra,Almargem do Bispo,111123,8028
+Lisboa,Sintra,Montelavar,111123,3206
+Lisboa,Sintra,Pêro Pinheiro,111123,3685
+Lisboa,Sintra,Cacém e São Marcos,111124,31843
+Lisboa,Sintra,Massamá e Monte Abraão,111125,41927
+Lisboa,Sintra,Belas,111126,22598
+Lisboa,Sintra,Queluz,111126,22042
+Lisboa,Sintra,São João das Lampas,111127,10724
+Lisboa,Sintra,Terrugem,111127,4432
+Lisboa,Sintra,"S.Maria e S.Miguel, S.Martinho, S.Pedro Penaferrim",111128,24530
+Lisboa,Sobral de Monte Agraço,Santo Quintino,111201,3365
+Lisboa,Sobral de Monte Agraço,Sapataria,111202,2657
+Lisboa,Sobral de Monte Agraço,Sobral de Monte Agraço,111203,3020
+Lisboa,Torres Vedras,Freiria,111306,2121
+Lisboa,Torres Vedras,Ponte do Rol,111310,2220
+Lisboa,Torres Vedras,Ramalhal,111311,3056
+Lisboa,Torres Vedras,São Pedro da Cadeira,111314,4562
+Lisboa,Torres Vedras,Silveira,111316,8551
+Lisboa,Torres Vedras,Turcifal,111317,3077
+Lisboa,Torres Vedras,Ventosa,111318,4489
+Lisboa,Torres Vedras,A dos Cunhados,111321,7984
+Lisboa,Torres Vedras,Maceira,111321,1691
+Lisboa,Torres Vedras,Campelos e Outeiro da Cabeça,111322,3185
+Lisboa,Torres Vedras,Carvoeira e Carmões,111323,2103
+Lisboa,Torres Vedras,Dois Portos,111324,1850
+Lisboa,Torres Vedras,Runa,111324,772
+Lisboa,Torres Vedras,Maxial e Monte Redondo,111325,3059
+Lisboa,Torres Vedras,"Santa Maria, São Pedro e Matacães",111326,23191
+Lisboa,Vila Franca de Xira,Vialonga,111408,17783
+Lisboa,Vila Franca de Xira,Vila Franca de Xira,111409,15445
+Lisboa,Vila Franca de Xira,"Alhandra, São João dos Montes e Calhandriz",111412,10801
+Lisboa,Vila Franca de Xira,Alverca do Ribatejo e Sobralinho,111413,30214
+Lisboa,Vila Franca de Xira,Castanheira do Ribatejo e Cachoeiras,111414,6668
+Lisboa,Vila Franca de Xira,Póvoa de Santa Iria e Forte da Casa,111415,34034
+Lisboa,Amadora,Alfragide,111512,13765
+Lisboa,Amadora,Águas Livres,111513,30890
+Lisboa,Amadora,Encosta do Sol,111514,21972
+Lisboa,Amadora,Falagueira-Venda Nova,111515,16987
+Lisboa,Amadora,Mina de Água,111516,35131
+Lisboa,Amadora,Venteira,111517,22348
+Lisboa,Odivelas,Odivelas,111603,49932
+Lisboa,Odivelas,Pontinha e Famões,111608,30807
+Lisboa,Odivelas,Póvoa de Santo Adrião e Olival Basto,111609,15627
+Lisboa,Odivelas,Ramada e Caneças,111610,28609
+Portalegre,Alter do Chão,Alter do Chão,120101,1798
+Portalegre,Alter do Chão,Chancelaria,120102,362
+Portalegre,Alter do Chão,Seda,120103,252
+Portalegre,Alter do Chão,Cunheira,120104,245
+Portalegre,Arronches,Assunção,120201,1590
+Portalegre,Arronches,Esperança,120202,594
+Portalegre,Arronches,Mosteiros,120203,301
+Portalegre,Avis,Aldeia Velha,120302,199
+Portalegre,Avis,Avis,120303,1351
+Portalegre,Avis,Ervedal,120305,379
+Portalegre,Avis,Figueira e Barros,120306,222
+Portalegre,Avis,Alcórrego e Maranhão,120309,370
+Portalegre,Avis,Benavila e Valongo,120310,746
+Portalegre,Campo Maior,Nossa Senhora da Expectação,120401,3191
+Portalegre,Campo Maior,Nossa Senhora da Graça dos Degolados,120402,512
+Portalegre,Campo Maior,São João Baptista,120403,3318
+Portalegre,Castelo de Vide,Nossa Senhora da Graça de Póvoa e Meadas,120501,445
+Portalegre,Castelo de Vide,Santa Maria da Devesa,120502,1257
+Portalegre,Castelo de Vide,Santiago Maior,120503,244
+Portalegre,Castelo de Vide,São João Baptista,120504,680
+Portalegre,Crato,Aldeia da Mata,120601,280
+Portalegre,Crato,Gáfete,120604,650
+Portalegre,Crato,Monte da Pedra,120605,190
+Portalegre,Crato,"Crato e Mártires, Flor da Rosa e Vale do Peso",120607,1741
+Portalegre,Elvas,Santa Eulália,120706,893
+Portalegre,Elvas,São Brás e São Lourenço,120707,1479
+Portalegre,Elvas,São Vicente e Ventosa,120708,632
+Portalegre,Elvas,"Assunção, Ajuda, Salvador e Santo Ildefonso",120712,8082
+Portalegre,Elvas,"Caia, São Pedro e Alcáçova",120713,4773
+Portalegre,Elvas,Barbacena e Vila Fernando,120714,674
+Portalegre,Elvas,Terrugem,120715,901
+Portalegre,Elvas,Vila Boim,120715,1029
+Portalegre,Fronteira,Cabeço de Vide,120801,837
+Portalegre,Fronteira,Fronteira,120802,1549
+Portalegre,Fronteira,São Saturnino,120803,198
+Portalegre,Gavião,Belver,120902,509
+Portalegre,Gavião,Comenda,120903,632
+Portalegre,Gavião,Margem,120905,571
+Portalegre,Gavião,Gavião e Atalaia,120906,1364
+Portalegre,Marvão,Beirã,121001,338
+Portalegre,Marvão,Santa Maria de Marvão,121002,291
+Portalegre,Marvão,Santo António das Areias,121003,816
+Portalegre,Marvão,São Salvador da Aramenha,121004,1028
+Portalegre,Monforte,Assumar,121101,508
+Portalegre,Monforte,Monforte,121102,1073
+Portalegre,Monforte,Santo Aleixo,121103,443
+Portalegre,Monforte,Vaiamonte,121104,503
+Portalegre,Nisa,Alpalhão,121201,939
+Portalegre,Nisa,Montalvão,121205,274
+Portalegre,Nisa,Santana,121207,225
+Portalegre,Nisa,São Matias,121208,198
+Portalegre,Nisa,Tolosa,121210,735
+Portalegre,Nisa,Arez e Amieira do Tejo,121211,334
+Portalegre,Nisa,"Espírito Santo, Nossa Senhora da Graça e São Simão",121212,2825
+Portalegre,Ponte de Sor,Galveias,121301,1032
+Portalegre,Ponte de Sor,Montargil,121302,1641
+Portalegre,Ponte de Sor,Foros de Arrão,121304,740
+Portalegre,Ponte de Sor,Longomel,121305,918
+Portalegre,Ponte de Sor,Ponte de Sor,121308,7350
+Portalegre,Ponte de Sor,Tramaga,121308,1269
+Portalegre,Ponte de Sor,Vale de Açor,121308,552
+Portalegre,Portalegre,Alagoa,121401,477
+Portalegre,Portalegre,Alegrete,121402,1192
+Portalegre,Portalegre,Fortios,121404,1563
+Portalegre,Portalegre,Urra,121410,1480
+Portalegre,Portalegre,Sé e São Lourenço,121411,12583
+Portalegre,Portalegre,Reguengo e São Julião,121412,706
+Portalegre,Portalegre,Ribeira de Nisa e Carreiras,121413,1457
+Portalegre,Sousel,Cano,121501,990
+Portalegre,Sousel,Casa Branca,121502,879
+Portalegre,Sousel,Santo Amaro,121503,464
+Portalegre,Sousel,Sousel,121504,1494
+Porto,Amarante,Ansiães,130103,533
+Porto,Amarante,Candemil,130107,683
+Porto,Amarante,Fregim,130112,2329
+Porto,Amarante,Fridão,130115,661
+Porto,Amarante,Gondar,130117,1446
+Porto,Amarante,Jazente,130118,554
+Porto,Amarante,Lomba,130119,818
+Porto,Amarante,Louredo,130120,621
+Porto,Amarante,Lufrei,130121,1557
+Porto,Amarante,Mancelos,130123,2897
+Porto,Amarante,Padronelo,130126,693
+Porto,Amarante,Rebordelo,130128,240
+Porto,Amarante,Salvador do Monte,130129,859
+Porto,Amarante,Gouveia (São Simão),130134,533
+Porto,Amarante,Telões,130135,3792
+Porto,Amarante,Travanca,130136,1830
+Porto,Amarante,Vila Caiz,130138,2589
+Porto,Amarante,Vila Chã do Marão,130139,839
+Porto,Amarante,"Aboadela, Sanche e Várzea",130141,1565
+Porto,Amarante,"Amarante (São Gonçalo), Madalena, Cepelos e Gatão",130142,10664
+Porto,Amarante,"Bustelo, Carneiro e Carvalho de Rei",130143,782
+Porto,Amarante,Figueiró (Santiago e Santa Cristina),130144,3706
+Porto,Amarante,Freixo de Cima e de Baixo,130145,3232
+Porto,Amarante,Olo e Canadelo,130146,512
+Porto,Amarante,Vila Meã,130147,4330
+Porto,Amarante,"Vila Garcia, Aboim e Chapa",130148,1642
+Porto,Baião,Frende,130204,532
+Porto,Baião,Gestaçô,130205,969
+Porto,Baião,Gove,130206,1666
+Porto,Baião,Grilo,130207,451
+Porto,Baião,Loivos do Monte,130208,298
+Porto,Baião,Santa Marinha do Zêzere,130215,2226
+Porto,Baião,Valadares,130219,758
+Porto,Baião,Viariz,130220,291
+Porto,Baião,Ancede e Ribadouro,130221,2091
+Porto,Baião,Baião (Santa Leocádia) e Mesquinhata,130222,618
+Porto,Baião,Campelo e Ovil,130223,3268
+Porto,Baião,Loivos da Ribeira e Tresouras,130224,641
+Porto,Baião,Santa Cruz do Douro e São Tomé de Covelas,130225,1480
+Porto,Baião,Teixeira e Teixeiró,130226,760
+Porto,Felgueiras,Aião,130301,692
+Porto,Felgueiras,Airães,130302,2303
+Porto,Felgueiras,Friande,130305,1546
+Porto,Felgueiras,Idães,130306,2461
+Porto,Felgueiras,Jugueiros,130307,1113
+Porto,Felgueiras,Penacova,130313,934
+Porto,Felgueiras,Pinheiro,130314,968
+Porto,Felgueiras,Pombeiro de Ribavizela,130315,1938
+Porto,Felgueiras,Refontoura,130317,1776
+Porto,Felgueiras,Regilde,130318,1039
+Porto,Felgueiras,Revinhade,130319,607
+Porto,Felgueiras,Sendim,130324,1419
+Porto,Felgueiras,Macieira da Lixa e Caramos,130334,3444
+Porto,Felgueiras,"Margaride, Várzea, Lagares, Varziela, Moure",130335,16191
+Porto,Felgueiras,"Pedreira, Rande e Sernande",130336,2979
+Porto,Felgueiras,Torrados e Sousa,130337,2958
+Porto,Felgueiras,Unhão e Lordelo,130338,1086
+Porto,Felgueiras,Vila Cova da Lixa e Borba de Godim,130339,5773
+Porto,Felgueiras,Vila Fria e Vizela (São Jorge),130340,1038
+Porto,Felgueiras,Vila Verde e Santão,130341,1403
+Porto,Gondomar,Lomba,130405,1250
+Porto,Gondomar,Rio Tinto,130408,45008
+Porto,Gondomar,Baguim do Monte (Rio Tinto),130412,12502
+Porto,Gondomar,Fânzeres e São Pedro da Cova,130413,33935
+Porto,Gondomar,Foz do Sousa e Covelo,130414,6473
+Porto,Gondomar,"Gondomar (São Cosme), Valbom e Jovim",130415,41699
+Porto,Gondomar,Melres e Medas,130416,4822
+Porto,Lousada,Aveleda,130502,1719
+Porto,Lousada,Caíde de Rei,130504,2291
+Porto,Lousada,Lodares,130510,1841
+Porto,Lousada,Macieira,130512,1409
+Porto,Lousada,Meinedo,130513,3460
+Porto,Lousada,Nevogilde,130515,2174
+Porto,Lousada,Sousela,130524,1595
+Porto,Lousada,Torno,130525,2376
+Porto,Lousada,Vilar do Torno e Alentém,130526,1171
+Porto,Lousada,Cernadelo e Lousada (São Miguel e Santa Margarida),130527,1958
+Porto,Lousada,"Cristelos, Boim e Ordem",130528,6664
+Porto,Lousada,Figueiras e Covas,130529,1933
+Porto,Lousada,Barrosas (Santo Estêvão),130530,905
+Porto,Lousada,Lustosa,130530,4388
+Porto,Lousada,Nespereira e Casais,130531,3035
+Porto,Lousada,"Silvares, Pias, Nogueira e Alvarenga",130532,6018
+Porto,Maia,Águas Santas,130601,23467
+Porto,Maia,Folgosa,130603,3024
+Porto,Maia,Milheirós,130608,3962
+Porto,Maia,Moreira,130609,11424
+Porto,Maia,São Pedro Fins,130613,1645
+Porto,Maia,Vila Nova da Telha,130616,5430
+Porto,Maia,Pedrouços,130617,10070
+Porto,Maia,Castêlo da Maia,130618,16205
+Porto,Maia,Cidade da Maia,130619,35056
+Porto,Maia,Nogueira e Silva Escura,130620,7305
+Porto,Marco de Canaveses,Banho e Carvalhosa,130704,1079
+Porto,Marco de Canaveses,Constance,130705,1399
+Porto,Marco de Canaveses,Soalhães,130722,2984
+Porto,Marco de Canaveses,Sobretâmega,130723,1034
+Porto,Marco de Canaveses,Tabuado,130724,1216
+Porto,Marco de Canaveses,Vila Boa do Bispo,130730,2646
+Porto,Marco de Canaveses,"Alpendorada, Várzea e Torrão",130732,7102
+Porto,Marco de Canaveses,Avessadas e Rosém,130733,1324
+Porto,Marco de Canaveses,Bem Viver,130734,3229
+Porto,Marco de Canaveses,Santo Isidoro e Livração,130735,1711
+Porto,Marco de Canaveses,Marco,130736,10436
+Porto,Marco de Canaveses,Paredes de Viadores e Manhuncelos,130737,1407
+Porto,Marco de Canaveses,Paços de Gaiolo,130738,736
+Porto,Marco de Canaveses,Penha Longa,130738,1587
+Porto,Marco de Canaveses,Sande e São Lourenço do Douro,130739,2241
+Porto,Marco de Canaveses,"Várzea, Aliviada e Folhada",130740,2282
+Porto,Marco de Canaveses,Vila Boa de Quires e Maureles,130741,3203
+Porto,Matosinhos,Custóias,130811,13887
+Porto,Matosinhos,Guifões,130811,8387
+Porto,Matosinhos,Leça do Balio,130811,15004
+Porto,Matosinhos,Leça da Palmeira,130812,16740
+Porto,Matosinhos,Matosinhos,130812,25930
+Porto,Matosinhos,Lavra,130813,9618
+Porto,Matosinhos,Perafita,130813,12112
+Porto,Matosinhos,Santa Cruz do Bispo,130813,4270
+Porto,Matosinhos,Senhora da Hora,130814,24354
+Porto,Matosinhos,São Mamede de Infesta,130814,19357
+Porto,Paços de Ferreira,Carvalhosa,130902,3972
+Porto,Paços de Ferreira,Eiriz,130904,2007
+Porto,Paços de Ferreira,Ferreira,130905,3798
+Porto,Paços de Ferreira,Figueiró,130906,2232
+Porto,Paços de Ferreira,Freamunde,130908,6836
+Porto,Paços de Ferreira,Meixomil,130910,3380
+Porto,Paços de Ferreira,Penamaior,130913,3182
+Porto,Paços de Ferreira,Raimonda,130914,2280
+Porto,Paços de Ferreira,Seroa,130916,2976
+Porto,Paços de Ferreira,Arreigada,130917,1588
+Porto,Paços de Ferreira,Frazão,130917,3720
+Porto,Paços de Ferreira,Modelos,130918,1385
+Porto,Paços de Ferreira,Paços de Ferreira,130918,7488
+Porto,Paços de Ferreira,Codessos,130919,908
+Porto,Paços de Ferreira,Lamoso,130919,1460
+Porto,Paços de Ferreira,Sanfins de Ferreira,130919,2686
+Porto,Paredes,Aguiar de Sousa,131001,1447
+Porto,Paredes,Astromil,131002,914
+Porto,Paredes,Baltar,131003,4280
+Porto,Paredes,Beire,131004,1840
+Porto,Paredes,Cete,131008,2714
+Porto,Paredes,Cristelo,131009,1714
+Porto,Paredes,Duas Igrejas,131010,3221
+Porto,Paredes,Gandra,131011,6254
+Porto,Paredes,Lordelo,131013,8481
+Porto,Paredes,Louredo,131014,1204
+Porto,Paredes,Parada de Todeia,131017,1587
+Porto,Paredes,Rebordosa,131018,7806
+Porto,Paredes,Recarei,131019,3998
+Porto,Paredes,Sobreira,131020,3725
+Porto,Paredes,Sobrosa,131021,2430
+Porto,Paredes,Vandoma,131022,2194
+Porto,Paredes,Vilela,131024,4363
+Porto,Paredes,Paredes,131025,18205
+Porto,Penafiel,Abragão,131101,2128
+Porto,Penafiel,Boelhe,131102,1396
+Porto,Penafiel,Bustelo,131103,1451
+Porto,Penafiel,Cabeça Santa,131104,2130
+Porto,Penafiel,Canelas,131105,1363
+Porto,Penafiel,Capela,131106,851
+Porto,Penafiel,Castelões,131107,1266
+Porto,Penafiel,Croca,131108,1577
+Porto,Penafiel,Duas Igrejas,131109,2045
+Porto,Penafiel,Eja,131110,785
+Porto,Penafiel,Fonte Arcada,131112,1320
+Porto,Penafiel,Galegos,131113,2292
+Porto,Penafiel,Irivo,131115,1849
+Porto,Penafiel,Oldrões,131121,1670
+Porto,Penafiel,Paço de Sousa,131122,3472
+Porto,Penafiel,Perozelo,131125,1171
+Porto,Penafiel,Rans,131128,1625
+Porto,Penafiel,Rio de Moinhos,131129,2350
+Porto,Penafiel,Recezinhos (São Mamede),131132,1370
+Porto,Penafiel,Recezinhos (São Martinho),131133,1578
+Porto,Penafiel,Sebolido,131134,739
+Porto,Penafiel,Valpedre,131136,1318
+Porto,Penafiel,Rio Mau,131138,1229
+Porto,Penafiel,Penafiel,131139,13929
+Porto,Penafiel,Luzim e Vila Cova,131140,1382
+Porto,Penafiel,Guilhufe e Urrô,131141,3553
+Porto,Penafiel,Lagares e Figueira,131142,2403
+Porto,Penafiel,Termas de São Vicente,131143,4271
+Porto,Porto,Bonfim,131202,20396
+Porto,Porto,Campanhã,131203,27181
+Porto,Porto,Paranhos,131210,39549
+Porto,Porto,Ramalde,131211,33300
+Porto,Porto,"Aldoar, Foz do Douro e Nevogilde",131216,24144
+Porto,Porto,"Cedofeita,Ildefonso,Sé,Miragaia,Nicolau,Vitória",131217,33015
+Porto,Porto,Lordelo do Ouro e Massarelos,131218,23391
+Porto,Póvoa de Varzim,Balazar,131305,2376
+Porto,Póvoa de Varzim,Estela,131307,2362
+Porto,Póvoa de Varzim,Laundos,131308,1857
+Porto,Póvoa de Varzim,Rates,131311,2275
+Porto,Póvoa de Varzim,Amorim,131313,2682
+Porto,Póvoa de Varzim,Aver-o-Mar,131313,8406
+Porto,Póvoa de Varzim,Terroso,131313,2411
+Porto,Póvoa de Varzim,Aguçadoura,131314,3999
+Porto,Póvoa de Varzim,Navais,131314,1281
+Porto,Póvoa de Varzim,Argivai,131315,2065
+Porto,Póvoa de Varzim,Beiriz,131315,3535
+Porto,Póvoa de Varzim,Póvoa de Varzim,131315,27864
+Porto,Santo Tirso,Agrela,131401,1379
+Porto,Santo Tirso,Água Longa,131402,2002
+Porto,Santo Tirso,Aves,131405,7346
+Porto,Santo Tirso,Monte Córdova,131413,3471
+Porto,Santo Tirso,Rebordões,131416,2962
+Porto,Santo Tirso,Reguenga,131418,1313
+Porto,Santo Tirso,Roriz,131419,3129
+Porto,Santo Tirso,Negrelos (São Tomé),131430,3432
+Porto,Santo Tirso,Vilarinho,131432,3309
+Porto,Santo Tirso,"Areias, Sequeiró, Lama e Palmeira",131433,5721
+Porto,Santo Tirso,Vila Nova do Campo,131434,5779
+Porto,Santo Tirso,Carreira e Refojos de Riba de Ave,131435,1897
+Porto,Santo Tirso,Lamelas e Guimarei,131436,1443
+Porto,Santo Tirso,"St.Tirso, Couto (S.Cristina e S.Miguel) e Burgães",131437,18817
+Porto,Valongo,Alfena,131501,13036
+Porto,Valongo,Ermesinde,131503,35092
+Porto,Valongo,Valongo,131505,22739
+Porto,Valongo,Campo,131506,8156
+Porto,Valongo,Sobrado,131506,5765
+Porto,Vila do Conde,Árvore,131602,5361
+Porto,Vila do Conde,Aveleda,131603,1099
+Porto,Vila do Conde,Azurara,131604,1913
+Porto,Vila do Conde,Fajozes,131607,1177
+Porto,Vila do Conde,Gião,131610,1549
+Porto,Vila do Conde,Guilhabreu,131611,1970
+Porto,Vila do Conde,Junqueira,131612,1874
+Porto,Vila do Conde,Labruge,131613,2564
+Porto,Vila do Conde,Macieira da Maia,131614,2125
+Porto,Vila do Conde,Mindelo,131616,3689
+Porto,Vila do Conde,Modivas,131617,1560
+Porto,Vila do Conde,Vila Chã,131627,3270
+Porto,Vila do Conde,Vila do Conde,131628,26054
+Porto,Vila do Conde,Vilar de Pinheiro,131630,2284
+Porto,Vila do Conde,"Bagunte, Ferreiró, Outeiro Maior e Parada",131631,2426
+Porto,Vila do Conde,Fornelo,131632,1125
+Porto,Vila do Conde,Vairão,131632,1082
+Porto,Vila do Conde,Canidelo,131633,820
+Porto,Vila do Conde,Malta,131633,1136
+Porto,Vila do Conde,Retorta,131634,1151
+Porto,Vila do Conde,Tougues,131634,771
+Porto,Vila do Conde,Arcos,131635,713
+Porto,Vila do Conde,Rio Mau,131635,1737
+Porto,Vila do Conde,Touguinha e Touguinhó,131636,3194
+Porto,Vila do Conde,Vilar e Mosteiró,131637,2143
+Porto,Vila Nova de Gaia,Arcozelo,131701,13374
+Porto,Vila Nova de Gaia,Avintes,131702,9775
+Porto,Vila Nova de Gaia,Canelas,131703,11957
+Porto,Vila Nova de Gaia,Canidelo,131704,24886
+Porto,Vila Nova de Gaia,Madalena,131709,9863
+Porto,Vila Nova de Gaia,Oliveira do Douro,131712,20041
+Porto,Vila Nova de Gaia,São Félix da Marinha,131717,11852
+Porto,Vila Nova de Gaia,Vilar de Andorinho,131723,15115
+Porto,Vila Nova de Gaia,Grijó,131725,9570
+Porto,Vila Nova de Gaia,Sermonde,131725,1120
+Porto,Vila Nova de Gaia,Gulpilhares,131726,10084
+Porto,Vila Nova de Gaia,Valadares,131726,9541
+Porto,Vila Nova de Gaia,Mafamude,131727,33032
+Porto,Vila Nova de Gaia,Vilar do Paraíso,131727,11976
+Porto,Vila Nova de Gaia,Pedroso,131728,16710
+Porto,Vila Nova de Gaia,Seixezelo,131728,1621
+Porto,Vila Nova de Gaia,Crestuma,131729,2163
+Porto,Vila Nova de Gaia,Lever,131729,2442
+Porto,Vila Nova de Gaia,Olival,131729,5100
+Porto,Vila Nova de Gaia,Sandim,131729,5238
+Porto,Vila Nova de Gaia,Santa Marinha,131730,26307
+Porto,Vila Nova de Gaia,São Pedro da Afurada,131730,3078
+Porto,Vila Nova de Gaia,Perosinho,131731,5705
+Porto,Vila Nova de Gaia,Serzedo,131731,6996
+Porto,Trofa,Covelas,131806,1271
+Porto,Trofa,Muro,131808,1677
+Porto,Trofa,Alvarelhos,131809,2809
+Porto,Trofa,Guidões,131809,1514
+Porto,Trofa,Bougado (São Martinho e Santiago),131810,18396
+Porto,Trofa,Coronado (São Romão e São Mamede),131811,8290
+Santarém,Abrantes,Bemposta,140104,1332
+Santarém,Abrantes,Martinchel,140105,463
+Santarém,Abrantes,Mouriscas,140106,1383
+Santarém,Abrantes,Pego,140107,2004
+Santarém,Abrantes,Rio de Moinhos,140108,915
+Santarém,Abrantes,Tramagal,140115,2672
+Santarém,Abrantes,Fontes,140118,454
+Santarém,Abrantes,Carvalhal,140119,547
+Santarém,Abrantes,Abrantes (São Vicente e São João) e Alferrarede,140120,13810
+Santarém,Abrantes,Aldeia do Mato e Souto,140121,657
+Santarém,Abrantes,Alvega e Concavada,140122,1676
+Santarém,Abrantes,São Facundo e Vale das Mós,140123,1105
+Santarém,Abrantes,São Miguel do Rio Torto e Rossio ao Sul do Tejo,140124,3756
+Santarém,Alcanena,Bugalhos,140202,922
+Santarém,Alcanena,Minde,140206,2593
+Santarém,Alcanena,Moitas Venda,140207,822
+Santarém,Alcanena,Monsanto,140208,713
+Santarém,Alcanena,Serra de Santo António,140209,690
+Santarém,Alcanena,Alcanena e Vila Moreira,140211,4147
+Santarém,Alcanena,"Malhou, Louriceira e Espinheiro",140212,1512
+Santarém,Almeirim,Almeirim,140301,10868
+Santarém,Almeirim,Benfica do Ribatejo,140302,2639
+Santarém,Almeirim,Fazendas de Almeirim,140303,5890
+Santarém,Almeirim,Raposa,140304,474
+Santarém,Alpiarça,Alpiarça,140401,6354
+Santarém,Benavente,Benavente,140501,7980
+Santarém,Benavente,Samora Correia,140502,14959
+Santarém,Benavente,Santo Estêvão,140503,1815
+Santarém,Benavente,Barrosa,140504,547
+Santarém,Cartaxo,Pontével,140604,4041
+Santarém,Cartaxo,Valada,140605,574
+Santarém,Cartaxo,Vila Chã de Ourique,140607,2364
+Santarém,Cartaxo,Vale da Pedra,140608,1464
+Santarém,Cartaxo,Cartaxo e Vale da Pinta,140609,10886
+Santarém,Cartaxo,Ereira e Lapa,140610,1625
+Santarém,Chamusca,Ulme,140704,855
+Santarém,Chamusca,Vale de Cavalos,140705,788
+Santarém,Chamusca,Carregueira,140707,1541
+Santarém,Chamusca,Chamusca e Pinheiro Grande,140708,3310
+Santarém,Chamusca,Parreira e Chouto,140709,1064
+Santarém,Constância,Constância,140801,901
+Santarém,Constância,Montalvo,140802,1089
+Santarém,Constância,Santa Margarida da Coutada,140803,1458
+Santarém,Coruche,Couço,140902,1993
+Santarém,Coruche,São José da Lamarosa,140903,1249
+Santarém,Coruche,Branca,140905,1170
+Santarém,Coruche,Biscainho,140907,833
+Santarém,Coruche,Santana do Mato,140908,804
+Santarém,Coruche,Coruche,140909,7298
+Santarém,Coruche,Erra,140909,689
+Santarém,Coruche,Fajarda,140909,1490
+Santarém,Entroncamento,São João Baptista,141001,6309
+Santarém,Entroncamento,Nossa Senhora de Fátima,141002,10197
+Santarém,Ferreira do Zêzere,Águas Belas,141101,1039
+Santarém,Ferreira do Zêzere,Beco,141103,690
+Santarém,Ferreira do Zêzere,Chãos,141104,425
+Santarém,Ferreira do Zêzere,Ferreira do Zêzere,141106,2013
+Santarém,Ferreira do Zêzere,Igreja Nova do Sobral,141107,528
+Santarém,Ferreira do Zêzere,Nossa Senhora do Pranto,141110,853
+Santarém,Ferreira do Zêzere,Areias e Pias,141111,1386
+Santarém,Golegã,Azinhaga,141201,1236
+Santarém,Golegã,Golegã,141202,3124
+Santarém,Golegã,Pombalinho,141203,360
+Santarém,Mação,Amêndoa,141302,379
+Santarém,Mação,Cardigos,141303,811
+Santarém,Mação,Carvoeiro,141304,439
+Santarém,Mação,Envendos,141305,730
+Santarém,Mação,Ortiga,141307,444
+Santarém,Mação,"Mação, Penhascoso e Aboboreira",141309,2864
+Santarém,Rio Maior,Alcobertas,141401,1478
+Santarém,Rio Maior,Arrouquelas,141402,507
+Santarém,Rio Maior,Fráguas,141405,750
+Santarém,Rio Maior,Rio Maior,141408,10316
+Santarém,Rio Maior,Asseiceira,141410,921
+Santarém,Rio Maior,São Sebastião,141411,434
+Santarém,Rio Maior,Azambujeira e Malaqueijo,141415,731
+Santarém,Rio Maior,Marmeleira e Assentiz,141416,746
+Santarém,Rio Maior,Outeiro da Cortiçada e Arruda dos Pisões,141417,915
+Santarém,Rio Maior,São João da Ribeira e Ribeira de São João,141418,1150
+Santarém,Salvaterra de Magos,Marinhais,141502,5961
+Santarém,Salvaterra de Magos,Muge,141503,1075
+Santarém,Salvaterra de Magos,Glória do Ribatejo,141507,2562
+Santarém,Salvaterra de Magos,Granho,141507,856
+Santarém,Salvaterra de Magos,Foros de Salvaterra,141508,4711
+Santarém,Salvaterra de Magos,Salvaterra de Magos,141508,4990
+Santarém,Santarém,Abitureiras,141601,806
+Santarém,Santarém,Abrã,141602,844
+Santarém,Santarém,Alcanede,141604,3588
+Santarém,Santarém,Alcanhões,141605,1259
+Santarém,Santarém,Almoster,141606,1461
+Santarém,Santarém,Amiais de Baixo,141607,1386
+Santarém,Santarém,Arneiro das Milhariças,141608,694
+Santarém,Santarém,Moçarria,141613,913
+Santarém,Santarém,Pernes,141614,1319
+Santarém,Santarém,Póvoa da Isenta,141616,868
+Santarém,Santarém,Vale de Santarém,141625,2410
+Santarém,Santarém,Gançaria,141628,442
+Santarém,Santarém,"Achete, Azoia de Baixo e Póvoa de Santarém",141629,2266
+Santarém,Santarém,Azoia de Cima e Tremês,141630,1988
+Santarém,Santarém,Casével e Vaqueiros,141631,957
+Santarém,Santarém,Romeira e Várzea,141632,2233
+Santarém,Santarém,Cidade de Santarém,141633,25315
+Santarém,Santarém,São Vicente do Paul,141634,1295
+Santarém,Santarém,Vale de Figueira,141634,916
+Santarém,Sardoal,Alcaravela,141701,663
+Santarém,Sardoal,Santiago de Montalegre,141702,236
+Santarém,Sardoal,Sardoal,141703,1956
+Santarém,Sardoal,Valhascos,141704,321
+Santarém,Tomar,Asseiceira,141802,2327
+Santarém,Tomar,Carregueiros,141804,945
+Santarém,Tomar,Olalhas,141808,1174
+Santarém,Tomar,Paialvo,141809,2019
+Santarém,Tomar,São Pedro de Tomar,141813,2441
+Santarém,Tomar,Sabacheira,141814,844
+Santarém,Tomar,Além da Ribeira e Pedreira,141817,1039
+Santarém,Tomar,Casais e Alviobeira,141818,2432
+Santarém,Tomar,Madalena e Beselga,141819,3263
+Santarém,Tomar,Junceira,141820,755
+Santarém,Tomar,Serra,141820,945
+Santarém,Tomar,São João Baptista e Santa Maria dos Olivais,141821,15021
+Santarém,Torres Novas,Assentiz,141902,2391
+Santarém,Torres Novas,Chancelaria,141904,1403
+Santarém,Torres Novas,Pedrógão,141909,1786
+Santarém,Torres Novas,Riachos,141910,4430
+Santarém,Torres Novas,Zibreira,141916,834
+Santarém,Torres Novas,Meia Via,141917,1421
+Santarém,Torres Novas,"Brogueira, Parceiros de Igreja e Alcorochel",141918,2437
+Santarém,Torres Novas,Olaia e Paço,141919,2010
+Santarém,Torres Novas,"Torres Novas (Santa Maria, Salvador e Santiago)",141920,6953
+Santarém,Torres Novas,"Torres Novas (São Pedro), Lapas e Ribeira Branca",141921,7114
+Santarém,Vila Nova da Barquinha,Atalaia,142001,1686
+Santarém,Vila Nova da Barquinha,Praia do Ribatejo,142002,1281
+Santarém,Vila Nova da Barquinha,Tancos,142003,193
+Santarém,Vila Nova da Barquinha,Vila Nova da Barquinha,142006,3360
+Santarém,Ourém,Alburitel,142101,850
+Santarém,Ourém,Atouguia,142102,2078
+Santarém,Ourém,Caxarias,142104,1884
+Santarém,Ourém,Espite,142105,945
+Santarém,Ourém,Fátima,142106,10836
+Santarém,Ourém,Nossa Senhora das Misericórdias,142111,4289
+Santarém,Ourém,Seiça,142113,1767
+Santarém,Ourém,Urqueira,142114,1505
+Santarém,Ourém,Nossa Senhora da Piedade,142115,6215
+Santarém,Ourém,"Freixianda, Ribeira do Fárrio e Formigais",142119,3134
+Santarém,Ourém,Gondemaria,142120,1021
+Santarém,Ourém,Olival,142120,1711
+Santarém,Ourém,Cercal,142121,691
+Santarém,Ourém,Matas,142121,899
+Santarém,Ourém,Casal dos Bernardos,142122,810
+Santarém,Ourém,Rio de Couros,142122,1645
+Setúbal,Alcácer do Sal,Torrão,150104,1675
+Setúbal,Alcácer do Sal,São Martinho,150105,320
+Setúbal,Alcácer do Sal,Comporta,150106,946
+Setúbal,Alcácer do Sal,Alcácer do Sal (Santa Maria do Castelo),150107,3133
+Setúbal,Alcácer do Sal,Alcácer do Sal (Santiago),150107,3470
+Setúbal,Alcácer do Sal,Santa Susana,150107,252
+Setúbal,Alcochete,Alcochete,150201,10881
+Setúbal,Alcochete,Samouco,150202,2778
+Setúbal,Alcochete,São Francisco,150203,2063
+Setúbal,Almada,Costa da Caparica,150303,12204
+Setúbal,Almada,"Almada, Cova da Piedade, Pragal e Cacilhas",150312,40967
+Setúbal,Almada,Caparica e Trafaria,150313,22059
+Setúbal,Almada,Charneca de Caparica e Sobreda,150314,41603
+Setúbal,Almada,Laranjeiro e Feijó,150315,33736
+Setúbal,Barreiro,Santo António da Charneca,150407,10162
+Setúbal,Barreiro,"Alto do Seixalinho, Santo André e Verderena",150409,35207
+Setúbal,Barreiro,Barreiro e Lavradio,150410,18920
+Setúbal,Barreiro,Palhais e Coina,150411,3278
+Setúbal,Grândola,Azinheira dos Barros e São Mamede do Sádão,150501,504
+Setúbal,Grândola,Melides,150503,1292
+Setúbal,Grândola,Carvalhal,150505,1051
+Setúbal,Grândola,Grândola e Santa Margarida da Serra,150506,8767
+Setúbal,Moita,Alhos Vedros,150601,14217
+Setúbal,Moita,Moita,150603,16249
+Setúbal,Moita,Baixa da Banheira e Vale da Amoreira,150607,26573
+Setúbal,Moita,Gaio-Rosário e Sarilhos Pequenos,150608,2106
+Setúbal,Montijo,Canha,150701,1157
+Setúbal,Montijo,Sarilhos Grandes,150704,2718
+Setúbal,Montijo,Atalaia e Alto Estanqueiro-Jardia,150709,4690
+Setúbal,Montijo,Montijo e Afonsoeiro,150710,33821
+Setúbal,Montijo,Pegões,150711,2868
+Setúbal,Palmela,Palmela,150802,16398
+Setúbal,Palmela,Pinhal Novo,150803,24136
+Setúbal,Palmela,Quinta do Anjo,150804,12651
+Setúbal,Palmela,Poceirão e Marateca,150806,7270
+Setúbal,Santiago do Cacém,Abela,150901,716
+Setúbal,Santiago do Cacém,Alvalade,150902,1519
+Setúbal,Santiago do Cacém,Cercal,150903,2588
+Setúbal,Santiago do Cacém,Ermidas-Sado,150904,1728
+Setúbal,Santiago do Cacém,Santo André,150907,9043
+Setúbal,Santiago do Cacém,São Francisco da Serra,150910,608
+Setúbal,Santiago do Cacém,"Santiago do Cacém, S.Cruz e S.Bartolomeu da Serra",150912,6585
+Setúbal,Santiago do Cacém,São Domingos,150913,614
+Setúbal,Santiago do Cacém,Vale de Água,150913,451
+Setúbal,Seixal,Amora,151002,42193
+Setúbal,Seixal,Corroios,151005,43264
+Setúbal,Seixal,Fernão Ferro,151006,21369
+Setúbal,Seixal,Arrentela,151007,25218
+Setúbal,Seixal,Paio Pires,151007,12040
+Setúbal,Seixal,Seixal,151007,2916
+Setúbal,Sesimbra,Sesimbra (Castelo),151101,18201
+Setúbal,Sesimbra,Sesimbra (Santiago),151102,4137
+Setúbal,Sesimbra,Quinta do Conde,151103,24390
+Setúbal,Setúbal,Setúbal (São Sebastião),151205,44344
+Setúbal,Setúbal,Gâmbia-Pontes-Alto da Guerra,151207,6067
+Setúbal,Setúbal,Sado,151208,4949
+Setúbal,Setúbal,Azeitão (São Lourenço e São Simão),151209,18400
+Setúbal,Setúbal,"S.Julião, N.S. da Anunciada e S.Maria da Graça",151210,32494
+Setúbal,Sines,Sines,151301,10945
+Setúbal,Sines,Porto Covo,151302,942
+Viana do Castelo,Arcos de Valdevez,Aboim das Choças,160101,335
+Viana do Castelo,Arcos de Valdevez,Aguiã,160102,796
+Viana do Castelo,Arcos de Valdevez,Ázere,160104,274
+Viana do Castelo,Arcos de Valdevez,Cabana Maior,160105,336
+Viana do Castelo,Arcos de Valdevez,Cabreiro,160106,399
+Viana do Castelo,Arcos de Valdevez,Cendufe,160108,347
+Viana do Castelo,Arcos de Valdevez,Couto,160109,770
+Viana do Castelo,Arcos de Valdevez,Gavieira,160113,429
+Viana do Castelo,Arcos de Valdevez,Gondoriz,160115,1079
+Viana do Castelo,Arcos de Valdevez,Miranda,160121,351
+Viana do Castelo,Arcos de Valdevez,Monte Redondo,160122,253
+Viana do Castelo,Arcos de Valdevez,Oliveira,160123,359
+Viana do Castelo,Arcos de Valdevez,Paçô,160124,1034
+Viana do Castelo,Arcos de Valdevez,Padroso,160125,232
+Viana do Castelo,Arcos de Valdevez,Prozelo,160128,893
+Viana do Castelo,Arcos de Valdevez,Rio Frio,160130,702
+Viana do Castelo,Arcos de Valdevez,Rio de Moinhos,160131,493
+Viana do Castelo,Arcos de Valdevez,Sabadim,160133,497
+Viana do Castelo,Arcos de Valdevez,Jolda (São Paio),160142,342
+Viana do Castelo,Arcos de Valdevez,Senharei,160144,257
+Viana do Castelo,Arcos de Valdevez,Sistelo,160145,264
+Viana do Castelo,Arcos de Valdevez,Soajo,160146,1077
+Viana do Castelo,Arcos de Valdevez,Vale,160149,810
+Viana do Castelo,Arcos de Valdevez,Alvora e Loureda,160152,439
+Viana do Castelo,Arcos de Valdevez,Arcos de Valdevez (São Paio) e Giela,160153,1742
+Viana do Castelo,Arcos de Valdevez,"Salvador, Vila Fonche e Parada",160154,2740
+Viana do Castelo,Arcos de Valdevez,Eiras e Mei,160155,387
+Viana do Castelo,Arcos de Valdevez,Grade e Carralcova,160156,466
+Viana do Castelo,Arcos de Valdevez,Guilhadeses e Santar,160157,1208
+Viana do Castelo,Arcos de Valdevez,Jolda (Madalena) e Rio Cabrão,160158,457
+Viana do Castelo,Arcos de Valdevez,Padreiro (Salvador e Santa Cristina),160159,436
+Viana do Castelo,Arcos de Valdevez,Portela e Extremo,160160,439
+Viana do Castelo,Arcos de Valdevez,São Jorge e Ermelo,160161,878
+Viana do Castelo,Arcos de Valdevez,Souto e Tabaçô,160162,981
+Viana do Castelo,Arcos de Valdevez,Távora (Santa Maria e São Vicente),160163,1001
+Viana do Castelo,Arcos de Valdevez,"Vilela, São Cosme e São Damião e Sá",160164,574
+Viana do Castelo,Caminha,Âncora,160201,1135
+Viana do Castelo,Caminha,Argela,160205,358
+Viana do Castelo,Caminha,Dem,160209,338
+Viana do Castelo,Caminha,Lanhelas,160211,932
+Viana do Castelo,Caminha,Riba de Âncora,160214,633
+Viana do Castelo,Caminha,Seixas,160215,1332
+Viana do Castelo,Caminha,Vila Praia de Âncora,160217,4860
+Viana do Castelo,Caminha,Vilar de Mouros,160218,731
+Viana do Castelo,Caminha,Vile,160220,260
+Viana do Castelo,Caminha,"Arga (Baixo, Cima e São João)",160221,183
+Viana do Castelo,Caminha,Caminha (Matriz) e Vilarelho,160222,2258
+Viana do Castelo,Caminha,Gondar e Orbacém,160223,385
+Viana do Castelo,Caminha,Moledo e Cristelo,160224,1546
+Viana do Castelo,Caminha,Venade e Azevedo,160225,869
+Viana do Castelo,Melgaço,Alvaredo,160301,515
+Viana do Castelo,Melgaço,Cousso,160304,394
+Viana do Castelo,Melgaço,Cristoval,160305,516
+Viana do Castelo,Melgaço,Fiães,160307,201
+Viana do Castelo,Melgaço,Gave,160308,266
+Viana do Castelo,Melgaço,Paderne,160311,1139
+Viana do Castelo,Melgaço,Penso,160313,514
+Viana do Castelo,Melgaço,São Paio,160317,648
+Viana do Castelo,Melgaço,Castro Laboreiro e Lamas de Mouro,160319,806
+Viana do Castelo,Melgaço,Chaviães e Paços,160320,727
+Viana do Castelo,Melgaço,Parada do Monte e Cubalhão,160321,834
+Viana do Castelo,Melgaço,Prado e Remoães,160322,480
+Viana do Castelo,Melgaço,Vila e Roussas,160323,2394
+Viana do Castelo,Monção,Abedim,160401,199
+Viana do Castelo,Monção,Barbeita,160404,942
+Viana do Castelo,Monção,Barroças e Taias,160405,322
+Viana do Castelo,Monção,Bela,160406,672
+Viana do Castelo,Monção,Cambeses,160407,460
+Viana do Castelo,Monção,Lara,160410,270
+Viana do Castelo,Monção,Longos Vales,160411,969
+Viana do Castelo,Monção,Merufe,160415,969
+Viana do Castelo,Monção,Moreira,160418,622
+Viana do Castelo,Monção,Pias,160420,787
+Viana do Castelo,Monção,Pinheiros,160421,314
+Viana do Castelo,Monção,Podame,160422,255
+Viana do Castelo,Monção,Portela,160423,208
+Viana do Castelo,Monção,Riba de Mouro,160424,1067
+Viana do Castelo,Monção,Segude,160427,339
+Viana do Castelo,Monção,Tangil,160428,682
+Viana do Castelo,Monção,Trute,160431,325
+Viana do Castelo,Monção,Anhões e Luzio,160434,241
+Viana do Castelo,Monção,Ceivães e Badim,160435,613
+Viana do Castelo,Monção,Mazedo e Cortes,160436,3426
+Viana do Castelo,Monção,"Messegães, Valadares e Sá",160437,627
+Viana do Castelo,Monção,Monção e Troviscoso,160438,3274
+Viana do Castelo,Monção,"Sago, Lordelo e Parada",160439,460
+Viana do Castelo,Monção,Troporiz e Lapela,160440,492
+Viana do Castelo,Paredes de Coura,Agualonga,160501,269
+Viana do Castelo,Paredes de Coura,Castanheira,160503,569
+Viana do Castelo,Paredes de Coura,Coura,160505,354
+Viana do Castelo,Paredes de Coura,Cunha,160507,447
+Viana do Castelo,Paredes de Coura,Infesta,160510,413
+Viana do Castelo,Paredes de Coura,Mozelos,160513,320
+Viana do Castelo,Paredes de Coura,Padornelo,160514,385
+Viana do Castelo,Paredes de Coura,Parada,160515,260
+Viana do Castelo,Paredes de Coura,Romarigães,160519,209
+Viana do Castelo,Paredes de Coura,Rubiães,160520,495
+Viana do Castelo,Paredes de Coura,Vascões,160521,214
+Viana do Castelo,Paredes de Coura,Bico e Cristelo,160522,725
+Viana do Castelo,Paredes de Coura,Cossourado e Linhares,160523,505
+Viana do Castelo,Paredes de Coura,Formariz e Ferreira,160524,960
+Viana do Castelo,Paredes de Coura,Insalde e Porreiras,160525,433
+Viana do Castelo,Paredes de Coura,Paredes de Coura e Resende,160526,1867
+Viana do Castelo,Ponte da Barca,Azias,160601,373
+Viana do Castelo,Ponte da Barca,Boivães,160602,308
+Viana do Castelo,Ponte da Barca,Bravães,160603,598
+Viana do Castelo,Ponte da Barca,Britelo,160604,506
+Viana do Castelo,Ponte da Barca,Cuide de Vila Verde,160606,348
+Viana do Castelo,Ponte da Barca,Lavradas,160611,903
+Viana do Castelo,Ponte da Barca,Lindoso,160612,520
+Viana do Castelo,Ponte da Barca,Nogueira,160613,419
+Viana do Castelo,Ponte da Barca,Oleiros,160614,489
+Viana do Castelo,Ponte da Barca,Sampriz,160619,405
+Viana do Castelo,Ponte da Barca,Vade (São Pedro),160623,304
+Viana do Castelo,Ponte da Barca,Vade (São Tomé),160624,388
+Viana do Castelo,Ponte da Barca,"Crasto, Ruivos e Grovelas",160626,872
+Viana do Castelo,Ponte da Barca,"Entre Ambos-os-Rios, Ermida e Germil",160627,647
+Viana do Castelo,Ponte da Barca,"Ponte da Barca, V.N. Muía, Paço Vedro Magalhães",160628,4576
+Viana do Castelo,Ponte da Barca,Touvedo (São Lourenço e Salvador),160629,449
+Viana do Castelo,Ponte da Barca,Vila Chã (São João Baptista e Santiago),160630,688
+Viana do Castelo,Ponte de Lima,Anais,160701,1007
+Viana do Castelo,Ponte de Lima,São Pedro d'Arcos,160703,605
+Viana do Castelo,Ponte de Lima,Arcozelo,160704,3218
+Viana do Castelo,Ponte de Lima,Beiral do Lima,160707,624
+Viana do Castelo,Ponte de Lima,Bertiandos,160708,362
+Viana do Castelo,Ponte de Lima,Boalhosa,160709,200
+Viana do Castelo,Ponte de Lima,Brandara,160710,444
+Viana do Castelo,Ponte de Lima,Calheiros,160713,912
+Viana do Castelo,Ponte de Lima,Calvelo,160714,617
+Viana do Castelo,Ponte de Lima,Correlhã,160716,2513
+Viana do Castelo,Ponte de Lima,Estorãos,160717,427
+Viana do Castelo,Ponte de Lima,Facha,160718,1289
+Viana do Castelo,Ponte de Lima,Feitosa,160719,1744
+Viana do Castelo,Ponte de Lima,Fontão,160721,1080
+Viana do Castelo,Ponte de Lima,Friastelas,160724,551
+Viana do Castelo,Ponte de Lima,Gandra,160726,1005
+Viana do Castelo,Ponte de Lima,Gemieira,160727,602
+Viana do Castelo,Ponte de Lima,Gondufe,160728,366
+Viana do Castelo,Ponte de Lima,Labruja,160729,382
+Viana do Castelo,Ponte de Lima,Poiares,160734,716
+Viana do Castelo,Ponte de Lima,Refóios do Lima,160737,2077
+Viana do Castelo,Ponte de Lima,Ribeira,160739,1725
+Viana do Castelo,Ponte de Lima,Sá,160740,356
+Viana do Castelo,Ponte de Lima,Santa Comba,160742,535
+Viana do Castelo,Ponte de Lima,Santa Cruz do Lima,160743,402
+Viana do Castelo,Ponte de Lima,Rebordões (Santa Maria),160744,958
+Viana do Castelo,Ponte de Lima,Seara,160745,622
+Viana do Castelo,Ponte de Lima,Serdedelo,160746,423
+Viana do Castelo,Ponte de Lima,Rebordões (Souto),160747,1057
+Viana do Castelo,Ponte de Lima,Vitorino das Donas,160750,907
+Viana do Castelo,Ponte de Lima,Arca e Ponte de Lima,160752,3721
+Viana do Castelo,Ponte de Lima,"Ardegão, Freixo e Mato",160753,1577
+Viana do Castelo,Ponte de Lima,Gaifar,160754,262
+Viana do Castelo,Ponte de Lima,Sandiães,160754,453
+Viana do Castelo,Ponte de Lima,Vilar das Almas,160754,350
+Viana do Castelo,Ponte de Lima,Bárrio e Cepões,160755,827
+Viana do Castelo,Ponte de Lima,Cabaços e Fojo Lobal,160756,1016
+Viana do Castelo,Ponte de Lima,Cabração e Moreira do Lima,160757,945
+Viana do Castelo,Ponte de Lima,Fornelos e Queijada,160758,1700
+Viana do Castelo,Ponte de Lima,"Labrujó, Rendufe e Vilar do Monte",160759,357
+Viana do Castelo,Ponte de Lima,Navió e Vitorino dos Piães,160760,1598
+Viana do Castelo,Valença,Boivão,160802,263
+Viana do Castelo,Valença,Cerdal,160803,1587
+Viana do Castelo,Valença,Fontoura,160805,638
+Viana do Castelo,Valença,Friestas,160806,525
+Viana do Castelo,Valença,Ganfei,160808,1098
+Viana do Castelo,Valença,São Pedro da Torre,160812,1213
+Viana do Castelo,Valença,Verdoejo,160816,535
+Viana do Castelo,Valença,Gandra e Taião,160817,1262
+Viana do Castelo,Valença,Gondomil e Sanfins,160818,453
+Viana do Castelo,Valença,São Julião e Silva,160819,590
+Viana do Castelo,Valença,"Valença, Cristelo Covo e Arão",160820,4565
+Viana do Castelo,Viana do Castelo,Afife,160901,1420
+Viana do Castelo,Viana do Castelo,Alvarães,160902,2525
+Viana do Castelo,Viana do Castelo,Amonde,160903,240
+Viana do Castelo,Viana do Castelo,Anha,160904,2299
+Viana do Castelo,Viana do Castelo,Areosa,160905,4233
+Viana do Castelo,Viana do Castelo,Carreço,160908,1635
+Viana do Castelo,Viana do Castelo,Castelo do Neiva,160910,3079
+Viana do Castelo,Viana do Castelo,Darque,160911,7211
+Viana do Castelo,Viana do Castelo,Freixieiro de Soutelo,160914,438
+Viana do Castelo,Viana do Castelo,Lanheses,160915,1558
+Viana do Castelo,Viana do Castelo,Montaria,160920,511
+Viana do Castelo,Viana do Castelo,Mujães,160922,1403
+Viana do Castelo,Viana do Castelo,São Romão de Neiva,160923,1155
+Viana do Castelo,Viana do Castelo,Outeiro,160925,1029
+Viana do Castelo,Viana do Castelo,Perre,160926,2527
+Viana do Castelo,Viana do Castelo,Santa Marta de Portuzelo,160928,3722
+Viana do Castelo,Viana do Castelo,Vila Franca,160935,1635
+Viana do Castelo,Viana do Castelo,Vila de Punhe,160938,2102
+Viana do Castelo,Viana do Castelo,Chafé,160940,3522
+Viana do Castelo,Viana do Castelo,Barroselas,160941,3651
+Viana do Castelo,Viana do Castelo,Carvoeiro,160941,1010
+Viana do Castelo,Viana do Castelo,Cardielos,160942,1169
+Viana do Castelo,Viana do Castelo,Serreleis,160942,857
+Viana do Castelo,Viana do Castelo,"Geraz do Lima (S.Maria, S.Leocádia, Moreira), Deão",160943,3210
+Viana do Castelo,Viana do Castelo,Mazarefes,160944,1252
+Viana do Castelo,Viana do Castelo,Vila Fria,160944,1282
+Viana do Castelo,Viana do Castelo,"Nogueira, Meixedo e Vilar de Murteda",160945,1365
+Viana do Castelo,Viana do Castelo,"Subportela, Deocriste e Portela Susã",160946,2238
+Viana do Castelo,Viana do Castelo,Torre e Vila Mou,160947,1179
+Viana do Castelo,Viana do Castelo,Santa Maria Maior e Monserrate e Meadela,160948,22201
+Viana do Castelo,Vila Nova de Cerveira,Cornes,161003,473
+Viana do Castelo,Vila Nova de Cerveira,Covas,161004,554
+Viana do Castelo,Vila Nova de Cerveira,Gondarém,161006,916
+Viana do Castelo,Vila Nova de Cerveira,Loivo,161007,786
+Viana do Castelo,Vila Nova de Cerveira,Mentrestido,161009,261
+Viana do Castelo,Vila Nova de Cerveira,Sapardos,161012,349
+Viana do Castelo,Vila Nova de Cerveira,Sopo,161013,555
+Viana do Castelo,Vila Nova de Cerveira,Campos e Vila Meã,161016,1397
+Viana do Castelo,Vila Nova de Cerveira,Candemil e Gondar,161017,347
+Viana do Castelo,Vila Nova de Cerveira,Reboreda e Nogueira,161018,1017
+Viana do Castelo,Vila Nova de Cerveira,Vila Nova de Cerveira e Lovelhe,161019,1725
+Vila Real,Alijó,Alijó,170101,2432
+Vila Real,Alijó,Favaios,170107,931
+Vila Real,Alijó,Pegarinhos,170108,475
+Vila Real,Alijó,Pinhão,170109,555
+Vila Real,Alijó,Sanfins do Douro,170112,1265
+Vila Real,Alijó,Santa Eugénia,170113,349
+Vila Real,Alijó,São Mamede de Ribatua,170114,614
+Vila Real,Alijó,Vila Chã,170116,474
+Vila Real,Alijó,Vila Verde,170117,612
+Vila Real,Alijó,Vilar de Maçada,170118,871
+Vila Real,Alijó,Carlão e Amieiro,170120,757
+Vila Real,Alijó,Castedo e Cotas,170121,540
+Vila Real,Alijó,Pópulo e Ribalonga,170122,589
+Vila Real,Alijó,"Vale Mendiz, Casal Loivos, Vilarinho Cotas",170123,443
+Vila Real,Boticas,Beça,170203,1141
+Vila Real,Boticas,Covas do Barroso,170208,288
+Vila Real,Boticas,Dornelas,170210,482
+Vila Real,Boticas,Pinho,170213,578
+Vila Real,Boticas,Sapiãos,170215,674
+Vila Real,Boticas,Alturas do Barroso e Cerdedo,170217,703
+Vila Real,Boticas,Ardãos e Bobadela,170218,821
+Vila Real,Boticas,Boticas e Granja,170219,1739
+Vila Real,Boticas,"Codessoso, Curros e Fiães do Tâmega",170220,413
+Vila Real,Boticas,Vilar e Viveiro,170221,597
+Vila Real,Chaves,Águas Frias,170301,764
+Vila Real,Chaves,Anelhe,170302,517
+Vila Real,Chaves,Bustelo,170305,555
+Vila Real,Chaves,Cimo de Vila da Castanheira,170309,478
+Vila Real,Chaves,Curalha,170310,512
+Vila Real,Chaves,Ervededo,170312,818
+Vila Real,Chaves,Faiões,170313,838
+Vila Real,Chaves,Lama de Arcos,170314,386
+Vila Real,Chaves,Mairos,170316,301
+Vila Real,Chaves,Moreiras,170317,258
+Vila Real,Chaves,Nogueira da Montanha,170318,642
+Vila Real,Chaves,Oura,170320,582
+Vila Real,Chaves,Outeiro Seco,170321,896
+Vila Real,Chaves,Paradela,170322,239
+Vila Real,Chaves,Redondelo,170324,577
+Vila Real,Chaves,Sanfins,170327,278
+Vila Real,Chaves,Santa Leocádia,170329,327
+Vila Real,Chaves,Santo António de Monforte,170330,469
+Vila Real,Chaves,Santo Estêvão,170331,655
+Vila Real,Chaves,São Pedro de Agostém,170333,1505
+Vila Real,Chaves,São Vicente,170334,267
+Vila Real,Chaves,Tronco,170340,291
+Vila Real,Chaves,Vale de Anta,170341,1580
+Vila Real,Chaves,Vila Verde da Raia,170343,902
+Vila Real,Chaves,Vilar de Nantes,170344,1893
+Vila Real,Chaves,Vilarelho da Raia,170345,678
+Vila Real,Chaves,Vilas Boas,170347,228
+Vila Real,Chaves,Vilela Seca,170348,298
+Vila Real,Chaves,Vilela do Tâmega,170349,400
+Vila Real,Chaves,Santa Maria Maior,170350,11683
+Vila Real,Chaves,Planalto de Monforte (Oucidres e Bobadela),170353,365
+Vila Real,Chaves,Madalena e Samaiões,170354,2832
+Vila Real,Chaves,"Eiras, São Julião de Montenegro e Cela",170355,891
+Vila Real,Chaves,Calvão e Soutelinho da Raia,170356,671
+Vila Real,Chaves,Loivos e Póvoa de Agrações,170357,748
+Vila Real,Chaves,Santa Cruz/Trindade e Sanjurge,170358,3725
+Vila Real,Chaves,Soutelo e Seara Velha,170359,624
+Vila Real,Chaves,Travancas e Roriz,170360,570
+Vila Real,Chaves,"Vidago, Arcossó, Selhariz, Vilarinho Paranheiras",170361,1888
+Vila Real,Mesão Frio,Barqueiros,170401,489
+Vila Real,Mesão Frio,Cidadelhe,170402,124
+Vila Real,Mesão Frio,Oliveira,170403,307
+Vila Real,Mesão Frio,Vila Marim,170407,962
+Vila Real,Mesão Frio,Mesão Frio (Santo André),170408,1486
+Vila Real,Mondim de Basto,Atei,170501,1167
+Vila Real,Mondim de Basto,Bilhó,170502,581
+Vila Real,Mondim de Basto,São Cristóvão de Mondim de Basto,170505,3078
+Vila Real,Mondim de Basto,Vilar de Ferreiros,170508,1128
+Vila Real,Mondim de Basto,Campanhó e Paradança,170509,884
+Vila Real,Mondim de Basto,Ermelo e Pardelhas,170510,553
+Vila Real,Montalegre,Cabril,170601,530
+Vila Real,Montalegre,Cervos,170603,379
+Vila Real,Montalegre,Chã,170604,1055
+Vila Real,Montalegre,Covelo do Gerês,170607,160
+Vila Real,Montalegre,Ferral,170609,350
+Vila Real,Montalegre,Gralhas,170612,286
+Vila Real,Montalegre,Morgade,170616,263
+Vila Real,Montalegre,Negrões,170618,214
+Vila Real,Montalegre,Outeiro,170619,169
+Vila Real,Montalegre,Pitões das Junias,170623,277
+Vila Real,Montalegre,Reigoso,170625,223
+Vila Real,Montalegre,Salto,170626,1484
+Vila Real,Montalegre,Santo André,170627,242
+Vila Real,Montalegre,Sarraquinhos,170629,411
+Vila Real,Montalegre,Solveira,170631,257
+Vila Real,Montalegre,Tourém,170632,155
+Vila Real,Montalegre,Vila da Ponte,170635,255
+Vila Real,Montalegre,"Cambeses do Rio, Donões e Mourilhe",170636,582
+Vila Real,Montalegre,Meixedo e Padornelos,170637,481
+Vila Real,Montalegre,Montalegre e Padroso,170638,2096
+Vila Real,Montalegre,"Paradela, Contim e Fiães",170639,477
+Vila Real,Montalegre,Sezelhe e Covelães,170640,385
+Vila Real,Montalegre,Venda Nova e Pondras,170641,448
+Vila Real,Montalegre,Viade de Baixo e Fervidelas,170642,918
+Vila Real,Montalegre,Vilar de Perdizes e Meixide,170643,799
+Vila Real,Murça,Candedo,170701,986
+Vila Real,Murça,Fiolhoso,170703,625
+Vila Real,Murça,Jou,170704,660
+Vila Real,Murça,Murça,170705,1889
+Vila Real,Murça,Valongo de Milhais,170708,328
+Vila Real,Murça,Carva e Vilares,170710,535
+Vila Real,Murça,Noura e Palheiros,170711,930
+Vila Real,Peso da Régua,Fontelas,170802,588
+Vila Real,Peso da Régua,Loureiro,170805,886
+Vila Real,Peso da Régua,Sedielos,170809,947
+Vila Real,Peso da Régua,Vilarinho dos Freires,170810,773
+Vila Real,Peso da Régua,Galafura e Covelinhas,170813,872
+Vila Real,Peso da Régua,Moura Morta e Vinhós,170814,805
+Vila Real,Peso da Régua,Peso da Régua e Godim,170815,8453
+Vila Real,Peso da Régua,Canelas,170816,522
+Vila Real,Peso da Régua,Poiares,170816,724
+Vila Real,Ribeira de Pena,Alvadia,170901,263
+Vila Real,Ribeira de Pena,Canedo,170902,621
+Vila Real,Ribeira de Pena,Santa Marinha,170906,943
+Vila Real,Ribeira de Pena,Cerva e Limões,170908,2691
+Vila Real,Ribeira de Pena,Salvador e Santo Aleixo de Além-Tâmega,170909,3532
+Vila Real,Sabrosa,Celeirós,171001,193
+Vila Real,Sabrosa,Covas do Douro,171002,369
+Vila Real,Sabrosa,Gouvinhas,171004,267
+Vila Real,Sabrosa,Parada de Pinhão,171005,293
+Vila Real,Sabrosa,Paços,171007,735
+Vila Real,Sabrosa,Sabrosa,171009,1068
+Vila Real,Sabrosa,São Lourenço de Ribapinhão,171011,417
+Vila Real,Sabrosa,Souto Maior,171013,485
+Vila Real,Sabrosa,Torre do Pinhão,171014,375
+Vila Real,Sabrosa,Vilarinho de São Romão,171015,244
+Vila Real,Sabrosa,"Provesende, Gouvães Douro, S.Cristóvão Douro",171016,501
+Vila Real,Sabrosa,São Martinho de Antas e Paradela de Guiães,171017,1137
+Vila Real,Santa Marta de Penaguião,Alvações do Corgo,171101,396
+Vila Real,Santa Marta de Penaguião,Cumieira,171102,1085
+Vila Real,Santa Marta de Penaguião,Fontes,171103,895
+Vila Real,Santa Marta de Penaguião,Medrões,171106,465
+Vila Real,Santa Marta de Penaguião,Sever,171110,743
+Vila Real,Santa Marta de Penaguião,Lobrigos (São João Baptista),171111,985
+Vila Real,Santa Marta de Penaguião,Lobrigos (São Miguel),171111,1277
+Vila Real,Santa Marta de Penaguião,Sanhoane,171111,314
+Vila Real,Santa Marta de Penaguião,Louredo e Fornelos,171112,647
+Vila Real,Valpaços,Água Revés e Crasto,171201,336
+Vila Real,Valpaços,Algeriz,171203,557
+Vila Real,Valpaços,Bouçoães,171205,454
+Vila Real,Valpaços,Canaveses,171206,252
+Vila Real,Valpaços,Ervões,171209,684
+Vila Real,Valpaços,Fornos do Pinhal,171211,303
+Vila Real,Valpaços,Friões,171212,686
+Vila Real,Valpaços,Padrela e Tazem,171215,425
+Vila Real,Valpaços,Possacos,171216,441
+Vila Real,Valpaços,Rio Torto,171217,358
+Vila Real,Valpaços,Santa Maria de Emeres,171219,307
+Vila Real,Valpaços,Santa Valha,171220,404
+Vila Real,Valpaços,Santiago da Ribeira de Alhariz,171221,790
+Vila Real,Valpaços,São João da Corveira,171222,733
+Vila Real,Valpaços,São Pedro de Veiga de Lila,171223,284
+Vila Real,Valpaços,Serapicos,171224,260
+Vila Real,Valpaços,Vales,171227,245
+Vila Real,Valpaços,Vassal,171229,490
+Vila Real,Valpaços,Veiga de Lila,171230,222
+Vila Real,Valpaços,Vilarandelo,171231,1020
+Vila Real,Valpaços,Carrazedo de Montenegro e Curros,171232,1935
+Vila Real,Valpaços,"Lebução, Fiães e Nozelos",171233,793
+Vila Real,Valpaços,Sonim e Barreiros,171234,473
+Vila Real,Valpaços,Tinhela e Alvarelhos,171235,382
+Vila Real,Valpaços,Valpaços e Sanfins,171236,5194
+Vila Real,Vila Pouca de Aguiar,Alfarela de Jales,171302,451
+Vila Real,Vila Pouca de Aguiar,Bornes de Aguiar,171303,2164
+Vila Real,Vila Pouca de Aguiar,Bragado,171304,555
+Vila Real,Vila Pouca de Aguiar,Capeludos,171305,477
+Vila Real,Vila Pouca de Aguiar,Soutelo de Aguiar,171310,733
+Vila Real,Vila Pouca de Aguiar,Telões,171311,1513
+Vila Real,Vila Pouca de Aguiar,Tresminas,171312,439
+Vila Real,Vila Pouca de Aguiar,Valoura,171313,380
+Vila Real,Vila Pouca de Aguiar,Vila Pouca de Aguiar,171314,3124
+Vila Real,Vila Pouca de Aguiar,Vreia de Bornes,171315,667
+Vila Real,Vila Pouca de Aguiar,Vreia de Jales,171316,947
+Vila Real,Vila Pouca de Aguiar,Sabroso de Aguiar,171317,640
+Vila Real,Vila Pouca de Aguiar,Alvão,171319,1095
+Vila Real,Vila Pouca de Aguiar,Pensalvos e Parada de Monteiros,171320,372
+Vila Real,Vila Real,Abaças,171401,1065
+Vila Real,Vila Real,Andrães,171403,1594
+Vila Real,Vila Real,Arroios,171404,1034
+Vila Real,Vila Real,Campeã,171406,1516
+Vila Real,Vila Real,Folhadela,171409,1996
+Vila Real,Vila Real,Guiães,171410,634
+Vila Real,Vila Real,Lordelo,171414,2762
+Vila Real,Vila Real,Mateus,171415,3145
+Vila Real,Vila Real,Mondrões,171416,934
+Vila Real,Vila Real,Parada de Cunhos,171420,1635
+Vila Real,Vila Real,Torgueda,171426,1568
+Vila Real,Vila Real,Vila Marim,171429,1683
+Vila Real,Vila Real,Adoufe e Vilarinho de Samardã,171431,2735
+Vila Real,Vila Real,Borbela e Lamas de Olo,171432,2663
+Vila Real,Vila Real,Constantim e Vale de Nogueiras,171433,1864
+Vila Real,Vila Real,Mouçós e Lamares,171434,3569
+Vila Real,Vila Real,Nogueira e Ermida,171435,816
+Vila Real,Vila Real,"Pena, Quintã e Vila Cova",171436,879
+Vila Real,Vila Real,São Tomé do Castelo e Justes,171437,1336
+Vila Real,Vila Real,Vila Real,171438,15723
+Viseu,Armamar,Aldeias,180101,308
+Viseu,Armamar,Cimbres,180104,251
+Viseu,Armamar,Folgosa,180106,352
+Viseu,Armamar,Fontelo,180107,565
+Viseu,Armamar,Queimada,180109,260
+Viseu,Armamar,Queimadela,180110,214
+Viseu,Armamar,Santa Cruz,180111,158
+Viseu,Armamar,São Cosmado,180114,583
+Viseu,Armamar,São Martinho das Chãs,180115,553
+Viseu,Armamar,Vacalar,180118,186
+Viseu,Armamar,Armamar,180120,1321
+Viseu,Armamar,Aricera e Goujoim,180121,182
+Viseu,Armamar,São Romão e Santiago,180122,272
+Viseu,Armamar,Vila Seca e Santo Adrião,180123,362
+Viseu,Carregal do Sal,Beijós,180201,813
+Viseu,Carregal do Sal,Cabanas de Viriato,180202,1345
+Viseu,Carregal do Sal,Oliveira do Conde,180204,2732
+Viseu,Carregal do Sal,Parada,180206,819
+Viseu,Carregal do Sal,Carregal do Sal,180208,3166
+Viseu,Castro Daire,Almofala,180301,215
+Viseu,Castro Daire,Cabril,180303,325
+Viseu,Castro Daire,Castro Daire,180304,4283
+Viseu,Castro Daire,Cujó,180305,255
+Viseu,Castro Daire,Gosende,180309,342
+Viseu,Castro Daire,Mões,180312,1670
+Viseu,Castro Daire,Moledo,180313,1138
+Viseu,Castro Daire,Monteiras,180314,440
+Viseu,Castro Daire,Pepim,180317,281
+Viseu,Castro Daire,Pinheiro,180319,711
+Viseu,Castro Daire,São Joaninho,180322,322
+Viseu,Castro Daire,"Mamouros, Alva e Ribolhos",180323,1291
+Viseu,Castro Daire,Mezio e Moura Morta,180324,472
+Viseu,Castro Daire,Parada de Ester e Ester,180325,692
+Viseu,Castro Daire,Picão e Ermida,180326,427
+Viseu,Castro Daire,Reriz e Gafanhão,180327,679
+Viseu,Cinfães,Cinfães,180403,2678
+Viseu,Cinfães,Espadanedo,180404,983
+Viseu,Cinfães,Ferreiros de Tendais,180405,481
+Viseu,Cinfães,Fornelos,180406,518
+Viseu,Cinfães,Moimenta,180408,347
+Viseu,Cinfães,Nespereira,180409,1549
+Viseu,Cinfães,Oliveira do Douro,180410,1091
+Viseu,Cinfães,Santiago de Piães,180412,1445
+Viseu,Cinfães,São Cristóvão de Nogueira,180413,1455
+Viseu,Cinfães,Souselo,180414,2453
+Viseu,Cinfães,Tarouquela,180415,954
+Viseu,Cinfães,Tendais,180416,606
+Viseu,Cinfães,Travanca,180417,653
+Viseu,Cinfães,"Alhões, Bustelo, Gralheira e Ramires",180418,508
+Viseu,Lamego,Avões,180502,450
+Viseu,Lamego,Britiande,180504,822
+Viseu,Lamego,Cambres,180505,1534
+Viseu,Lamego,Ferreirim,180507,830
+Viseu,Lamego,Ferreiros de Avões,180508,409
+Viseu,Lamego,Figueira,180509,297
+Viseu,Lamego,Lalim,180510,681
+Viseu,Lamego,Lazarim,180511,387
+Viseu,Lamego,Penajóia,180516,794
+Viseu,Lamego,Penude,180517,1327
+Viseu,Lamego,Samodães,180519,145
+Viseu,Lamego,Sande,180520,743
+Viseu,Lamego,Várzea de Abrunhais,180523,323
+Viseu,Lamego,Vila Nova de Souto d'El-Rei,180524,649
+Viseu,Lamego,Lamego (Almacave e Sé),180525,11155
+Viseu,Lamego,"Bigorne, Magueija e Pretarouca",180526,594
+Viseu,Lamego,"Cepões, Meijinhos e Melcões",180527,947
+Viseu,Lamego,Parada do Bispo e Valdigem,180528,915
+Viseu,Mangualde,Abrunhosa-a-Velha,180601,443
+Viseu,Mangualde,Alcafache,180602,765
+Viseu,Mangualde,Cunha Baixa,180605,862
+Viseu,Mangualde,Espinho,180606,911
+Viseu,Mangualde,Fornos de Maceira Dão,180607,1305
+Viseu,Mangualde,Freixiosa,180608,269
+Viseu,Mangualde,Quintela de Azurara,180614,495
+Viseu,Mangualde,São João da Fresta,180616,179
+Viseu,Mangualde,"Mangualde, Mesquitela e Cunha Alta",180619,9338
+Viseu,Mangualde,Moimenta de Maceira Dão e Lobelhe do Mato,180620,794
+Viseu,Mangualde,Santiago de Cassurrães e Póvoa de Cervães,180621,1141
+Viseu,Mangualde,"Tavares (Chãs, Várzea e Travanca)",180622,1235
+Viseu,Moimenta da Beira,Alvite,180702,1230
+Viseu,Moimenta da Beira,Arcozelos,180703,540
+Viseu,Moimenta da Beira,Baldos,180705,179
+Viseu,Moimenta da Beira,Cabaços,180706,295
+Viseu,Moimenta da Beira,Caria,180707,439
+Viseu,Moimenta da Beira,Castelo,180708,263
+Viseu,Moimenta da Beira,Leomil,180709,941
+Viseu,Moimenta da Beira,Moimenta da Beira,180710,2968
+Viseu,Moimenta da Beira,Passô,180713,312
+Viseu,Moimenta da Beira,Vila da Rua,180716,559
+Viseu,Moimenta da Beira,Sarzedo,180717,119
+Viseu,Moimenta da Beira,Sever,180719,485
+Viseu,Moimenta da Beira,Vilar,180720,369
+Viseu,Moimenta da Beira,Paradinha e Nagosa,180721,211
+Viseu,Moimenta da Beira,"Pêra Velha, Aldeia de Nacomba e Ariz",180722,486
+Viseu,Moimenta da Beira,Peva e Segões,180723,553
+Viseu,Mortágua,Cercosa,180802,268
+Viseu,Mortágua,Espinho,180804,950
+Viseu,Mortágua,Marmeleira,180805,385
+Viseu,Mortágua,Pala,180807,853
+Viseu,Mortágua,Sobral,180808,1942
+Viseu,Mortágua,Trezói,180809,344
+Viseu,Mortágua,"Mortágua, Vale de Remígio, Cortegaça e Almaça",180811,3395
+Viseu,Nelas,Canas de Senhorim,180901,3055
+Viseu,Nelas,Nelas,180903,4167
+Viseu,Nelas,Senhorim,180905,1058
+Viseu,Nelas,Vilar Seco,180906,627
+Viseu,Nelas,Lapa do Lobo,180908,626
+Viseu,Nelas,Carvalhal Redondo e Aguieira,180910,1364
+Viseu,Nelas,Santar e Moreira,180911,1407
+Viseu,Oliveira de Frades,Arcozelo das Maias,181002,1187
+Viseu,Oliveira de Frades,Pinheiro,181005,1024
+Viseu,Oliveira de Frades,Ribeiradio,181007,779
+Viseu,Oliveira de Frades,São João da Serra,181008,411
+Viseu,Oliveira de Frades,São Vicente de Lafões,181009,699
+Viseu,Oliveira de Frades,Arca e Varzielas,181013,566
+Viseu,Oliveira de Frades,Destriz e Reigoso,181014,559
+Viseu,Oliveira de Frades,"Oliveira de Frades, Souto de Lafões e Sejães",181015,3330
+Viseu,Penalva do Castelo,Castelo de Penalva,181102,789
+Viseu,Penalva do Castelo,Esmolfe,181103,431
+Viseu,Penalva do Castelo,Germil,181104,353
+Viseu,Penalva do Castelo,Ínsua,181105,1928
+Viseu,Penalva do Castelo,Lusinde,181106,222
+Viseu,Penalva do Castelo,Pindo,181109,1656
+Viseu,Penalva do Castelo,Real,181110,229
+Viseu,Penalva do Castelo,Sezures,181111,685
+Viseu,Penalva do Castelo,Trancozelos,181112,241
+Viseu,Penalva do Castelo,Antas e Matela,181114,383
+Viseu,Penalva do Castelo,Vila Cova do Covelo/Mareco,181115,291
+Viseu,Penedono,Beselga,181202,289
+Viseu,Penedono,Castainço,181203,135
+Viseu,Penedono,Penela da Beira,181207,307
+Viseu,Penedono,Póvoa de Penela,181208,318
+Viseu,Penedono,Souto,181209,257
+Viseu,Penedono,Antas e Ourozinho,181210,362
+Viseu,Penedono,Penedono e Granja,181211,1067
+Viseu,Resende,Barrô,181302,634
+Viseu,Resende,Cárquere,181303,700
+Viseu,Resende,Paus,181310,414
+Viseu,Resende,Resende,181311,2844
+Viseu,Resende,São Cipriano,181312,596
+Viseu,Resende,São João de Fontoura,181313,653
+Viseu,Resende,São Martinho de Mouros,181314,1352
+Viseu,Resende,Anreade e São Romão de Aregos,181316,1219
+Viseu,Resende,Felgueiras e Feirão,181317,358
+Viseu,Resende,Freigil e Miomães,181318,608
+Viseu,Resende,Ovadas e Panchorra,181319,272
+Viseu,Santa Comba Dão,Pinheiro de Ázere,181403,788
+Viseu,Santa Comba Dão,São Joaninho,181405,1005
+Viseu,Santa Comba Dão,São João de Areias,181406,1737
+Viseu,Santa Comba Dão,Ovoa e Vimieiro,181410,1458
+Viseu,Santa Comba Dão,Santa Comba Dão e Couto do Mosteiro,181411,3947
+Viseu,Santa Comba Dão,Treixedo e Nagozela,181412,1166
+Viseu,São João da Pesqueira,Castanheiro do Sul,181501,328
+Viseu,São João da Pesqueira,Ervedosa do Douro,181502,1021
+Viseu,São João da Pesqueira,Nagozelo do Douro,181504,318
+Viseu,São João da Pesqueira,Paredes da Beira,181505,517
+Viseu,São João da Pesqueira,Riodades,181507,401
+Viseu,São João da Pesqueira,Soutelo do Douro,181509,352
+Viseu,São João da Pesqueira,Vale de Figueira,181511,331
+Viseu,São João da Pesqueira,Valongo dos Azeites,181512,210
+Viseu,São João da Pesqueira,São João da Pesqueira e Várzea de Trevões,181515,2017
+Viseu,São João da Pesqueira,Trevões e Espinhosa,181516,534
+Viseu,São João da Pesqueira,Vilarouco e Pereiros,181517,353
+Viseu,São Pedro do Sul,Bordonhos,181602,474
+Viseu,São Pedro do Sul,Figueiredo de Alva,181606,691
+Viseu,São Pedro do Sul,Manhouce,181607,542
+Viseu,São Pedro do Sul,Pindelo dos Milagres,181608,636
+Viseu,São Pedro do Sul,Pinho,181609,667
+Viseu,São Pedro do Sul,São Félix,181612,340
+Viseu,São Pedro do Sul,Serrazes,181615,880
+Viseu,São Pedro do Sul,Sul,181616,833
+Viseu,São Pedro do Sul,Valadares,181617,623
+Viseu,São Pedro do Sul,Vila Maior,181619,774
+Viseu,São Pedro do Sul,Carvalhais e Candal,181620,1341
+Viseu,São Pedro do Sul,Santa Cruz da Trapa e São Cristóvão de Lafões,181621,1346
+Viseu,São Pedro do Sul,São Martinho das Moitas e Covas do Rio,181622,267
+Viseu,São Pedro do Sul,"São Pedro do Sul, Várzea e Baiões",181623,5118
+Viseu,Sátão,Avelal,181702,416
+Viseu,Sátão,Ferreira de Aves,181704,2314
+Viseu,Sátão,Mioma,181706,1219
+Viseu,Sátão,Rio de Moinhos,181707,894
+Viseu,Sátão,São Miguel de Vila Boa,181709,1210
+Viseu,Sátão,Sátão,181710,3956
+Viseu,Sátão,Silvã de Cima,181711,467
+Viseu,Sátão,Águas Boas e Forles,181713,253
+Viseu,Sátão,"Romãs, Decermilo e Vila Longa",181714,1328
+Viseu,Sernancelhe,Arnas,181801,219
+Viseu,Sernancelhe,Carregal,181802,386
+Viseu,Sernancelhe,Chosendo,181803,276
+Viseu,Sernancelhe,Cunha,181804,290
+Viseu,Sernancelhe,Faia,181806,154
+Viseu,Sernancelhe,Granjal,181810,205
+Viseu,Sernancelhe,Lamosa,181811,177
+Viseu,Sernancelhe,Quintela,181814,258
+Viseu,Sernancelhe,Vila da Ponte,181817,394
+Viseu,Sernancelhe,Ferreirim e Macieira,181818,518
+Viseu,Sernancelhe,Fonte Arcada e Escurquela,181819,338
+Viseu,Sernancelhe,Penso e Freixinho,181820,309
+Viseu,Sernancelhe,Sernancelhe e Sarzeda,181821,1479
+Viseu,Tabuaço,Adorigo,181901,265
+Viseu,Tabuaço,Arcos,181902,148
+Viseu,Tabuaço,Chavães,181904,277
+Viseu,Tabuaço,Desejosa,181905,118
+Viseu,Tabuaço,Granja do Tedo,181906,137
+Viseu,Tabuaço,Longa,181908,179
+Viseu,Tabuaço,Sendim,181913,607
+Viseu,Tabuaço,Tabuaço,181914,1297
+Viseu,Tabuaço,Valença do Douro,181917,277
+Viseu,Tabuaço,Barcos e Santa Leocádia,181918,525
+Viseu,Tabuaço,Paradela e Granjinha,181919,117
+Viseu,Tabuaço,Pinheiros e Vale de Figueira,181920,235
+Viseu,Tabuaço,Távora e Pereiro,181921,374
+Viseu,Tarouca,Mondim da Beira,182004,572
+Viseu,Tarouca,Salzedas,182005,644
+Viseu,Tarouca,São João de Tarouca,182006,507
+Viseu,Tarouca,Várzea da Serra,182009,229
+Viseu,Tarouca,Gouviães,182011,348
+Viseu,Tarouca,Ucanha,182011,372
+Viseu,Tarouca,Granja Nova e Vila Chã da Beira,182012,439
+Viseu,Tarouca,Dálvares,182013,558
+Viseu,Tarouca,Tarouca,182013,3513
+Viseu,Tondela,Campo de Besteiros,182102,1181
+Viseu,Tondela,Canas de Santa Maria,182103,1487
+Viseu,Tondela,Castelões,182105,1262
+Viseu,Tondela,Dardavaz,182106,716
+Viseu,Tondela,Ferreirós do Dão,182107,367
+Viseu,Tondela,Guardão,182108,1041
+Viseu,Tondela,Lajeosa do Dão,182109,1520
+Viseu,Tondela,Lobão da Beira,182110,972
+Viseu,Tondela,Molelos,182111,2072
+Viseu,Tondela,Parada de Gonta,182116,744
+Viseu,Tondela,Santiago de Besteiros,182118,1025
+Viseu,Tondela,Tonda,182122,876
+Viseu,Tondela,Barreiro de Besteiros,182127,721
+Viseu,Tondela,Tourigo,182127,419
+Viseu,Tondela,Caparrosa e Silvares,182128,757
+Viseu,Tondela,Mouraz e Vila Nova da Rainha,182129,1226
+Viseu,Tondela,São João do Monte e Mosteirinho,182130,763
+Viseu,Tondela,Sabugosa,182131,478
+Viseu,Tondela,São Miguel do Outeiro,182131,719
+Viseu,Tondela,Tondela e Nandufe,182132,4585
+Viseu,Tondela,Mosteiro de Fráguas,182133,486
+Viseu,Tondela,Vilar de Besteiros,182133,723
+Viseu,Vila Nova de Paiva,Pendilhe,182203,471
+Viseu,Vila Nova de Paiva,Queiriga,182204,895
+Viseu,Vila Nova de Paiva,Touro,182205,1048
+Viseu,Vila Nova de Paiva,Vila Cova à Coelheira,182206,1001
+Viseu,Vila Nova de Paiva,"Vila Nova de Paiva, Alhais e Fráguas",182208,2219
+Viseu,Viseu,Abraveses,182301,7633
+Viseu,Viseu,Bodiosa,182304,2827
+Viseu,Viseu,Calde,182305,1441
+Viseu,Viseu,Campo,182306,4706
+Viseu,Viseu,Cavernães,182307,1304
+Viseu,Viseu,Cota,182310,1024
+Viseu,Viseu,Fragosela,182315,2494
+Viseu,Viseu,Lordosa,182316,1889
+Viseu,Viseu,Silgueiros,182317,3096
+Viseu,Viseu,Mundão,182318,2312
+Viseu,Viseu,Orgens,182319,3347
+Viseu,Viseu,Povolide,182320,1606
+Viseu,Viseu,Ranhados,182321,4917
+Viseu,Viseu,Ribafeita,182322,1125
+Viseu,Viseu,Rio de Loba,182323,8483
+Viseu,Viseu,Santos Evos,182325,1482
+Viseu,Viseu,São João de Lourosa,182327,4337
+Viseu,Viseu,São Pedro de France,182329,1175
+Viseu,Viseu,Barreiros e Cepões,182335,1580
+Viseu,Viseu,"Boa Aldeia, Farminhão e Torredeita",182336,2250
+Viseu,Viseu,Coutos de Viseu,182337,1474
+Viseu,Viseu,Fail e Vila Chã de Sá,182338,2527
+Viseu,Viseu,Repeses e São Salvador,182339,5467
+Viseu,Viseu,São Cipriano e Vil de Souto,182340,1733
+Viseu,Viseu,Viseu,182341,22430
+Viseu,Vouzela,Alcofra,182401,859
+Viseu,Vouzela,Campia,182403,1293
+Viseu,Vouzela,Fornelo do Monte,182407,246
+Viseu,Vouzela,Queirã,182409,1160
+Viseu,Vouzela,São Miguel do Mato,182410,780
+Viseu,Vouzela,Ventosa,182411,622
+Viseu,Vouzela,Cambra e Carvalhal de Vermilhas,182413,1252
+Viseu,Vouzela,Fataunços e Figueiredo das Donas,182414,919
+Viseu,Vouzela,Vouzela e Paços de Vilharigues,182415,1603
+Madeira,Calheta,Arco da Calheta,310101,3195
+Madeira,Calheta,Calheta,310102,3534
+Madeira,Calheta,Estreito da Calheta,310103,1720
+Madeira,Calheta,Fajã da Ovelha,310104,1026
+Madeira,Calheta,Jardim do Mar,310105,229
+Madeira,Calheta,Paul do Mar,310106,924
+Madeira,Calheta,Ponta do Pargo,310107,1025
+Madeira,Calheta,Prazeres,310108,830
+Madeira,Câmara de Lobos,Câmara de Lobos,310201,16394
+Madeira,Câmara de Lobos,Curral das Freiras,310202,1809
+Madeira,Câmara de Lobos,Estreito de Câmara de Lobos,310203,9732
+Madeira,Câmara de Lobos,Quinta Grande,310204,1991
+Madeira,Câmara de Lobos,Jardim da Serra,310205,3008
+Madeira,Funchal,Imaculado Coração de Maria,310301,5591
+Madeira,Funchal,Monte,310302,5594
+Madeira,Funchal,Funchal (Santa Luzia),310303,5486
+Madeira,Funchal,Funchal (Santa Maria Maior),310304,11622
+Madeira,Funchal,Santo António,310305,25154
+Madeira,Funchal,São Gonçalo,310306,5701
+Madeira,Funchal,São Martinho,310307,26556
+Madeira,Funchal,Funchal (São Pedro),310308,6962
+Madeira,Funchal,São Roque,310309,8313
+Madeira,Funchal,Funchal (Sé),310310,3202
+Madeira,Machico,Água de Pena,310401,2680
+Madeira,Machico,Caniçal,310402,3610
+Madeira,Machico,Machico,310403,10388
+Madeira,Machico,Porto da Cruz,310404,2161
+Madeira,Machico,Santo António da Serra,310405,1146
+Madeira,Ponta do Sol,Canhas,310501,4440
+Madeira,Ponta do Sol,Madalena do Mar,310502,598
+Madeira,Ponta do Sol,Ponta do Sol,310503,4898
+Madeira,Porto Moniz,Achadas da Cruz,310601,197
+Madeira,Porto Moniz,Porto Moniz,310602,1825
+Madeira,Porto Moniz,Ribeira da Janela,310603,315
+Madeira,Porto Moniz,Seixal,310604,766
+Madeira,Ribeira Brava,Campanário,310701,4688
+Madeira,Ribeira Brava,Ribeira Brava,310702,7182
+Madeira,Ribeira Brava,Serra de Água,310703,1078
+Madeira,Ribeira Brava,Tabua,310704,1289
+Madeira,Santa Cruz,Camacha,310802,6183
+Madeira,Santa Cruz,Caniço,310803,22222
+Madeira,Santa Cruz,Gaula,310804,3879
+Madeira,Santa Cruz,Santa Cruz,310805,7238
+Madeira,Santa Cruz,Santo António da Serra,310806,815
+Madeira,Santana,Arco de São Jorge,310901,380
+Madeira,Santana,Faial,310902,1444
+Madeira,Santana,Santana,310903,2949
+Madeira,Santana,São Jorge,310904,1304
+Madeira,Santana,São Roque do Faial,310905,567
+Madeira,Santana,Ilha,310906,201
+Madeira,São Vicente,Boa Ventura,311001,1275
+Madeira,São Vicente,Ponta Delgada,311002,1253
+Madeira,São Vicente,São Vicente,311003,3436
+Madeira,Porto Santo,Porto Santo,320101,5648
+Açores,Vila do Porto,Almagreira,410101,564
+Açores,Vila do Porto,Santa Bárbara,410102,427
+Açores,Vila do Porto,Santo Espírito,410103,598
+Açores,Vila do Porto,São Pedro,410104,712
+Açores,Vila do Porto,Vila do Porto,410105,2850
+Açores,Lagoa,Água de Pau,420101,2798
+Açores,Lagoa,Cabouco,420102,1803
+Açores,Lagoa,Lagoa (Nossa Senhora do Rosário),420103,4975
+Açores,Lagoa,Lagoa (Santa Cruz),420104,3246
+Açores,Lagoa,Ribeira Chã,420105,365
+Açores,Nordeste,Achada,420201,460
+Açores,Nordeste,Achadinha,420202,505
+Açores,Nordeste,Lomba da Fazenda,420203,867
+Açores,Nordeste,Nordeste,420204,1196
+Açores,Nordeste,Salga,420206,543
+Açores,Nordeste,Santana,420207,424
+Açores,Nordeste,Algarvia,420208,271
+Açores,Nordeste,Santo António de Nordestinho,420209,299
+Açores,Nordeste,São Pedro de Nordestinho,420210,294
+Açores,Ponta Delgada,Arrifes,420301,6990
+Açores,Ponta Delgada,Candelária,420303,923
+Açores,Ponta Delgada,Capelas,420304,3804
+Açores,Ponta Delgada,Covoada,420305,1153
+Açores,Ponta Delgada,Fajã de Baixo,420306,4703
+Açores,Ponta Delgada,Fajã de Cima,420307,2997
+Açores,Ponta Delgada,Fenais da Luz,420308,2066
+Açores,Ponta Delgada,Feteiras,420309,1434
+Açores,Ponta Delgada,Ginetes,420310,1126
+Açores,Ponta Delgada,Mosteiros,420311,1020
+Açores,Ponta Delgada,Ponta Delgada (São Sebastião),420312,4168
+Açores,Ponta Delgada,Ponta Delgada (São José),420313,5781
+Açores,Ponta Delgada,Ponta Delgada (São Pedro),420314,7546
+Açores,Ponta Delgada,Relva,420315,2732
+Açores,Ponta Delgada,Remédios,420316,773
+Açores,Ponta Delgada,Rosto do Cão (Livramento),420317,4252
+Açores,Ponta Delgada,Rosto do Cão (São Roque),420318,4355
+Açores,Ponta Delgada,Santa Bárbara,420319,773
+Açores,Ponta Delgada,Santo António,420320,1573
+Açores,Ponta Delgada,São Vicente Ferreira,420321,2428
+Açores,Ponta Delgada,Sete Cidades,420322,646
+Açores,Ponta Delgada,Ajuda da Bretanha,420323,655
+Açores,Ponta Delgada,Pilar da Bretanha,420324,599
+Açores,Ponta Delgada,Santa Clara,420325,2878
+Açores,Povoação,Água Retorta,420401,441
+Açores,Povoação,Faial da Terra,420402,391
+Açores,Povoação,Furnas,420403,1449
+Açores,Povoação,Nossa Senhora dos Remédios,420404,1110
+Açores,Povoação,Povoação,420405,2026
+Açores,Povoação,Ribeira Quente,420406,783
+Açores,Ribeira Grande,Calhetas,420501,837
+Açores,Ribeira Grande,Fenais da Ajuda,420502,904
+Açores,Ribeira Grande,Lomba da Maia,420503,1056
+Açores,Ribeira Grande,Lomba de São Pedro,420504,306
+Açores,Ribeira Grande,Maia,420505,1710
+Açores,Ribeira Grande,Pico da Pedra,420506,2924
+Açores,Ribeira Grande,Porto Formoso,420507,1109
+Açores,Ribeira Grande,Rabo de Peixe,420508,7909
+Açores,Ribeira Grande,Ribeira Grande (Conceição),420509,2389
+Açores,Ribeira Grande,Ribeira Grande (Matriz),420510,3493
+Açores,Ribeira Grande,Ribeira Seca,420511,2606
+Açores,Ribeira Grande,Ribeirinha,420512,2340
+Açores,Ribeira Grande,Santa Bárbara,420513,1211
+Açores,Ribeira Grande,São Brás,420514,596
+Açores,Vila Franca do Campo,Água de Alto,420601,1599
+Açores,Vila Franca do Campo,Ponta Garça,420602,3071
+Açores,Vila Franca do Campo,Ribeira das Tainhas,420603,631
+Açores,Vila Franca do Campo,Vila Franca do Campo (São Miguel),420604,2675
+Açores,Vila Franca do Campo,Vila Franca do Campo (São Pedro),420605,1440
+Açores,Vila Franca do Campo,Ribeira Seca,420606,1034
+Açores,Angra do Heroísmo,Altares,430101,852
+Açores,Angra do Heroísmo,Angra (Nossa Senhora da Conceição),430102,3559
+Açores,Angra do Heroísmo,Angra (Santa Luzia),430103,2255
+Açores,Angra do Heroísmo,Angra (São Pedro),430104,3299
+Açores,Angra do Heroísmo,Angra (Sé),430105,1057
+Açores,Angra do Heroísmo,Cinco Ribeiras,430106,648
+Açores,Angra do Heroísmo,Doze Ribeiras,430107,441
+Açores,Angra do Heroísmo,Feteira,430108,1283
+Açores,Angra do Heroísmo,Porto Judeu,430109,2367
+Açores,Angra do Heroísmo,Posto Santo,430110,966
+Açores,Angra do Heroísmo,Raminho,430111,494
+Açores,Angra do Heroísmo,Ribeirinha,430112,2468
+Açores,Angra do Heroísmo,Santa Bárbara,430113,1270
+Açores,Angra do Heroísmo,São Bartolomeu de Regatos,430114,1863
+Açores,Angra do Heroísmo,São Bento,430115,1790
+Açores,Angra do Heroísmo,São Mateus da Calheta,430116,3669
+Açores,Angra do Heroísmo,Serreta,430117,354
+Açores,Angra do Heroísmo,Terra Chã,430118,2597
+Açores,Angra do Heroísmo,Vila de São Sebastião,430119,2122
+Açores,Vila da Praia da Vitória,Agualva,430201,1282
+Açores,Vila da Praia da Vitória,Biscoitos,430202,1572
+Açores,Vila da Praia da Vitória,Cabo da Praia,430203,690
+Açores,Vila da Praia da Vitória,Fonte do Bastardo,430204,1191
+Açores,Vila da Praia da Vitória,Fontinhas,430205,1441
+Açores,Vila da Praia da Vitória,Lajes,430206,3156
+Açores,Vila da Praia da Vitória,Praia da Vitória (Santa Cruz),430207,6321
+Açores,Vila da Praia da Vitória,Quatro Ribeiras,430208,372
+Açores,Vila da Praia da Vitória,São Brás,430209,1018
+Açores,Vila da Praia da Vitória,Vila Nova,430210,1616
+Açores,Vila da Praia da Vitória,Porto Martins,430211,1194
+Açores,Santa Cruz da Graciosa,Guadalupe,440101,957
+Açores,Santa Cruz da Graciosa,Luz,440102,630
+Açores,Santa Cruz da Graciosa,São Mateus,440103,692
+Açores,Santa Cruz da Graciosa,Santa Cruz da Graciosa,440104,1572
+Açores,Calheta,Calheta,450101,1312
+Açores,Calheta,Norte Pequeno,450102,185
+Açores,Calheta,Ribeira Seca,450103,973
+Açores,Calheta,Santo Antão,450104,705
+Açores,Calheta,Topo (Nossa Senhora do Rosário),450105,460
+Açores,Velas,Manadas (Santa Bárbara),450201,369
+Açores,Velas,Norte Grande (Neves),450202,541
+Açores,Velas,Rosais,450203,692
+Açores,Velas,Santo Amaro,450204,836
+Açores,Velas,Urzelina (São Mateus),450205,851
+Açores,Velas,Velas (São Jorge),450206,1723
+Açores,Lajes do Pico,Calheta de Nesquim,460101,337
+Açores,Lajes do Pico,Lajes do Pico,460102,1603
+Açores,Lajes do Pico,Piedade,460103,802
+Açores,Lajes do Pico,Ribeiras,460104,845
+Açores,Lajes do Pico,Ribeirinha,460105,415
+Açores,Lajes do Pico,São João,460106,446
+Açores,Madalena,Bandeiras,460201,674
+Açores,Madalena,Candelária,460202,806
+Açores,Madalena,Criação Velha,460203,787
+Açores,Madalena,Madalena,460204,2632
+Açores,Madalena,São Caetano,460205,491
+Açores,Madalena,São Mateus,460206,661
+Açores,São Roque do Pico,Prainha,460301,527
+Açores,São Roque do Pico,Santa Luzia,460302,516
+Açores,São Roque do Pico,Santo Amaro,460303,287
+Açores,São Roque do Pico,Santo António,460304,728
+Açores,São Roque do Pico,São Roque do Pico,460305,1259
+Açores,Horta,Capelo,470101,498
+Açores,Horta,Castelo Branco,470102,1144
+Açores,Horta,Cedros,470103,742
+Açores,Horta,Feteira,470104,1642
+Açores,Horta,Flamengos,470105,1414
+Açores,Horta,Horta (Angústias),470106,2017
+Açores,Horta,Horta (Conceição),470107,1022
+Açores,Horta,Horta (Matriz),470108,2212
+Açores,Horta,Pedro Miguel,470109,623
+Açores,Horta,Praia do Almoxarife,470110,742
+Açores,Horta,Praia do Norte,470111,216
+Açores,Horta,Ribeirinha,470112,361
+Açores,Horta,Salão,470113,341
+Açores,Lajes das Flores,Fajã Grande,480101,215
+Açores,Lajes das Flores,Fajãzinha,480102,63
+Açores,Lajes das Flores,Fazenda,480103,217
+Açores,Lajes das Flores,Lajedo,480104,84
+Açores,Lajes das Flores,Lajes das Flores,480105,479
+Açores,Lajes das Flores,Lomba,480106,163
+Açores,Lajes das Flores,Mosteiro,480107,25
+Açores,Santa Cruz das Flores,Caveira,480201,68
+Açores,Santa Cruz das Flores,Cedros,480202,106
+Açores,Santa Cruz das Flores,Ponta Delgada,480203,281
+Açores,Santa Cruz das Flores,Santa Cruz das Flores,480204,1351
+Açores,Corvo,Corvo,490101,379

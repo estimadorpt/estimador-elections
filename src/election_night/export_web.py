@@ -99,13 +99,14 @@ def moment(
     other: dict,
     draws: int = 4000,
     exit_poll: Optional[tuple] = None,
+    cds: Optional[np.ndarray] = None,
 ) -> dict:
-    """What the page shows once these parishes are published."""
+    """What the page shows once these parishes are published. `cds`: see `cds_part`'s `stands`."""
     t, p = n.t, n.p
     state = n.update(counted)
     v = n.draws(state, n=draws, exit_poll=exit_poll)
     share = national_shares(v)
-    z = seats(v, n.district_names, seat_map, other, cds_part(n, counted)).sum(1)
+    z = seats(v, n.district_names, seat_map, other, cds_part(n, counted, cds)).sum(1)
     low, high = np.quantile(share, [0.05, 0.95], axis=0)
     zlow, zhigh = np.quantile(z, [0.05, 0.95], axis=0)
     tie = np.random.default_rng(0).random(z.shape) * 0.01
@@ -146,9 +147,8 @@ def moment(
     return out
 
 
-def still_out(n: Night, counted: np.ndarray) -> list:
-    """Votes counted by size of parish: why the first counts mislead."""
-    roll = n.t.registered1
+def still_out(roll: np.ndarray, counted: np.ndarray) -> list:
+    """Parishes counted by how many voters they have: why the first counts mislead."""
     out = []
     for low, high in ((0, 1000), (1000, 5000), (5000, 20000), (20000, np.inf)):
         here = (roll >= low) & (roll < high)
@@ -177,6 +177,37 @@ def clock_moments(n: Night) -> list:
     return out
 
 
+def the_map(n: Night, names: pd.Series, votes: np.ndarray) -> dict:
+    """The parishes as the page draws them: squares by votes, in the shape of the country."""
+    drawn = layout(n.t.place, votes, n.t.district)
+    return {
+        "about": "Shares in tenths of a point: what the parish gave, and that minus what was expected of it. "
+        "A parish is drawn as a square of side unit x sqrt(votes), centred on x, y",
+        "frame": [round(float(v), 1) for v in drawn["frame"]],
+        "unit": round(float(drawn["unit"]), 5),
+        "code": n.t.codes.tolist(),
+        "name": names.tolist(),
+        "district": [DISTRICTS[d] for d in n.district_names],
+        "in": n.district_no.tolist(),
+        "x": np.round(drawn["x"], 1).tolist(),
+        "y": np.round(drawn["y"], 1).tolist(),
+        "votes": votes.astype(int).tolist(),
+    }
+
+
+def surprises(n: Night, parties: np.ndarray, counted: np.ndarray) -> dict:
+    """What each counted parish gave these parties, and how far from what was expected; 0 for the rest."""
+    share = np.zeros((len(n.t), len(PARTIES)))
+    share[counted] = (n.t.votes1[counted] / n.p.cast1[counted, None])[:, : len(PARTIES)]
+    off = np.where(counted[:, None], share - n.p.expected[:, : len(PARTIES)], 0)
+    tenths = lambda x: np.round(1000 * x).astype(int).tolist()
+    return {
+        "parties": [PARTIES[k] for k in parties],
+        "share": {PARTIES[k]: tenths(share[:, k]) for k in parties},
+        "surprise": {PARTIES[k]: tenths(off[:, k]) for k in parties},
+    }
+
+
 def replay_files(year: int = 2025, seed: int = 0) -> tuple[dict, dict]:
     n = night(year)
     seat_map, other = seats_by_district(year), largest_other(n.t.first)
@@ -196,7 +227,7 @@ def replay_files(year: int = 2025, seed: int = 0) -> tuple[dict, dict]:
         m["at"] = round(share, 4) if by_clock else at
         if by_clock and at:
             m["time"] = at
-        moments.append({**m, "sizes": still_out(n, counted)})
+        moments.append({**m, "sizes": still_out(n.t.registered1, counted)})
     first = n.t.votes0.sum(0) / n.t.votes0.sum()
     main = {
         "election": ELECTIONS[year],
@@ -218,33 +249,11 @@ def replay_files(year: int = 2025, seed: int = 0) -> tuple[dict, dict]:
     }
     rank = np.empty(len(sequence), int)
     rank[sequence] = np.arange(len(sequence))
-    share = n.t.votes1 / n.p.cast1[:, None]
-    names = results(year).name.reindex(n.t.codes)
-    drawn = layout(n.t.place, n.p.cast1, n.t.district)
     k = np.sort(np.argsort(-truth[: len(PARTIES)])[:ON_THE_MAP])
-    shown = [PARTIES[i] for i in k]
     parishes = {
-        "about": "Shares in tenths of a point: what the parish gave, and that minus what was expected of it. "
-        "A parish is drawn as a square of side unit x sqrt(votes), centred on x, y",
-        "frame": [round(float(v), 1) for v in drawn["frame"]],
-        "unit": round(float(drawn["unit"]), 5),
-        "parties": shown,
-        "code": n.t.codes.tolist(),
-        "name": names.tolist(),
-        "district": [DISTRICTS[d] for d in n.district_names],
-        "in": n.district_no.tolist(),
-        "x": np.round(drawn["x"], 1).tolist(),
-        "y": np.round(drawn["y"], 1).tolist(),
+        **the_map(n, results(year).name.reindex(n.t.codes), n.p.cast1),
+        **surprises(n, k, ~none),
         "order": rank.tolist(),
-        "votes": n.p.cast1.astype(int).tolist(),
-        "share": {
-            c: np.round(1000 * share[:, i]).astype(int).tolist()
-            for c, i in zip(shown, k)
-        },
-        "surprise": {
-            c: np.round(1000 * (share[:, i] - n.p.expected[:, i])).astype(int).tolist()
-            for c, i in zip(shown, k)
-        },
     }
     return main, parishes
 

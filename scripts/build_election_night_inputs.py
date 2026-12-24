@@ -3,8 +3,7 @@
     python scripts/build_election_night_inputs.py \
         --microsynthesis ~/code/estimador-microsynthesis \
         --web ~/code/estimador-web \
-        --data ~/code/estimador-data \
-        --presidential-2026 ~/code/llm-presidential-test/results_2026_r1_municipio.csv
+        --data ~/code/estimador-data
 
 `data/election_night/parish_traits.parquet`: one row a parish of the 2013 to 2025 map (3,092,
 CAOP 2021), with its position and its census traits, as shares of the people or homes they are
@@ -13,7 +12,7 @@ counted over (INE, Censos 2021, CC BY 4.0, from the constraint tables of the syn
 `data/election_night/between_elections.parquet`: the European and presidential elections held
 between two legislative ones, by parish, as votes for each of this model's categories. A
 presidential candidate stands for the party that backed them (`BETWEEN`). The first round of January
-2026 is there by municipality, from the official results, and only for André Ventura.
+2026 is scripts/build_official_map.py's, which this script leaves as it is.
 
 `data/election_night/adult_citizens.csv`: Portuguese citizens aged 18 or over living in each
 municipality (Censos 2021). The census tables have the ages 15 to 19 together and foreigners of all
@@ -174,20 +173,8 @@ def places(web: str) -> pd.DataFrame:
     return d.set_index("code")
 
 
-def between(folder: str, presidential_2026: str) -> pd.DataFrame:
-    r = pd.read_csv(presidential_2026)
-    r["code"] = r.municipio.astype(str).str.zfill(6).str[:4]
-    ventura = r[r.candidate == "André Ventura"]
-    parts = [
-        pd.DataFrame(
-            {
-                "election": "presidenciais_2026",
-                "code": ventura.code,
-                "CH": ventura.votes.astype(float),
-                "votes": ventura.voters.astype(float),
-            }
-        )
-    ]
+def between(folder: str, written: str) -> pd.DataFrame:
+    parts = []
     for election, names in BETWEEN.items():
         d = pd.read_parquet(os.path.join(folder, f"{election}.parquet")).rename(
             columns={"territory_code": "code"}
@@ -202,7 +189,8 @@ def between(folder: str, presidential_2026: str) -> pd.DataFrame:
             votes.sum(axis=1) + d.null_votes.fillna(0) + d.blank_votes.fillna(0)
         )
         parts.append(out)
-    d = pd.concat(parts[1:] + parts[:1], ignore_index=True)
+    before = pd.read_parquet(written)
+    d = pd.concat([*parts, before[~before.election.isin(BETWEEN)]], ignore_index=True)
     order = [
         "election",
         "code",
@@ -224,7 +212,6 @@ def main() -> None:
     p.add_argument("--microsynthesis", required=True)
     p.add_argument("--web", required=True)
     p.add_argument("--data", required=True)
-    p.add_argument("--presidential-2026", required=True)
     a = p.parse_args()
     os.makedirs(OUT, exist_ok=True)
     census = os.path.join(a.microsynthesis, "data/interim/constraints/ine")
@@ -240,10 +227,9 @@ def main() -> None:
     d.reset_index().to_parquet(
         os.path.join(OUT, "parish_traits.parquet"), compression="zstd", index=False
     )
-    b = between(os.path.join(a.data, "data/parquet"), a.presidential_2026)
-    b.to_parquet(
-        os.path.join(OUT, "between_elections.parquet"), compression="zstd", index=False
-    )
+    path = os.path.join(OUT, "between_elections.parquet")
+    b = between(os.path.join(a.data, "data/parquet"), path)
+    b.to_parquet(path, compression="zstd", index=False)
     print(
         f"{len(d)} parishes, {d.shape[1]} columns; {len(b)} rows of elections in between"
     )

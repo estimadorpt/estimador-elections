@@ -15,7 +15,7 @@ import re
 import unicodedata
 from dataclasses import dataclass, fields
 from functools import lru_cache
-from typing import Dict, List, Tuple
+from typing import Dict, List, Optional, Tuple
 
 import numpy as np
 import pandas as pd
@@ -102,6 +102,11 @@ _NOT_LISTS = {
 }
 
 
+def column_of(ballot: str) -> Optional[str]:
+    """The party that a list on the ballot stands for here; None for one of the other lists."""
+    return _COLUMN.get(ballot.upper().replace(" ", ""))
+
+
 def district_of(code: str) -> str:
     """Two-digit constituency of a parish or municipality code (Madeira 30, Azores 40)."""
     c = str(code)[:2]
@@ -133,9 +138,7 @@ def results(year: int) -> pd.DataFrame:
     out = pd.DataFrame(0.0, index=d.index, columns=CATEGORIES)
     for c in d.columns:
         if c not in _NOT_LISTS:
-            out[_COLUMN.get(c.upper().replace(" ", ""), "OTH")] += pd.to_numeric(
-                d[c], errors="coerce"
-            ).fillna(0)
+            out[column_of(c) or "OTH"] += pd.to_numeric(d[c], errors="coerce").fillna(0)
     out["BN"] = d.null_votes.fillna(0) + d.blank_votes.fillna(0)
     out["registered"] = d.subscribed_voters.astype(float)
     out["name"] = d.name
@@ -149,11 +152,7 @@ def largest_other(year: int) -> Dict[str, float]:
     Only one of the lists that make up 'other' can be near a seat (JPP in Madeira), and this is the
     part of the total it competes with."""
     d = _lists(year)
-    others = [
-        c
-        for c in d.columns
-        if c not in _NOT_LISTS and c.upper().replace(" ", "") not in _COLUMN
-    ]
+    others = [c for c in d.columns if c not in _NOT_LISTS and column_of(c) is None]
     v = (
         d[others]
         .apply(pd.to_numeric, errors="coerce")

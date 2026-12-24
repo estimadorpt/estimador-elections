@@ -41,6 +41,10 @@ TURNOUT_SD = 0.25  # the same for turnout, on the logit scale
 CARRY_SD = 0.25  # how unsure we are of the slope on the in-between election
 SHAPE_SD = 0.5  # and of how much of a party's rise or fall is the same number of points everywhere
 SPREAD = 2.2  # variance of the links against the average of past elections
+# A parish further than this from what was expected of it, in standard deviations, is taken for a typing
+# error. Of the 15,409 parish results of the five nights replayed four go past it (one of them a boycott);
+# AD's votes entered under another list do in 97% of parishes, a digit too many in 99%.
+STRANGE = 4.0
 
 
 @dataclass
@@ -63,12 +67,18 @@ class State:
 
 
 class Night:
-    """One election night. `national` holds the polls' shares of the eight parties (any scale)."""
+    """One election night. `national` holds the polls' shares of the eight parties (any scale); `absent`
+    are the parties with no list of their own on the ballot: they get no votes."""
 
     def __init__(
-        self, t: Transition, national: Dict[str, float], spread: float = SPREAD
+        self,
+        t: Transition,
+        national: Dict[str, float],
+        spread: float = SPREAD,
+        absent: Sequence[str] = (),
     ):
         self.t, self.spread = t, spread
+        self.absent = np.isin(CATEGORIES, list(absent))
         self.national, self.national_sd = self._polls(t, national)
         self.p = p = Parishes(t, self.national)
         self.district_names, self.district_no = np.unique(
@@ -159,6 +169,29 @@ class Night:
                 logit(cast / self.t.registered1[i]),
             ]
         )
+
+    def publish(
+        self, which: np.ndarray, votes: np.ndarray, roll: np.ndarray, cds: np.ndarray
+    ) -> None:
+        """On a real night: the results of these parishes as they now stand (`cds` is the part of AD's
+        votes that a CDS list of its own had). A parish corrected later is published again.
+        """
+        t = self.t
+        t.votes1[which], t.registered1[which], t.cds1[which] = votes, roll, cds
+        self.p.cast1[which] = votes.sum(1)
+
+    def strange(self, which: np.ndarray) -> np.ndarray:
+        """How far each of these parishes is from what was expected of it before the night, in standard
+        deviations, on the output where it is furthest. Past `STRANGE` it is more likely a typing error.
+        """
+        off = np.abs(self._observed(which) - self.prior[which])
+        far = np.zeros(len(which))
+        for k in range(K + 1):
+            var = np.diag(self.links[k])[which] + (self.free[k][which] ** 2).sum(1)
+            far = np.maximum(
+                far, off[:, k] / np.sqrt(var + self._noise(k, np.asarray(which)))
+            )
+        return far
 
     def update(self, counted: np.ndarray) -> State:
         """Take in the parishes published so far (a mask over the parishes)."""
@@ -256,6 +289,7 @@ class Night:
         z = np.random.default_rng(seed).normal(size=(n, size))
         x = (mean + z @ (q * np.sqrt(np.clip(e, 0, None))).T).reshape(n, K + 1, nd)
         share = np.clip(x[:, :K].transpose(0, 2, 1), 0, None)
+        share[:, :, self.absent] = 0
         whole = share.sum(-1, keepdims=True)
         share = share / np.where(whole > 0, whole, 1)
         return s.district_count[None] + share * np.clip(x[:, K], 0, None)[:, :, None]
