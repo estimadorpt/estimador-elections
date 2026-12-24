@@ -2,7 +2,7 @@
 
 import json
 from dataclasses import replace
-from datetime import datetime
+from datetime import datetime, timedelta
 
 import numpy as np
 import pytest
@@ -190,6 +190,24 @@ def test_nothing_from_polls_goes_out_before_the_last_polls_close(south, rows, tm
     L.follow(a_night(south), str(path), str(out), clock=at(20, 0), **ways)
     assert [m["at"] == 0 for m in read("live.json")["moments"]] == [True, False]
     assert (out / "live-parishes.json").exists()
+
+
+def test_the_file_says_its_age_before_the_first_parish_too(south, tmp_path):
+    # the page refuses a file without a time, or one written before the polls closed
+    nothing, out = str(tmp_path / "state.json"), tmp_path / "page"
+    for minute, moments in ((58, 0), (60, 1)):
+        now = datetime(2025, 5, 18, 19, tzinfo=L.LISBON) + timedelta(minutes=minute)
+        L.follow(
+            a_night(south),
+            nothing,
+            str(out),
+            once=True,
+            tell=lambda said: None,
+            clock=lambda: now,
+        )
+        file = json.loads((out / "live.json").read_text())
+        assert datetime.fromisoformat(file["updated"]) == now
+        assert len(file["moments"]) == moments
 
 
 def test_it_follows_the_file_carries_on_and_takes_an_exit_poll(south, rows, tmp_path):
