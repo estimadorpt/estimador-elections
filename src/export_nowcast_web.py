@@ -14,6 +14,7 @@ Written under the web checkout:
     public/data/elections/legislative-nowcast/nowcast.json          what the page prints
     public/data/elections/legislative-nowcast/district_forecast.json  mean district shares
     public/data/elections/legislative-nowcast/contested_summary.json  per-district seat changes
+    public/data/elections/legislative-nowcast/municipalities.json   shares and chances in the 308 municipalities
     data/build-only/elections/legislative-nowcast/seat_forecast_simulations.json  8 000 seat draws
 
 Shares are fractions of the vote for the eight modelled parties (AD, PS, CH, IL, L, CDU, BE,
@@ -276,11 +277,13 @@ def build(run_dir: str, code_dir: str = ".", fit_code: Optional[str] = None) -> 
     previous = next(iter(contested["districts"].values())).get("previous_election")
     if not previous:
         raise ExportRefused("contested_summary.json does not name the previous election")
+    from src.election_night.municipalities import estimate
     from src.evaluation.backtest import PARTIES  # the column order of national_draws.npy
 
     parties = [str(p) for p in PARTIES]
     seats = seat_draws(run_dir, parties)
-    seats = attach_vote_shares(seats, np.load(os.path.join(run_dir, "national_draws.npy")), parties)
+    draws = np.load(os.path.join(run_dir, "national_draws.npy"))
+    seats = attach_vote_shares(seats, draws, parties)
     national = national_rows(run_dir, parties)
     polls = polls_since(run_dir, previous)
     model_count = int(run.get("n_polls_since_last_election", -1))
@@ -322,6 +325,11 @@ def build(run_dir: str, code_dir: str = ".", fit_code: Optional[str] = None) -> 
         os.path.join(PUBLIC_DIR, "nowcast.json"): nowcast,
         os.path.join(PUBLIC_DIR, "district_forecast.json"): district_forecast(run_dir, run, parties),
         os.path.join(PUBLIC_DIR, "contested_summary.json"): contested,
+        os.path.join(PUBLIC_DIR, "municipalities.json"): {
+            "run": nowcast["run"]["id"],
+            "last_poll": nowcast["run"]["last_poll"],
+            **estimate(draws, parties),
+        },
         os.path.join(BUILD_ONLY_DIR, "seat_forecast_simulations.json"): seats,
     }
 
@@ -333,7 +341,7 @@ def write(files: dict, web_root: str) -> list[str]:
         os.makedirs(os.path.dirname(path), exist_ok=True)
         tmp = path + ".tmp"
         with open(tmp, "w", encoding="utf-8") as f:
-            if rel.endswith("seat_forecast_simulations.json"):
+            if rel.endswith(("seat_forecast_simulations.json", "municipalities.json")):
                 json.dump(content, f, ensure_ascii=False, separators=(",", ":"))
             else:
                 json.dump(content, f, ensure_ascii=False, indent=1)

@@ -1,6 +1,7 @@
 """The files the website's election night page reads.
 
     python -m src.election_night.export_web --web ../estimador-web
+    python -m src.election_night.export_web --draws outputs/night_2025.npz
 
 `replay-2025.json`: the night of 18 May 2025 as the projection would have told it, moment by moment:
 the count so far, what was expected in the same parishes, the projection and its 90% margins, seats
@@ -10,6 +11,10 @@ and of simpler methods on five past nights (replay.py's results, `--record`).
 
 The order in which parishes were published was not kept by anyone, so the replay uses a simulated one
 (replay.order, `size`) that agrees with the counts reported at 20:14 and 21:00.
+
+`--draws` writes the projected national votes themselves, for work that needs them draw by draw (who
+moved where, src/vote_transfers): `votes` (moments, draws, 11), in the order of `lists`, abstention
+last so that a row adds up to the roll, and `counted`, the share of the votes counted at each moment.
 """
 
 from __future__ import annotations
@@ -24,7 +29,7 @@ import pandas as pd
 
 from .cartogram import layout
 from .parishes import CATEGORIES, DISTRICTS, ELECTIONS, PARTIES, largest_other, results
-from .projection import Night, national_shares, seats
+from .projection import Night, national_shares, seats, with_abstention
 from .replay import counted_at, night, order, score, seats_by_district
 
 MOMENTS = (
@@ -175,6 +180,23 @@ def replay_files(year: int = 2025, seed: int = 0) -> tuple[dict, dict]:
     return main, parishes
 
 
+def national_draws(year: int = 2025, n: int = 4000, seed: int = 0) -> dict:
+    """The projected votes of the country at every moment of the replay, draw by draw."""
+    night_ = night(year)
+    sequence, roll = order(night_, "size", seed), night_.t.registered1.sum()
+    votes, counted = [], []
+    for f in MOMENTS[:-1]:
+        done = counted_at(night_, sequence, f)
+        v = night_.draws(night_.update(done), n=n)
+        votes.append(with_abstention(v, roll).astype("float32"))
+        counted.append(night_.p.cast1[done].sum() / night_.p.cast1.sum())
+    return {
+        "votes": np.array(votes),
+        "lists": np.array(CATEGORIES + ["ABS"], dtype="U5"),
+        "counted": np.array(counted),
+    }
+
+
 def record(path: str) -> dict:
     """Mean error on the big parties, by method and share counted, from replay.py's results."""
     d = pd.read_parquet(path)
@@ -211,13 +233,18 @@ def write(folder: str, name: str, data: dict) -> None:
 
 def main(argv: Optional[list] = None) -> None:
     a = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    a.add_argument("--web", required=True, help="an estimador-web checkout")
+    a.add_argument("--web", help="an estimador-web checkout")
     a.add_argument(
         "--record",
         default=None,
         help="replay.py's parquet (the size order, all nights)",
     )
+    a.add_argument("--draws", help="write the national votes, draw by draw (.npz)")
     a = a.parse_args(argv)
+    if a.draws:
+        np.savez_compressed(a.draws, **national_draws())
+    if not a.web:
+        return
     folder = os.path.join(a.web, FOLDER)
     main_file, parishes = replay_files()
     write(folder, "replay-2025.json", main_file)

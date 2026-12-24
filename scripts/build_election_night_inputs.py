@@ -3,7 +3,8 @@
     python scripts/build_election_night_inputs.py \
         --microsynthesis ~/code/estimador-microsynthesis \
         --web ~/code/estimador-web \
-        --data ~/code/estimador-data
+        --data ~/code/estimador-data \
+        --presidential-2026 ~/code/llm-presidential-test/results_2026_r1_municipio.csv
 
 `data/election_night/parish_traits.parquet`: one row a parish of the 2013 to 2025 map (3,092,
 CAOP 2021), with its position and its census traits, as shares of the people or homes they are
@@ -11,9 +12,14 @@ counted over (INE, Censos 2021, CC BY 4.0, from the constraint tables of the syn
 
 `data/election_night/between_elections.parquet`: the European and presidential elections held
 between two legislative ones, by parish, as votes for each of this model's categories. A
-presidential candidate stands for the party that backed them (`BETWEEN`).
+presidential candidate stands for the party that backed them (`BETWEEN`). The first round of January
+2026 is there by municipality, from the official results, and only for André Ventura.
 
-Both are committed, so the projection runs without the other repositories. Run this again only
+`data/election_night/adult_citizens.csv`: Portuguese citizens aged 18 or over living in each
+municipality (Censos 2021). The census tables have the ages 15 to 19 together and foreigners of all
+ages, so three fifths of the first and 13% of the second are taken as minors.
+
+All are committed, so the projection runs without the other repositories. Run this again only
 when a source changes.
 """
 
@@ -144,6 +150,18 @@ def census_traits(folder: str) -> pd.DataFrame:
     return out
 
 
+def adult_citizens(folder: str) -> pd.DataFrame:
+    def table(name: str, by: str) -> pd.DataFrame:
+        d = pd.read_parquet(os.path.join(folder, f"{name}.parquet"))
+        return d.groupby(["freguesia", by]).value.sum().unstack(by).fillna(0)
+
+    age = table("person_sex_age15_educ_2021", "age_15grp")
+    foreign = table("person_sex_nationality_group_2021", "nationality_group")["Foreign"]
+    adults = age.sum(axis=1) - 0.6 * age["15 - 19 anos"] - 0.87 * foreign
+    out = adults.groupby(adults.index.str[:4]).sum().round().astype(int)
+    return out.rename_axis("code").reset_index(name="adults")
+
+
 def places(web: str) -> pd.DataFrame:
     path = sorted(
         glob.glob(os.path.join(web, "public/data/population/v*/places.json"))
@@ -156,8 +174,20 @@ def places(web: str) -> pd.DataFrame:
     return d.set_index("code")
 
 
-def between(folder: str) -> pd.DataFrame:
-    parts = []
+def between(folder: str, presidential_2026: str) -> pd.DataFrame:
+    r = pd.read_csv(presidential_2026)
+    r["code"] = r.municipio.astype(str).str.zfill(6).str[:4]
+    ventura = r[r.candidate == "André Ventura"]
+    parts = [
+        pd.DataFrame(
+            {
+                "election": "presidenciais_2026",
+                "code": ventura.code,
+                "CH": ventura.votes.astype(float),
+                "votes": ventura.voters.astype(float),
+            }
+        )
+    ]
     for election, names in BETWEEN.items():
         d = pd.read_parquet(os.path.join(folder, f"{election}.parquet")).rename(
             columns={"territory_code": "code"}
@@ -172,7 +202,7 @@ def between(folder: str) -> pd.DataFrame:
             votes.sum(axis=1) + d.null_votes.fillna(0) + d.blank_votes.fillna(0)
         )
         parts.append(out)
-    d = pd.concat(parts, ignore_index=True)
+    d = pd.concat(parts[1:] + parts[:1], ignore_index=True)
     order = [
         "election",
         "code",
@@ -194,11 +224,12 @@ def main() -> None:
     p.add_argument("--microsynthesis", required=True)
     p.add_argument("--web", required=True)
     p.add_argument("--data", required=True)
+    p.add_argument("--presidential-2026", required=True)
     a = p.parse_args()
     os.makedirs(OUT, exist_ok=True)
-    traits = census_traits(
-        os.path.join(a.microsynthesis, "data/interim/constraints/ine")
-    )
+    census = os.path.join(a.microsynthesis, "data/interim/constraints/ine")
+    traits = census_traits(census)
+    adult_citizens(census).to_csv(os.path.join(OUT, "adult_citizens.csv"), index=False)
     where = places(a.web)
     d = where.join(traits, how="inner")
     if len(d) != len(where):
@@ -209,7 +240,7 @@ def main() -> None:
     d.reset_index().to_parquet(
         os.path.join(OUT, "parish_traits.parquet"), compression="zstd", index=False
     )
-    b = between(os.path.join(a.data, "data/parquet"))
+    b = between(os.path.join(a.data, "data/parquet"), a.presidential_2026)
     b.to_parquet(
         os.path.join(OUT, "between_elections.parquet"), compression="zstd", index=False
     )

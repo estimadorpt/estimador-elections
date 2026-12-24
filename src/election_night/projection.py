@@ -293,6 +293,12 @@ def seats(
     return out
 
 
+def with_abstention(votes: np.ndarray, roll: float) -> np.ndarray:
+    """National votes by draw, those who did not vote in the last column: (n, 11), each row the roll."""
+    v = votes.sum(1)
+    return np.column_stack([v, np.clip(roll - v.sum(1), 0, None)])
+
+
 def national_shares(votes: np.ndarray) -> np.ndarray:
     v = votes.sum(1)
     return v / v.sum(1, keepdims=True)

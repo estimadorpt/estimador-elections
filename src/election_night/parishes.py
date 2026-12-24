@@ -45,19 +45,26 @@ PAIRS = [
     (2024, 2025),
 ]
 
+UPCOMING = 9999  # the next legislative election, whenever it is
+
 # European and presidential elections held after the first legislative election of the pair
 BETWEEN = {
     2015: ["europeias_2014"],
-    2019: ["presidenciais_2016", "europeias_2019"],
+    2019: ["europeias_2019"],
     2022: ["presidenciais_2021"],
     2025: ["europeias_2024"],
+    UPCOMING: ["presidenciais_2026"],
 }
+# From a presidential election only Chega's vote is used, since its leader was the candidate. In 2021
+# he drew the map of 2022 (it explains 56% of the party's local surprises); the candidates backed by
+# Iniciativa Liberal, CDU and Bloco that year said nothing about it.
+OWN_CANDIDATE = {"presidenciais_2021": ["CH"], "presidenciais_2026": ["CH"]}
 BETWEEN_DATES = {
     "europeias_2014": "2014-05-25",
-    "presidenciais_2016": "2016-01-24",
     "europeias_2019": "2019-05-26",
     "presidenciais_2021": "2021-01-24",
     "europeias_2024": "2024-06-09",
+    "presidenciais_2026": "2026-01-18",
 }
 
 DISTRICTS = {
@@ -265,7 +272,8 @@ def traits() -> pd.DataFrame:
 
 @lru_cache(maxsize=None)
 def between(election: str) -> pd.DataFrame:
-    """Shares of a European or presidential election by parish; absent parties are missing."""
+    """Votes of a European or presidential election by parish, or by municipality (four-digit codes)
+    where that is all there is; parties that did not stand are missing."""
     d = pd.read_parquet(os.path.join(INPUTS, "between_elections.parquet"))
     d = (
         d[d.election == election]
@@ -273,7 +281,7 @@ def between(election: str) -> pd.DataFrame:
         .drop(columns="election")
         .astype(float)
     )
-    ran = [p for p in PARTIES if d[p].sum() > 0]
+    ran = [p for p in OWN_CANDIDATE.get(election, PARTIES) if d[p].sum() > 0]
     return d[ran + ["votes"]]
 
 
@@ -339,6 +347,31 @@ def transition(first: int, second: int) -> Transition:
         registered0=before.registered.values,
         votes1=after[CATEGORIES].values,
         registered1=after.registered.values,
+        traits=numbers.drop(columns=["lat", "lon"]),
+        place=numbers[["lat", "lon"]].values * np.array([111.0, 85.0]),
+        municipality=mun,
+        district=np.array([district_of(m) for m in mun], dtype="U2"),
+    )
+
+
+def upcoming() -> Transition:
+    """The last election and the next one, before any vote: `votes1` repeats the last result and
+    must not be read, the roll is the last one."""
+    last = max(ELECTIONS)
+    now = results(last)
+    numbers = traits().drop(columns=["name", "population"]).astype(float)
+    ix = now.index.intersection(numbers.index)
+    votes, roll = now.loc[ix, CATEGORIES].values, now.registered.loc[ix].values
+    mun = np.array([c[:4] for c in ix], dtype="U4")
+    numbers = numbers.loc[ix]
+    return Transition(
+        first=last,
+        second=UPCOMING,
+        codes=ix,
+        votes0=votes,
+        registered0=roll,
+        votes1=votes.copy(),
+        registered1=roll.copy(),
         traits=numbers.drop(columns=["lat", "lon"]),
         place=numbers[["lat", "lon"]].values * np.array([111.0, 85.0]),
         municipality=mun,

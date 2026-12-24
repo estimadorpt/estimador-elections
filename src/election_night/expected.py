@@ -55,26 +55,29 @@ def carried(t: Transition) -> tuple[np.ndarray, np.ndarray]:
     """(surprise of each parish at the latest in-between election, expected slope), by category.
 
     The surprise is on the square-root scale and zero for the average voter; the slope is zero where
-    the party had no candidate of its own."""
-    share0, national0 = (
-        t.votes0 / t.votes0.sum(1, keepdims=True),
-        t.votes0.sum(0) / t.votes0.sum(),
-    )
-    voters = t.votes0.sum(1) / t.votes0.sum()
+    the party had no candidate of its own. An election published by municipality gives all the
+    parishes of a municipality the same surprise."""
+    national0 = t.votes0.sum(0) / t.votes0.sum()
     local, slopes = np.zeros((len(t), K)), np.zeros(K)
     for election in BETWEEN.get(t.second, []):  # in date order: the latest one wins
         d = between(election)
         ran = [c for c in d.columns if c in PARTIES]
-        votes = d[ran].mul(d.votes, axis=0) if d[ran].max().max() <= 1 else d[ran]
-        total = d.votes
+        votes, total = d[ran], d.votes
         if t.second == 2015:
             unit = crosswalk()[1]
-            votes, total = (
-                votes.groupby(unit.reindex(votes.index)).sum(),
-                total.groupby(unit.reindex(total.index)).sum(),
-            )
-        votes = votes.reindex(t.codes).fillna(0)
-        total = total.reindex(t.codes).fillna(1).clip(lower=1)
+            votes = votes.groupby(unit.reindex(votes.index)).sum()
+            total = total.groupby(unit.reindex(total.index)).sum()
+        by_parish = votes.index.str.len().max() > 4
+        places, at = np.unique(
+            t.codes if by_parish else t.municipality, return_inverse=True
+        )
+        votes = votes.reindex(places).fillna(0)
+        total = total.reindex(places).fillna(1).clip(lower=1).values
+        before = np.column_stack(
+            [np.bincount(at, t.votes0[:, k], len(places)) for k in range(K)]
+        )
+        voters = before.sum(1) / before.sum()
+        share0 = before / before.sum(1, keepdims=True)
         for party in ran:
             k = CATEGORIES.index(party)
             national = votes[party].sum() / total.sum()
@@ -82,9 +85,7 @@ def carried(t: Transition) -> tuple[np.ndarray, np.ndarray]:
             m = RISING * national * ratio + (1 - RISING) * np.clip(
                 share0[:, k] + national - national0[k], 0, None
             )
-            s = np.sqrt(votes[party].values / total.values) - np.sqrt(
-                np.clip(m, 1e-6, None)
-            )
-            local[:, k] = s - (voters * s).sum()
+            s = np.sqrt(votes[party].values / total) - np.sqrt(np.clip(m, 1e-6, None))
+            local[:, k] = (s - (voters * s).sum())[at]
             slopes[k] = slope(t.second, election, t.first)
     return local, slopes

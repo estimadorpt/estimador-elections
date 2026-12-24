@@ -15,8 +15,10 @@ guide to the result.
 
 1. **What each parish is expected to give** (`expected.py`). The last legislative result, moved to the
    polls' national shares: a falling party loses in proportion everywhere, a rising one gains half in
-   proportion and half evenly. A European or presidential election held in between adds a slope that is
-   learned on the night.
+   proportion and half evenly. A European election held in between adds a slope that is learned on the
+   night; so does a presidential one, for Chega alone, whose leader was the candidate (André Ventura's
+   map of 2021 was already the party's map of 2022, while the candidates backed by Iniciativa Liberal,
+   CDU and Bloco said nothing about theirs).
 2. **The surprise.** For each counted parish, the square root of the share counted minus the square root
    of the share expected, for eight parties, other lists, and blank and spoilt votes; for turnout, the
    same on the logit scale. On the square-root scale the luck of who lives in a small parish is the same
@@ -62,7 +64,7 @@ constituency, close to what the Washington Post's elex-model does with its defau
 | districts together | 5.3, 4.6 | 2.3, 0.7 | 1.7, 0.7 |
 | municipalities together | 7.5, 5.7 | 2.2, 1.1 | 1.3, 0.8 |
 | north first | 12.6, 10.1 | 2.9, 1.5 | 1.7, 1.0 |
-| south first | 11.4, 2.8 | 6.1, 2.3 | 2.3, 1.3 |
+| south first | 11.4, 2.8 | 6.1, 2.3 | 2.2, 1.3 |
 | at random | 4.4, 2.3 | 1.0, 0.3 | 0.6, 0.1 |
 
 ## What to keep in mind
@@ -92,4 +94,7 @@ python -m scripts.build_election_night_inputs          # parish traits, European
 python -m src.election_night.learn                     # links.json, about 90 seconds
 python -m src.election_night.replay --orders size --seeds 3 --jobs 3 --out outputs/night_replay.parquet
 python -m src.election_night.export_web --web ../estimador-web --record outputs/night_replay.parquet
+python -m src.election_night.export_web --draws outputs/night_2025.npz   # the national votes, draw by draw
 ```
+
+Before any count the same model gives the vote in each municipality: see `docs/municipalities.md`.
