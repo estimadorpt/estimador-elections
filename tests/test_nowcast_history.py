@@ -5,11 +5,20 @@ import json
 import os
 import subprocess
 
-import numpy as np
 import pytest
 
-from src.nowcast_history import (COLUMNS, DRAWS, FOLDER, NOWCAST, add, as_csv,
-                                 entry, merge, rebuild, to_total)
+from src.nowcast_history import (
+    COLUMNS,
+    DRAWS,
+    FOLDER,
+    NOWCAST,
+    add,
+    as_csv,
+    entry,
+    merge,
+    rebuild,
+    to_total,
+)
 
 SHARES = {"PS": 0.4011, "CH": 0.3512, "AD": 0.2477}
 
@@ -95,7 +104,7 @@ def test_a_row_is_what_the_page_printed():
 
 
 def test_whole_numbers_fill_the_total():
-    assert to_total(np.array([1.5, 1.5, 1.0]), 4).tolist() == [2, 1, 1]
+    assert to_total([1.5, 1.5, 1.0], 4) == [2, 1, 1]
 
 
 def test_one_estimate_per_date_the_last_one_stays():

@@ -18,6 +18,7 @@ import argparse
 import csv
 import io
 import json
+import math
 import os
 import subprocess
 import sys
@@ -29,46 +30,77 @@ NOWCAST = f"{FOLDER}/nowcast.json"
 DRAWS = "data/build-only/elections/legislative-nowcast/seat_forecast_simulations.json"
 EMIGRATION = ("S_2024", "S_2025")
 SEATS = 230
+HOUSE_ORDER = (
+    "BE",
+    "CDU",
+    "L",
+    "PAN",
+    "PS",
+    "AD",
+    "IL",
+    "CH",
+)  # who comes first when two remainders are equal
 COLUMNS = "date last_poll polls party seats seats_low seats_high votes votes_low votes_high most_seats".split()
 
 
-def to_total(values: np.ndarray, total: int) -> np.ndarray:
+def to_total(values: list[float], total: int) -> list[int]:
     """Whole numbers that add up to `total`, by the largest remainder (the first of two equal ones)."""
-    floors = np.floor(values)
-    order = np.argsort(-(values - floors), kind="stable")
-    floors[order[: int(round(total - floors.sum()))]] += 1
-    return floors.astype(int)
+    floors = [math.floor(v) for v in values]
+    order = sorted(range(len(values)), key=lambda i: floors[i] - values[i])
+    for i in order[: total - sum(floors)]:
+        floors[i] += 1
+    return floors
+
+
+def at(ordered: np.ndarray, share: float) -> int:
+    """The value at that share of the sorted draws, the one the page takes."""
+    return int(ordered[min(len(ordered) - 1, int(len(ordered) * share))])
 
 
 def entry(nowcast: dict, draws: list[dict]) -> dict:
-    """One estimate as the page printed it."""
-    run, parties = nowcast["run"], [row["party"] for row in nowcast["national"]]
-    used = [d for d in draws if d["diaspora_scenario_applied"] in EMIGRATION]
-    seats = np.array([[d.get(p, 0) for p in parties] for d in used])
-    low, high = np.quantile(seats, [0.05, 0.95], axis=0)
-    votes = (
-        to_total(np.array([1000 * row["mean"] for row in nowcast["national"]]), 1000)
-        / 10
+    """One estimate as the page printed it. The arithmetic is the page's own, step by step, so that a share halfway
+    between two tenths falls on the same side in both."""
+    run, national = nowcast["run"], nowcast["national"]
+    parties = sorted(
+        (row["party"] for row in national),
+        key=lambda p: HOUSE_ORDER.index(p) if p in HOUSE_ORDER else 99,
     )
-    most = seats.max(axis=1)
+    seats = np.array(
+        [
+            [d.get(p, 0) for p in parties]
+            for d in draws
+            if d["diaspora_scenario_applied"] in EMIGRATION
+        ]
+    )
+    ordered, most = np.sort(seats, axis=0), seats.max(axis=1)
     alone = (seats == most[:, None]).sum(axis=1) == 1
-    whole = to_total(seats.mean(axis=0), SEATS)
+    whole = dict(
+        zip(parties, to_total((seats.sum(axis=0) / len(seats)).tolist(), SEATS))
+    )
+    votes = to_total([row["mean"] * 100 / 0.1 for row in national], 1000)
     return {
         "date": run["as_of"],
         "last_poll": run["last_poll"],
         "polls": run["polls_since_previous"],
         "run": run["id"],
         "parties": {
-            p: {
-                "seats": [int(whole[k]), int(round(low[k])), int(round(high[k]))],
+            row["party"]: {
+                "seats": [
+                    whole[row["party"]],
+                    at(ordered[:, k], 0.05),
+                    at(ordered[:, k], 0.95),
+                ],
                 "votes": [
-                    float(votes[k]),
-                    round(100 * row["lo90"], 1),
-                    round(100 * row["hi90"], 1),
+                    share / 10,
+                    *(
+                        math.floor(1000 * row[end] + 0.5) / 10
+                        for end in ("lo90", "hi90")
+                    ),
                 ],
                 "most_seats": round(float(((seats[:, k] == most) & alone).mean()), 4),
             }
-            for k, (p, row) in enumerate(zip(parties, nowcast["national"]))
+            for row, share in zip(national, votes)
+            for k in [parties.index(row["party"])]
         },
     }
 
