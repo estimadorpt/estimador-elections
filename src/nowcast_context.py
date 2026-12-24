@@ -37,10 +37,12 @@ from src.models.poll_rw_fast import Variances, national_shares
 from src.models.poll_rw_model import RWConfig, RWData, prepare_rw_data
 from src.processing.district_swing import (
     add_sqrt_noise,
+    add_surprise,
     blend_swing,
     calibrate_sqrt_noise,
     seats_from_district_shares,
 )
+from src.processing.in_between import carried, carried_before
 
 SCHEMA = 1
 ABROAD = (
@@ -99,6 +101,8 @@ class Seats:
             os.path.join(run_dir, "seat_forecast_simulations.json"), encoding="utf-8"
         ) as f:
             published = pd.DataFrame(json.load(f)).set_index("original_sample_id")
+        with open(os.path.join(run_dir, "run.json"), encoding="utf-8") as f:
+            in_between = json.load(f).get("in_between", [])
         n = published.index.nunique()
         self.national = np.load(os.path.join(run_dir, "national_draws.npy"))[:n]
 
@@ -107,7 +111,19 @@ class Seats:
         last = max(t for t in national if t < target)
         self.last_national = national[last][self.parties].values
         self.last_district = district[last][self.parties].values
-        self.noise = calibrate_sqrt_noise(district, national, target, seats.values)
+        self.surprise = carried(
+            in_between,
+            last,
+            national[last][self.parties],
+            district[last][self.parties],
+        ).to_numpy()
+        self.noise = calibrate_sqrt_noise(
+            district,
+            national,
+            target,
+            seats.values,
+            surprises=carried_before(national, district) if in_between else None,
+        )
         with contextlib.redirect_stdout(io.StringIO()):
             config = load_district_config()
         self.last = last
@@ -132,6 +148,7 @@ class Seats:
     def shares(self, national: np.ndarray) -> np.ndarray:
         """(S, circles, parties) shares in the 20 circles of the mainland, the Azores and Madeira."""
         shares = blend_swing(national, self.last_national, self.last_district)
+        shares = add_surprise(shares, self.surprise)
         return add_sqrt_noise(shares, self.noise, np.random.default_rng(0))
 
     def _home(

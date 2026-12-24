@@ -171,6 +171,7 @@ def run(
     from src.evaluation.backtest import PARTIES, _sample, make_dataset
     from src.models.poll_rw_model import RWConfig, build_rw_model, national_share_draws, prepare_rw_data
     from src.processing.district_swing import district_posterior_from_national
+    from src.processing.in_between import held
     from src.processing.polling_error import add_polling_error
     from src.processing.seat_prediction import simulate_seat_allocation
 
@@ -221,7 +222,11 @@ def run(
         dims=("chain", "draw", "parties_complete"),
         coords={"chain": np.arange(chains), "draw": np.arange(draws), "parties_complete": PARTIES},
     )
-    districts = district_posterior_from_national(national, target_ts if target != "last_poll" else election)
+    # the European and presidential elections whose map of each party the districts carry in part
+    in_between = held(pd.Timestamp(max(ds.historical_election_dates)), min(as_of_ts, target_ts))
+    districts = district_posterior_from_national(
+        national, target_ts if target != "last_poll" else election, in_between=in_between
+    )
     mode = "last_poll" if target == "last_poll" else "election_day"
     _, seat_summary = simulate_seat_allocation(
         district_vote_share_posterior=districts,
@@ -244,6 +249,7 @@ def run(
         "n_polls": int(len(polls)),
         "n_polls_since_last_election": int((pd.to_datetime(polls["date"]) > pd.Timestamp(max(ds.historical_election_dates))).sum()),
         "districts": "blend swing (50/50 proportional/uniform) from the last election, calibrated noise",
+        "in_between": in_between,
         "draws": draws,
         "tune": tune,
         "chains": chains,

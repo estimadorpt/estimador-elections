@@ -66,6 +66,15 @@ def blend_swing(
     return w * prop + (1 - w) * unif
 
 
+def add_surprise(shares: np.ndarray, surprise: np.ndarray) -> np.ndarray:
+    """Move shares (S, D, P) by a surprise (D, P) on the square-root scale (`src/processing/in_between.py`)
+    and make them add up to one. A party without a share in a district stays without one."""
+    shares = np.asarray(shares, float)
+    x = np.clip(np.sqrt(np.clip(shares, 0.0, None)) + surprise, 0.0, None) ** 2
+    x = np.where(shares <= EPS, 0.0, x)
+    return x / np.clip(x.sum(-1, keepdims=True), EPS, None)
+
+
 def add_district_noise(
     shares: np.ndarray,
     party_sd: np.ndarray,
@@ -105,13 +114,15 @@ def calibrate_sqrt_noise(
     district_weights: Sequence[float],
     grid: Sequence[float] = SQRT_NOISE_GRID,
     weight_proportional: float = 0.5,
+    surprises: Optional[Dict[pd.Timestamp, np.ndarray]] = None,
 ) -> float:
     """c for `add_sqrt_noise`, from elections before `before` only.
 
     Each election after the first known one is predicted from the previous with its own true
     national shares; c minimises the mean district-share CRPS (districts weighted by
     `district_weights`, parties that ran nationally), with the noise taken as normal with sd
-    c * sqrt(mu). Without an earlier pair, SQRT_NOISE_DEFAULT.
+    c * sqrt(mu). Without an earlier pair, SQRT_NOISE_DEFAULT. `surprises`: what an election held in
+    between adds to each prediction (`add_surprise`), by the date of the election predicted.
     """
     dates = sorted(d for d in district_shares if d < before)
     if len(dates) < 2:
@@ -125,7 +136,10 @@ def calibrate_sqrt_noise(
             national_shares[prev].values,
             district_shares[prev].values,
             weight_proportional,
-        )[0]
+        )
+        if surprises and cur in surprises:
+            mu = add_surprise(mu, surprises[cur])
+        mu = mu[0]
         ran = national_shares[cur].values > 0
         cells.append((mu[:, ran], district_shares[cur].values[:, ran]))
     score = [
@@ -203,17 +217,21 @@ def district_posterior_from_national(
     noise: bool = True,
     weight_proportional: float = 0.5,
     seed: int = 0,
+    in_between: Sequence[str] = (),
 ):
     """District shares (chain, draw, districts, parties_complete) by blend swing, for `predict`.
 
     national: xarray DataArray (chain, draw, parties_complete) of national shares at the date
     being forecast (polling error, if any, already added). Districts swing from the last
     election before `target_date`; with `noise`, each district-party share gets the share-scale
-    noise of `add_sqrt_noise`, its c calibrated on every earlier election.
+    noise of `add_sqrt_noise`, its c calibrated on every earlier election. `in_between`: the
+    European and presidential elections held since the last legislative one (`in_between.held`),
+    whose own map of each party is carried over in part.
     """
     import xarray as xr
 
     from src.evaluation.backtest import PARTIES, load_truth
+    from src.processing.in_between import carried, carried_before
 
     district, national_hist, seats = load_truth()
     target = pd.Timestamp(target_date)
@@ -227,8 +245,19 @@ def district_posterior_from_national(
     flat = nat.reshape(-1, n_party)
     last_d = district[last][parties]
     shares = blend_swing(flat, national_hist[last][parties].values, last_d.values, weight_proportional)
+    surprises = None
+    if len(in_between):
+        shares = add_surprise(shares, carried(in_between, last, national_hist[last][parties], last_d).values)
+        surprises = carried_before(national_hist, district)
     if noise:
-        c = calibrate_sqrt_noise(district, national_hist, target, seats.values, weight_proportional=weight_proportional)
+        c = calibrate_sqrt_noise(
+            district,
+            national_hist,
+            target,
+            seats.values,
+            weight_proportional=weight_proportional,
+            surprises=surprises,
+        )
         shares = add_sqrt_noise(shares, c, np.random.default_rng(seed))
     return xr.DataArray(
         shares.reshape(n_chain, n_draw, len(last_d.index), n_party),

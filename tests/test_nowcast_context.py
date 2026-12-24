@@ -30,6 +30,7 @@ from src.processing.district_swing import (
 )
 
 RESULT = "2025-05-18"
+IN_BETWEEN = ["presidenciais_2026"]  # carried by the districts of the run below
 SOME = ["PS", "CH", "AD"]
 KNOWN = Variances(step=np.full(3, 0.03), house=np.full(3, 0.1), concentration=500.0)
 
@@ -110,6 +111,7 @@ def run_dir(tmp_path_factory):
             coords={"chain": [0], "draw": np.arange(40), "parties_complete": PARTIES},
         ),
         PLACEHOLDER_ELECTION,
+        in_between=IN_BETWEEN,
     )
     from src.data.loaders import load_district_config
 
@@ -132,6 +134,7 @@ def run_dir(tmp_path_factory):
         for name, extra in abroad.items()
     ]
     (folder / "seat_forecast_simulations.json").write_text(json.dumps(rows))
+    (folder / "run.json").write_text(json.dumps({"in_between": IN_BETWEEN}))
     return folder
 
 
@@ -154,6 +157,16 @@ def test_seats_refuse_a_run_they_cannot_reproduce(run_dir, tmp_path):
     for row in rows[::7]:
         row["PS"], row["CH"] = row["PS"] + 1, row["CH"] - 1
     (tmp_path / "seat_forecast_simulations.json").write_text(json.dumps(rows))
+    (tmp_path / "run.json").write_text((run_dir / "run.json").read_text())
+    with pytest.raises(ContextError):
+        Seats(str(tmp_path))
+
+
+def test_seats_follow_the_rule_the_run_was_made_with(run_dir, tmp_path):
+    # a run from before the districts carried the elections held in between says nothing of them
+    for name in ("national_draws.npy", "seat_forecast_simulations.json"):
+        (tmp_path / name).write_bytes((run_dir / name).read_bytes())
+    (tmp_path / "run.json").write_text("{}")
     with pytest.raises(ContextError):
         Seats(str(tmp_path))
 
