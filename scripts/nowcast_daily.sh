@@ -19,6 +19,9 @@
 # Paths (override with the environment):
 #   ELECTIONS  this checkout, pinned to a reviewed commit (never Bernardo's ~/code/estimador-elections)
 #   FEED       estimador-data's poll feed CSV (written hourly by pt.estimador.poll-feed)
+#   TRANSFERS  the folder with the surveys' tables of today's vote by the last one (tables.csv, and
+#              history.json and places_*.json if there are any; estimador-data, private). Unset, the page "Quem mudou"
+#              is left as it is: setting it is what publishes the page (docs/vote_transfers.md)
 #   WEB        a detached worktree of estimador-web used only by this job; it is reset to origin/main
 #              on every run, so never edit it by hand
 set -uo pipefail
@@ -27,6 +30,7 @@ ELECTIONS=${ELECTIONS:-$HOME/code/estimador-elections-live}
 FEED=${FEED:-$HOME/code/estimador-data/data/polls/feed/legislative_polls.csv}
 WEB=${WEB:-$HOME/code/estimador-web-nowcast-publish}
 PIXI=${PIXI:-$HOME/.pixi/bin/pixi}
+TRANSFERS=${TRANSFERS:-}
 NTFY_TOPIC=${NTFY_TOPIC:-bc-estimador}
 FEED_MAX_AGE_HOURS=${FEED_MAX_AGE_HOURS:-26}
 PREVIOUS_ELECTION=2025-05-18
@@ -86,6 +90,27 @@ print(hashlib.sha256(repr(rows).encode()).hexdigest()[:16], len(rows))
 PY
 }
 
+# Where the last election's voters are now, on the estimate just exported. It never stops the
+# estimate itself: if it is refused, the page keeps its last table, which carries its own date.
+transfers() {
+  [ -n "$TRANSFERS" ] || return 0
+  local dir="public/data/elections/legislative-nowcast" extra=() places file
+  [ -s "$TRANSFERS/history.json" ] && extra=(--history "$TRANSFERS/history.json")
+  places=$(ls "$TRANSFERS"/places_*.json 2>/dev/null | tail -1)
+  [ -n "$places" ] && cp "$places" "$WEB/$dir/vote_transfers_places.json"
+  if "$PIXI" run python -m src.vote_transfers.nowcast --web "$WEB" --tables "$TRANSFERS/tables.csv" ${extra[@]+"${extra[@]}"} >> "$LOG" 2>&1 \
+    && (cd "$WEB" && node scripts/validate-data.mjs >> "$LOG" 2>&1); then
+    log "vote transfers written"
+  else
+    log "vote transfers refused (see above); the page keeps its last table"
+    # Only these two files go back: the estimate just exported sits in the same folder, not yet staged.
+    for file in vote_transfers.json vote_transfers_places.json; do
+      git -C "$WEB" checkout -q -- "$dir/$file" 2>/dev/null || rm -f "$WEB/$dir/$file"
+    done
+    ntfy "estimador vote transfers: not updated" "The estimate is published; the page Quem mudou keeps its last table."
+  fi
+}
+
 publish() {
   # Export run folder $1 into the publish worktree, validate, commit and push.
   local run="$1"
@@ -95,6 +120,7 @@ publish() {
   git -C "$WEB" checkout -q --detach origin/main && git -C "$WEB" reset -q --hard origin/main || fail "could not reset $WEB to origin/main"
   "$PIXI" run python -m src.export_nowcast_web "$run" --web "$WEB" >> "$LOG" 2>&1 || fail "export refused $run (see $LOG)"
   (cd "$WEB" && node scripts/validate-data.mjs >> "$LOG" 2>&1) || fail "validate-data refused the export of $run (see $LOG)"
+  transfers
   git -C "$WEB" add public/data/elections/legislative-nowcast data/build-only/elections/legislative-nowcast
   if git -C "$WEB" diff --cached --quiet; then log "export of $run matches main: nothing to push"; return 0; fi
   as_of=$(/usr/bin/python3 -I -c "import json,sys;print(json.load(open(sys.argv[1]))['as_of'])" "$run/run.json")

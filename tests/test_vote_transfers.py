@@ -1,0 +1,174 @@
+"""The vote-transfer tables: totals exact, truths recovered, and wrong inputs refused.
+
+Every figure here is invented. The surveys' tables come from unpublished breakdowns and never enter
+this repository."""
+
+import json
+
+import numpy as np
+import pytest
+
+from src.vote_transfers import ABSTAINED, CATEGORIES, OTHER, PARTIES
+from src.vote_transfers import nowcast as nc
+from src.vote_transfers.model import Survey, TransferModel, recall
+from src.vote_transfers.night import fit_totals, night_draws
+from src.vote_transfers.results import national_result, parish_pair, parish_results
+from src.vote_transfers.tables import COLUMNS, read_tables
+
+K = len(CATEGORIES)
+ROWS = np.array([0.24, 0.22, 0.12, 0.05, 0.03, 0.03, 0.03, 0.02, 0.05, 0.21])
+COLS = np.array([0.22, 0.17, 0.17, 0.04, 0.03, 0.02, 0.02, 0.01, 0.05, 0.27])
+
+
+def _truth(seed=0):
+    rng = np.random.default_rng(seed)
+    return fit_totals(np.exp(np.eye(K) * 3 + rng.normal(0, 0.5, (K, K))), ROWS / ROWS.sum(), COLS / COLS.sum())
+
+
+def _surveys(table, forget, n=40000, houses=("A", "B", "C")):
+    rng = np.random.default_rng(1)
+    seen = np.array(recall(table, forget, K - 1))
+    counts = lambda: rng.multinomial(n, (seen / seen.sum()).ravel()).reshape(K, K).astype(float)
+    return [Survey(h, h, counts(), np.eye(K), np.eye(K)) for h in houses]
+
+
+def _misplaced(a, b):
+    return 50 * np.abs(a - b).sum()
+
+
+def test_forgetting_hides_switches_between_parties_only():
+    table = _truth()
+    seen = np.array(recall(table, 0.4, K - 1))
+    np.testing.assert_allclose(seen.sum(0), table.sum(0), atol=1e-9)  # today's vote is not misremembered
+    np.testing.assert_allclose(seen[:, K - 1], table[:, K - 1], atol=1e-9)
+    np.testing.assert_allclose(seen[K - 1], table[K - 1], atol=1e-9)
+    assert seen[0, 1] == pytest.approx(0.6 * table[0, 1])
+
+
+def test_the_fit_keeps_both_totals_and_finds_the_table():
+    table = _truth()
+    model = TransferModel(_surveys(table, 0.30), ROWS, COLS, K - 1).fit()
+    np.testing.assert_allclose(model.table.sum(1), ROWS / ROWS.sum(), atol=1e-6)
+    np.testing.assert_allclose(model.table.sum(0), COLS / COLS.sum(), atol=1e-6)
+    assert _misplaced(model.table, table) < 3.5
+    without = TransferModel(_surveys(table, 0.30), ROWS, COLS, K - 1, memory=False).fit()
+    assert _misplaced(without.table, table) > _misplaced(model.table, table)
+
+
+def test_without_forgetting_the_plain_reading_is_right():
+    table = _truth()
+    model = TransferModel(_surveys(table, 0.0), ROWS, COLS, K - 1, memory=False).fit()
+    assert _misplaced(model.table, table) < 1.5
+    draws = model.draws(200)
+    np.testing.assert_allclose(draws.sum(2), np.repeat((ROWS / ROWS.sum())[None], 200, 0), atol=1e-5)
+
+
+def test_links_fitted_to_new_totals():
+    table = _truth()
+    np.testing.assert_allclose(fit_totals(table, table.sum(1), table.sum(0)), table, atol=1e-9)
+    rows = np.array([table.sum(1), table.sum(1)[::-1]]) * 1000
+    cols = np.array([table.sum(0), table.sum(0)[::-1]]) * 1000
+    out = fit_totals(table, rows, cols)
+    np.testing.assert_allclose(out.sum(2), rows, rtol=1e-5)
+    np.testing.assert_allclose(out.sum(1), cols, rtol=1e-5)
+    with pytest.raises(ValueError, match="same people"):
+        fit_totals(table, rows, 2 * cols)
+
+
+def test_the_night_holds_the_projection_of_each_draw():
+    votes = np.random.default_rng(0).dirichlet(COLS * 400, 50)
+    out = night_draws(_truth(), ROWS, votes)
+    np.testing.assert_allclose(out.sum(1), votes, atol=1e-6)
+    share = out[:, 0, 0] / out[:, 0].sum(1)
+    assert share.std() > 0.02  # the links' own doubt is in the draws
+
+
+def test_official_results_add_up():
+    for year in (2022, 2024, 2025):
+        assert (parish_results(year).to_numpy() >= 0).all()
+        assert sum(national_result(year).values()) == pytest.approx(1)
+    codes, a, b = parish_pair(2024, 2025)
+    assert len(codes) > 2800
+    np.testing.assert_allclose(a.sum(1), b.sum(1))
+
+
+def _csv(tmp_path, rows):
+    path = tmp_path / "tables.csv"
+    path.write_text("\n".join([",".join(COLUMNS)] + [",".join(map(str, r)) for r in rows]) + "\n", encoding="utf-8")
+    return str(path)
+
+
+def _table(name, house="A", day="2026-06-01", keep=80.0):
+    rows = []
+    for g in PARTIES:
+        other = "PS" if g != "PS" else "AD"
+        rows += [
+            (name, house, day, 800, g, "", g, keep),
+            (name, house, day, 800, g, "", other, 90 - keep),
+            (name, house, day, 800, g, "", "UND", 10),
+        ]
+    return rows
+
+
+def test_tables_are_read_and_refused(tmp_path):
+    previous = national_result(2025)
+    (table,) = read_tables(_csv(tmp_path, _table("t1")), previous)
+    assert table.survey.counts.shape == (len(PARTIES), K - 1)
+    ad = table.survey.counts[0]
+    assert ad[0] / ad.sum() == pytest.approx(80 / 90)
+    assert table.survey.counts.sum() == pytest.approx(800 / 1.5 * 0.9)
+    for bad, reason in (
+        ([("t", "A", "2026-06-01", 800, "XX", "", "AD", 100)], "unknown names XX"),
+        ([("t", "A", "2026-06-01", 800, "AD", "", "AD", 70)], "add up to 100"),
+        ([("t", "A", "June", 800, "AD", "", "AD", 100)], "isoformat"),
+        ([], "no tables"),
+    ):
+        with pytest.raises(ValueError, match=reason):
+            read_tables(_csv(tmp_path, bad), previous)
+
+
+def _nowcast():
+    shares = dict(zip(PARTIES, (0.28, 0.27, 0.26, 0.07, 0.05, 0.03, 0.025, 0.015)))
+    before = {p: v for p, v in national_result(2025).items() if p in PARTIES}
+    before = {p: v / sum(before.values()) for p, v in before.items()}
+    trend = {"dates": ["2025-05-18", "2026-12-01"], "parties": {p: {"mean": [before[p], shares[p]]} for p in PARTIES}}
+    run = {"id": "TEST", "as_of": "2026-12-02", "last_poll": "2026-12-01"}
+    nowcast = {
+        "run": run,
+        "previous": {"date": "2025-05-18"},
+        "trend": trend,
+        "national": [{"party": p, "mean": v} for p, v in shares.items()],
+    }
+    draws = np.random.default_rng(0).dirichlet(np.array(list(shares.values())) * 1500, 400)
+    return nowcast, [{"original_sample_id": i, "vote": dict(zip(PARTIES, map(float, d)))} for i, d in enumerate(draws)]
+
+
+def test_what_the_website_reads(tmp_path):
+    nowcast, seats = _nowcast()
+    rows = _table("t1") + _table("t2", "B", "2026-08-01", 75) + _table("t3", "A", "2026-11-01", 70)
+    tables = read_tables(_csv(tmp_path, rows), national_result(2025))
+    out = nc.build(nowcast, seats, tables)
+    json.dumps(out)
+    assert out["kind"] == "vote-transfers" and out["run"]["previous"] == "2025-05-18"
+    assert set(out["to"]) == set(CATEGORIES) and set(out["from"]) == set(CATEGORIES[:-1])
+    for group in out["to"].values():
+        assert sum(v[0] for v in group.values()) == pytest.approx(100, abs=0.5)
+        assert all(lo <= hi and 0 <= mid <= 100 for mid, lo, hi in group.values())
+    assert all(r["points"][0] >= nc.NET_FLOOR for r in out["net"])
+    assert {r["from"] for r in out["net"]} <= set(PARTIES) | {ABSTAINED}
+    assert OTHER not in out["parties"] and set(out["run"]["forget"]) == {"A", "B"}
+
+
+def test_refuses_what_must_not_be_published(tmp_path):
+    nowcast, seats = _nowcast()
+    tables = read_tables(_csv(tmp_path, _table("t1")), national_result(2025))
+    with pytest.raises(nc.TransfersRefused, match="at least 3"):
+        nc.build(nowcast, seats, tables)
+    with pytest.raises(nc.TransfersRefused, match="no national vote"):
+        nc.national_draws([{"original_sample_id": 0}])
+    good = np.zeros((5, K, K))
+    good[:, :9, :9] = 1 / 81
+    with pytest.raises(nc.TransfersRefused, match="points away"):
+        nc.check(good, nowcast)
+    with pytest.raises(nc.TransfersRefused, match="add up to one"):
+        nc.check(2 * good, nowcast)

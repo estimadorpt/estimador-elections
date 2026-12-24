@@ -1,0 +1,131 @@
+"""The tables between two past elections, for the country and for each mainland município.
+
+    pixi run python -m src.vote_transfers.pairs --surveys <folder> --out <folder>
+
+`--surveys` holds surveys_<first>_<second>.json, the surveys of each pair as `Survey` fields. Like
+tables.csv they come from unpublished breakdowns, and from the Estudo Eleitoral Português, so they and
+what this writes live in estimador-data (private):
+
+    links_<first>_<second>.json   the table, for night.py
+    history.json                  each pair beside today's, for nowcast.py --history
+    places_<first>_<second>.json  net exchanges in each município
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+from typing import Dict, List, Tuple
+
+import numpy as np
+
+from . import ABSTAINED, CATEGORIES, PARTIES
+from .model import Survey, TransferModel
+from .night import CHANGE_BETWEEN_PLACES, fit_totals
+from .results import parish_pair, parish_results
+
+DRAWS, SEED = 1500, 5
+PLACE_DRAWS = 200
+SHOWN = ("AD", "PS", "CH", ABSTAINED)
+
+
+def read_surveys(path: str) -> List[Survey]:
+    with open(path, encoding="utf-8") as f:
+        rows = json.load(f)
+    return [
+        Survey(r["name"], r["house"], *(np.array(r[k], float) for k in ("counts", "groups", "answers")), r["by"])
+        for r in rows
+    ]
+
+
+def fit_pair(surveys: List[Survey], first: int, second: int) -> Tuple[TransferModel, np.ndarray, float]:
+    """The model, its draws (shares of the roll) and the roll, on the mainland's official totals."""
+    rows, cols = parish_results(first, True).sum().to_numpy(), parish_results(second, True).sum().to_numpy()
+    model = TransferModel(surveys, rows, cols, len(CATEGORIES) - 1).fit()
+    return model, model.draws(DRAWS, seed=SEED), float(rows.sum())
+
+
+def again(tables: np.ndarray) -> Dict[str, Dict[str, list]]:
+    """Of 100 of a party's voters who voted again: means and 90% ranges."""
+    voted = tables[:, :-1, :-1]
+    share = 100 * voted / voted.sum(2, keepdims=True)
+    q = np.stack([share.mean(0), *np.percentile(share, [5, 95], axis=0)]).round(1)
+    names = CATEGORIES[:-1]
+    return {a: {b: q[:, i, j].tolist() for j, b in enumerate(names)} for i, a in enumerate(names)}
+
+
+def net(tables: np.ndarray, scale: float = 1.0) -> List[dict]:
+    """Votes that changed hands between the shown groups, net, loser first."""
+    at = {p: CATEGORIES.index(p) for p in SHOWN}
+    out = []
+    for i, a in enumerate(SHOWN):
+        for b in SHOWN[i + 1 :]:
+            flow = scale * (tables[:, at[a], at[b]] - tables[:, at[b], at[a]])
+            loser, winner = (a, b) if flow.mean() >= 0 else (b, a)
+            flow = flow if loser == a else -flow
+            votes = (flow.mean(), *np.percentile(flow, [5, 95]))
+            out.append({"from": loser, "to": winner, "votes": [int(round(v)) for v in votes]})
+    return sorted(out, key=lambda r: -r["votes"][0])
+
+
+def by_municipio(table: np.ndarray, draws: np.ndarray, first: int, second: int) -> Dict[str, list]:
+    """The national links fitted to every parish's totals and added up by município. The margins
+    carry the doubt in the links and how far one place may differ from the country."""
+    codes, a, b = parish_pair(first, second)
+    towns, where = np.unique([c[:4] for c in codes], return_inverse=True)
+    rng = np.random.default_rng(SEED)
+    pick = rng.integers(0, len(draws), PLACE_DRAWS)
+    k = len(CATEGORIES)
+    out = np.empty((PLACE_DRAWS, len(towns), k, k))
+    for d, i in enumerate(pick):
+        local = np.exp(rng.normal(0, CHANGE_BETWEEN_PLACES, (len(towns), k, k)))[where]
+        tables = fit_totals(draws[i][None] * local, a, b, steps=30)
+        out[d] = 0
+        np.add.at(out[d], where, tables)
+    return {str(t): net(out[:, i]) for i, t in enumerate(towns)}
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--surveys", required=True)
+    ap.add_argument("--out", required=True)
+    args = ap.parse_args(argv)
+    os.makedirs(args.out, exist_ok=True)
+
+    def save(name, value):
+        with open(os.path.join(args.out, name), "w", encoding="utf-8") as f:
+            json.dump(value, f, ensure_ascii=False, separators=(",", ":"))
+            f.write("\n")
+        print("wrote", os.path.join(args.out, name))
+
+    found = sorted(re.findall(r"^surveys_(\d{4})_(\d{4})\.json$", "\n".join(os.listdir(args.surveys)), re.M))
+    if not found:
+        print("TRANSFERS REFUSED: no surveys_<first>_<second>.json", file=sys.stderr)
+        return 2
+    history = []
+    for first, second in ((int(a), int(b)) for a, b in found):
+        model, draws, roll = fit_pair(
+            read_surveys(os.path.join(args.surveys, f"surveys_{first}_{second}.json")), first, second
+        )
+        save(
+            f"links_{first}_{second}.json",
+            {"pair": [first, second], "categories": CATEGORIES, "table": model.table.tolist()},
+        )
+        history.append(
+            {"from": first, "to": second, "again": {p: again(draws)[p] for p in PARTIES}, "net": net(draws, roll)}
+        )
+        latest = (model.table, draws, first, second)
+    save("history.json", history)
+    first, second = latest[2:]
+    save(
+        f"places_{first}_{second}.json",
+        {"schema": 1, "kind": "vote-transfers-places", "from": first, "to": second, "places": by_municipio(*latest)},
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
