@@ -8,7 +8,7 @@ import json
 import numpy as np
 import pytest
 
-from src.vote_transfers import ABSTAINED, CATEGORIES, OTHER, PARTIES
+from src.vote_transfers import CATEGORIES, OTHER, PARTIES
 from src.vote_transfers import nowcast as nc
 from src.vote_transfers.model import Survey, TransferModel, recall
 from src.vote_transfers.night import fit_totals
@@ -64,6 +64,11 @@ def test_without_forgetting_the_plain_reading_is_right():
     assert _misplaced(model.table, table) < 1.5
     draws = model.draws(200)
     np.testing.assert_allclose(draws.sum(2), np.repeat((ROWS / ROWS.sum())[None], 200, 0), atol=1e-5)
+
+
+def test_a_survey_says_which_way_its_shares_add():
+    with pytest.raises(ValueError, match="not row or col"):
+        Survey("t", "A", np.ones((2, 2)), np.eye(2), np.eye(2), "column")
 
 
 def test_links_fitted_to_new_totals():
@@ -136,33 +141,36 @@ def _csv(tmp_path, rows):
     return str(path)
 
 
-def _table(name, house="A", day="2026-06-01", keep=80.0):
+def _table(name, house="A", start="2026-05-28", end="2026-06-01", keep=80.0, size=150):
     rows = []
     for g in PARTIES:
         other = "PS" if g != "PS" else "AD"
         rows += [
-            (name, house, day, 800, g, "", g, keep),
-            (name, house, day, 800, g, "", other, 90 - keep),
-            (name, house, day, 800, g, "", "UND", 10),
+            (name, house, start, end, g, size, g, keep),
+            (name, house, start, end, g, size, other, 90 - keep),
+            (name, house, start, end, g, size, "UND", 10),
         ]
     return rows
 
 
 def test_tables_are_read_and_refused(tmp_path):
-    previous = national_result(2025)
-    (table,) = read_tables(_csv(tmp_path, _table("t1")), previous)
+    (table,) = read_tables(_csv(tmp_path, _table("t1")))
+    assert table.middle == "2026-05-30" and table.people["AD"] == 150
     assert table.survey.counts.shape == (len(PARTIES), K - 1)
     ad = table.survey.counts[0]
     assert ad[0] / ad.sum() == pytest.approx(80 / 90)
-    assert table.survey.counts.sum() == pytest.approx(800 / 1.5 * 0.9)
+    assert table.survey.counts.sum() == pytest.approx(8 * 150 / 1.5 * 0.9)
     for bad, reason in (
-        ([("t", "A", "2026-06-01", 800, "XX", "", "AD", 100)], "unknown names XX"),
-        ([("t", "A", "2026-06-01", 800, "AD", "", "AD", 70)], "add up to 100"),
-        ([("t", "A", "June", 800, "AD", "", "AD", 100)], "isoformat"),
+        ([("t", "A", "2026-05-28", "2026-06-01", "XX", 90, "AD", 100)], "unknown names XX"),
+        ([("t", "A", "2026-05-28", "2026-06-01", "AD", 90, "AD", 70)], "add up to 100"),
+        ([("t", "A", "May", "June", "AD", 90, "AD", 100)], "isoformat"),
+        ([("t", "A", "2026-06-01", "2026-05-28", "AD", 90, "AD", 100)], "ends before it starts"),
+        ([("t", "A", "2026-05-28", "2026-06-01", "AD", "", "AD", 100)], "no size for AD"),
+        ([("t", "A", "2026-05-28", "2026-06-01", "AD", 90, "AD", 50)] * 2, "there twice"),
         ([], "no tables"),
     ):
         with pytest.raises(ValueError, match=reason):
-            read_tables(_csv(tmp_path, bad), previous)
+            read_tables(_csv(tmp_path, bad))
 
 
 def _nowcast():
@@ -183,23 +191,31 @@ def _nowcast():
 
 def test_what_the_website_reads(tmp_path):
     nowcast, seats = _nowcast()
-    rows = _table("t1") + _table("t2", "B", "2026-08-01", 75) + _table("t3", "A", "2026-11-01", 70)
-    tables = read_tables(_csv(tmp_path, rows), national_result(2025))
+    rows = (
+        _table("t1")
+        + _table("t2", "B", "2026-07-28", "2026-08-01", 75)
+        + _table("t3", "A", "2026-10-28", "2026-11-01", 70)
+    )
+    rows = [r[:5] + (30,) + r[6:] if r[4] == "PAN" else r for r in rows]  # 90 people in the three polls
+    tables = read_tables(_csv(tmp_path, rows))
     out = nc.build(nowcast, seats, tables)
     json.dumps(out)
     assert out["kind"] == "vote-transfers" and out["run"]["previous"] == "2025-05-18"
-    assert set(out["to"]) == set(CATEGORIES) and set(out["from"]) == set(CATEGORIES[:-1])
+    asked = set(PARTIES) - {"PAN"}  # nobody was asked who had not voted, and too few who had voted PAN
+    assert set(out["to"]) == set(out["people"]) == set(out["if_nobody_forgot"]) == asked
+    assert set(out["from"]) == set(CATEGORIES[:-1])
+    assert out["surveys"][0] == {"house": "A", "fieldwork_start": "2026-05-28", "fieldwork_end": "2026-06-01"}
     for group in out["to"].values():
         assert sum(v[0] for v in group.values()) == pytest.approx(100, abs=0.5)
         assert all(lo <= hi and 0 <= mid <= 100 for mid, lo, hi in group.values())
     assert all(r["points"][0] >= nc.NET_FLOOR for r in out["net"])
-    assert {r["from"] for r in out["net"]} <= set(PARTIES) | {ABSTAINED}
-    assert OTHER not in out["parties"] and set(out["run"]["forget"]) == {"A", "B"}
+    assert {r["from"] for r in out["net"]} <= set(PARTIES)
+    assert OTHER not in out["parties"] and "forget" not in out["run"]  # not a figure to publish about a house
 
 
 def test_refuses_what_must_not_be_published(tmp_path):
     nowcast, seats = _nowcast()
-    tables = read_tables(_csv(tmp_path, _table("t1")), national_result(2025))
+    tables = read_tables(_csv(tmp_path, _table("t1")))
     with pytest.raises(nc.TransfersRefused, match="at least 3"):
         nc.build(nowcast, seats, tables)
     with pytest.raises(nc.TransfersRefused, match="no national vote"):

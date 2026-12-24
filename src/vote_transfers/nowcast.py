@@ -29,14 +29,15 @@ from .results import national_result
 from .tables import Table, read_tables
 
 NOWCAST_DIR = os.path.join("elections", "legislative-nowcast")
-SCHEMA = 1
+SCHEMA = 2
 PREVIOUS_YEAR = 2025
 DRAWS, SEED = 1500, 7
 # People who did not vote last time, among those who would vote today. Only a prior: no poll fixes it.
 NEW_VOTERS, NEW_VOTERS_SD, NEW_VOTERS_RANGE = 0.14, 0.30, (0.04, 0.35)
-TURNOUT_SD = 0.06  # how differently each party's earlier voters would turn out
+TURNOUT_SD = 0.10  # how differently each party's earlier voters would turn out or stay undecided
 NOBODY = 1e-6  # today's column of non-voters: the table is of voters
 MIN_SURVEYS = 3
+MIN_PEOPLE = 100  # in all the polls together; the choices of a smaller group are not published
 NET_FLOOR = 0.2  # points; smaller exchanges are not listed
 
 
@@ -72,7 +73,7 @@ def national_draws(seats: List[dict]) -> np.ndarray:
 
 def earlier_margins(previous: np.ndarray, rng: np.random.Generator, n: int) -> np.ndarray:
     """Last time's vote of the people who would vote today, drawn `n` times."""
-    new = np.clip(NEW_VOTERS * np.exp(rng.normal(0, NEW_VOTERS_SD, n)), *NEW_VOTERS_RANGE)
+    new = np.clip(NEW_VOTERS * np.exp(rng.normal(-(NEW_VOTERS_SD**2) / 2, NEW_VOTERS_SD, n)), *NEW_VOTERS_RANGE)
     voted = previous * np.exp(rng.normal(0, TURNOUT_SD, (n, len(previous))))
     return np.c_[voted / voted.sum(1, keepdims=True) * (1 - new)[:, None], new]
 
@@ -95,11 +96,6 @@ def summarise(tables: np.ndarray) -> dict:
             points = _spread(flow if loser == a else -flow, 2)
             if points[0] >= NET_FLOOR:
                 net.append({"from": loser, "to": winner, "points": points})
-    for j, b in enumerate(voters):
-        if b in PARTIES:
-            points = _spread(t[:, len(voters), j], 2)
-            net.append({"from": ABSTAINED, "to": b, "points": points})
-    net = [r for r in net if r["points"][0] >= NET_FLOOR]
     net.sort(key=lambda r: -r["points"][0])
     return {
         "to": {a: {b: _spread(to[:, i, j]) for j, b in enumerate(voters)} for i, a in enumerate(CATEGORIES)},
@@ -118,7 +114,7 @@ def estimate(nowcast: dict, seats: List[dict], tables: List[Table], memory: bool
     other = result[OTHER]
     mean = {r["party"]: r["mean"] for r in nowcast["national"]}
     today = columns_of(np.array([mean[p] for p in PARTIES]), other)
-    seen = np.array([columns_of(shares_on(nowcast["trend"], t.fieldwork_end), other) for t in tables])
+    seen = np.array([columns_of(shares_on(nowcast["trend"], t.middle), other) for t in tables])
     rows = np.append(before * (1 - NEW_VOTERS), NEW_VOTERS)
     model = TransferModel([t.survey for t in tables], rows, today, len(CATEGORIES) - 1, memory, seen).fit()
     votes = national_draws(seats)
@@ -150,7 +146,13 @@ def build(nowcast: dict, seats: List[dict], tables: List[Table], history: Option
     """What the website reads."""
     model, drawn = estimate(nowcast, seats, tables)
     check(drawn, nowcast)
+    # For the log only: the polls barely move these from the prior, so they say little about a house.
+    print(f"switchers who forget: {model.forget}")
     _, plain = estimate(nowcast, seats, tables, memory=False)
+    check(plain, nowcast)
+    moves, nobody_forgot = summarise(drawn), summarise(plain)["to"]
+    people = {c: sum(t.people.get(c, 0) for t in tables) for c in CATEGORIES}
+    asked = [c for c in CATEGORIES if people[c] >= MIN_PEOPLE]
     run = nowcast["run"]
     out = {
         "schema": SCHEMA,
@@ -162,17 +164,23 @@ def build(nowcast: dict, seats: List[dict], tables: List[Table], history: Option
             "previous": nowcast["previous"]["date"],
             "code": _head(),
             "draws": len(drawn),
-            "forget": model.forget,
+            "new_voters": NEW_VOTERS,
             "made_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         },
         "parties": sorted(PARTIES, key=lambda p: -{r["party"]: r["mean"] for r in nowcast["national"]}[p]),
         "surveys": sorted(
-            ({"house": t.survey.house, "fieldwork_end": t.fieldwork_end} for t in tables),
+            (
+                {"house": t.survey.house, "fieldwork_start": t.fieldwork_start, "fieldwork_end": t.fieldwork_end}
+                for t in tables
+            ),
             key=lambda s: s["fieldwork_end"],
         ),
-        **summarise(drawn),
+        "people": {c: round(people[c]) for c in asked},
+        "to": {c: moves["to"][c] for c in asked},
+        "from": moves["from"],
+        "net": moves["net"],
         # The same estimate if nobody forgot: the middle figures only, for the method note.
-        "if_nobody_forgot": {a: {b: v[0] for b, v in row.items()} for a, row in summarise(plain)["to"].items()},
+        "if_nobody_forgot": {c: {b: v[0] for b, v in nobody_forgot[c].items()} for c in asked},
     }
     if history:
         out["history"] = history
@@ -198,7 +206,7 @@ def main(argv=None) -> int:
         with open(args.history, encoding="utf-8") as f:
             history = json.load(f)
     try:
-        out = build(nowcast, seats, read_tables(args.tables, national_result(PREVIOUS_YEAR)), history)
+        out = build(nowcast, seats, read_tables(args.tables), history)
     except (TransfersRefused, ValueError, RuntimeError) as e:
         print(f"TRANSFERS REFUSED: {e}", file=sys.stderr)
         return 2

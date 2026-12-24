@@ -8,12 +8,14 @@ Code in `src/vote_transfers/`, tests in `tests/test_vote_transfers.py`.
 
 1. **The totals are fixed.** Every table adds up to the official results or, for today, to the live
    estimate, draw by draw.
-2. **Surveys give the links.** Each survey keeps its own bias towards an earlier and a later vote.
-   Polls taken over a year are read against the estimate of their own week.
+2. **Surveys give the links.** Each survey keeps its own bias towards an earlier and a later vote, half
+   of it shared with its house's other surveys. Polls taken over a year are read against the estimate of
+   the middle of their fieldwork. The links start from a table where people mostly stay (`LOYAL`).
 3. **People forget that they switched.** A share of switchers name today's party as last time's, one
    share per polling house. The prior centres on 30%, nine times in ten between 14% and 53%: panels
    that asked the same people twice lose a quarter to a half of switching this way (Schoen 2009 for
-   Germany; for the Netherlands, 30% of voters switched by their own memory and 44% by the panel).
+   Germany; for the Netherlands, 30% of voters switched by their own memory and 44% by the panel). The
+   houses' shares are tied together: forgetting is mostly the voter's, so more houses do not measure it.
 4. **Parishes move the table** (past elections only: nobody votes by parish between elections). Each
    município gets a table of its own that fits its parishes' two results. The sum of those tables and
    the surveys' table settle on one in between, 40 rounds at a weight of 0.95 for the parishes a round
@@ -22,35 +24,38 @@ Code in `src/vote_transfers/`, tests in `tests/test_vote_transfers.py`.
    município. A município's own table from step 4 did no better at this on New Zealand's electorates.
 
 The margins hold nine draws in ten. They carry sampling and the surveys' bias, the share who forget,
-the polling error of the estimate and, for places, how far one place may differ from the country. Step 4
-narrows the draws more than it earns, so each also gets a random change of its links, with the size that
-made New Zealand's ranges hold.
+the polling error of the estimate, how differently each party's earlier voters turn out or stay undecided
+and, for places, how far one place may differ from the country. Step 4 narrows the draws more than it
+earns, so each also gets a random change of its links, with the size that made New Zealand's ranges hold.
+
+Undecided people and those who would not vote are left out. A group that the polls together interviewed
+fewer than 100 times (`MIN_PEOPLE`) has no row in the page's file, and no balance with abstention is given
+for today: its size is an assumption (`NEW_VOTERS`).
 
 ## What the tests say
 
+Review of 24 December 2026, on the code as it is. The marks to pass were written before the tests.
+
 | Test | Result |
 |---|---|
-| 48 invented elections, switchers forget 20% to 50% | 3.0% of votes misplaced with step 3, 5.6% without; 93% of ranges held the truth, 65% without |
-| The same, forgetting 5% to 25% | 4.8% with, 3.2% without |
-| The same, no forgetting | 7.5% with, 2.2% without |
-| New Zealand's true split votes, 30% of splits hidden from the survey | 1.9% with, 5.6% without; the two cross at about 20% hidden |
-| New Zealand, a simulated survey of 1,350 fitted to the national totals | 3.0% to 3.7% misplaced over seven elections (20% to 27% if nobody splits) |
-| New Zealand, results by polling place only, no survey | 3.0% to 4.4% misplaced over seven elections |
-| Election night, six pairs of New Zealand elections | 2% to 5% |
-| One place: New Zealand's national links on each electorate's totals | 3% to 4% on average, 18% at worst |
+| 81 invented elections with today's totals, today's polls and their sizes; turnout, new voters and memory drawn at random | 93% of the 90% ranges held the truth (88% to 96% by figure); loyalty read 0.4 to 1.3 points too high, balances within 0.2 |
+| The same with the links centred on no loyalty, as the code first had it | loyalty read 2 to 2.4 points too low, 87% of ranges held |
+| Each poll predicted from the others | 97% of 540 figures inside the 90% predictive range |
+| Each poll and each house left out, only the newest polls, memory from 0% to 50% | every main figure stays inside its published range and no published balance changes sign |
+| New Zealand's true split votes, seven elections, 15%, 30% and 45% of the splits hidden from eight simulated polls of 1,000 | 2.9% of votes misplaced with steps 1 to 3 (1.3% to 5.7%), 2.3% with every polling place (1.6% to 3.2%); 20% to 27% if nobody splits |
+| The balances between the three largest parties in each New Zealand electorate | 94% inside the 90% range; where the range is clear of zero, the direction is right 93% to 100% of the time |
+| Portugal's municípios from a table fitted to each district, not the country | every published balance clear of zero keeps its direction |
+| Two runs with different random numbers | main figures within 1 point |
 
-**Surveys and places together (step 4).** New Zealand's seven elections, eight simulated polls of 1,000
-from four houses with a bias of their own, and a share of the switching hidden from them. Votes misplaced:
+The ranges came from rounds of repairs, so treat 93% as what this set of invented elections gives, not as a promise.
 
-| Hidden | Steps 1 to 3 | With every polling place, weight 0.90 | 0.95 | 0.98 |
-|---|---|---|---|---|
-| Nothing | 6.0% | 4.2% | 3.5% | 3.2% |
-| 15% | 4.8% | 3.3% | 2.9% | 2.9% |
-| 30%, as the prior expects | 2.3% | 2.0% | 2.1% | 2.5% |
-| 45% | 2.9% | 2.5% | 2.5% | 2.7% |
+**What the review changed:** the links' starting point, the memory error shared by the houses, half of a
+house's bias shared by its surveys, more room for turnout by party, the polls' real sizes and dates, no
+group under 100 people, and no heading that calls one balance the largest: the ranges overlap.
 
-So the places insure step 3 against a wrong prior. With the change of the links added, the 90% ranges
-held 96% of the true shares (12 runs), against 62% without it and 77% for steps 1 to 3 alone.
+**Surveys and places together (step 4).** Before the review, on the same seven elections, a weight of
+0.90, 0.95 or 0.98 for the places gave 2.0% to 4.2%, 2.1% to 3.5% and 2.5% to 3.2% of votes misplaced.
+Without the change of the links, 62% of the 90% ranges held; with it, 96%.
 
 In Portugal the truth is unknown, so the test leaves one polling house out at a time and asks how well the
 table from the others predicts it. Adding the parishes helped for six of the seven houses in the two pairs.
@@ -61,7 +66,8 @@ write-up: results by parish alone miss part of the switching, and last time's li
 totals halve the error of assuming that nobody switched.
 
 Step 3 decides the most and the surveys cannot settle it: in simulations the fit looks as good
-whether people forgot nothing or 45%. No Portuguese panel has measured it. New Zealand's figures are
+whether people forgot nothing or 45%. It moves how many each party keeps, not the
+direction of the balances. No Portuguese panel has measured it. New Zealand's figures are
 two votes on one ballot (party and candidate), an easier case than two elections; the data are Pavia's
 `ei.Datasets` (CRAN).
 

@@ -32,9 +32,9 @@ from .model import Survey, TransferModel
 from .night import CHANGE_BETWEEN_PLACES, fit_totals
 from .results import parish_pair, parish_results
 
-DRAWS, SEED = 200, 5  # draws of the surveys' model, each taken through the parishes
-CHANGES = 5  # changes of the links per draw, so 1,000 tables
-PLACE_DRAWS = 200
+DRAWS, SEED = 400, 5  # draws of the surveys' model, each taken through the parishes
+CHANGES = 3  # changes of the links per draw, so 1,200 tables
+PLACE_DRAWS = 400
 # How far each round goes from the surveys' table to the parishes'. Between 0.9 and 0.98 the tests
 # barely tell the values apart.
 PARISH_WEIGHT, ROUNDS = 0.95, 40
@@ -80,7 +80,7 @@ def fit_pair(surveys: List[Survey], first: int, second: int) -> Tuple[np.ndarray
     table = fit_totals(with_parishes(model.table, town, earlier, later), rows, cols) / roll
     draws = np.stack([with_parishes(t, town, earlier, later) for t in model.draws(DRAWS, seed=SEED)])
     draws = np.repeat(draws, CHANGES, 0)
-    draws *= np.exp(np.random.default_rng(SEED).normal(0, LEFT_OUT, draws.shape))
+    draws *= np.exp(np.random.default_rng(SEED + 1).normal(0, LEFT_OUT, draws.shape))
     people = (np.repeat(m[None], len(draws), 0) for m in (rows, cols))
     return table, fit_totals(draws, *people) / roll, float(roll)
 
@@ -113,7 +113,7 @@ def by_municipio(draws: np.ndarray, first: int, second: int) -> Dict[str, list]:
     carry the doubt in the links and how far one place may differ from the country."""
     codes, a, b = parish_pair(first, second)
     towns, where = np.unique([c[:4] for c in codes], return_inverse=True)
-    rng = np.random.default_rng(SEED)
+    rng = np.random.default_rng(SEED + 2)
     pick = rng.integers(0, len(draws), PLACE_DRAWS)
     k = len(CATEGORIES)
     out = np.empty((PLACE_DRAWS, len(towns), k, k))
@@ -151,9 +151,8 @@ def main(argv=None) -> int:
             f"links_{first}_{second}.json",
             {"pair": [first, second], "categories": CATEGORIES, "table": table.tolist()},
         )
-        history.append(
-            {"from": first, "to": second, "again": {p: again(draws)[p] for p in PARTIES}, "net": net(draws, roll)}
-        )
+        kept = again(draws)
+        history.append({"from": first, "to": second, "again": {p: kept[p] for p in PARTIES}, "net": net(draws, roll)})
         latest = (draws, first, second)
     save("history.json", history)
     first, second = latest[1:]

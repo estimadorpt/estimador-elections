@@ -26,12 +26,17 @@ from scipy.optimize import minimize
 
 jax.config.update("jax_enable_x64", True)  # the totals must hold to more than float32 gives
 
-SD_LINK = 2.5  # prior sd of the log-associations
+# The log-associations' prior: a table where people mostly stay, as in both past pairs of
+# elections. Centred on no loyalty at all, the fit read every party's loyalty 2 to 3 points too low in invented
+# elections and called the difference forgetting (docs/vote_transfers.md).
+LOYAL, SD_LINK = 2.5, 2.5
 SD_EARLIER = 0.3  # and of a survey's bias towards an earlier vote
 SD_LATER = 0.4  # and towards a later one
+SAME_HOUSE = 0.5  # how alike the biases of one house's surveys are
 # The share of switchers who forget is logistic(LOC + SCALE z), z standard normal: centred on 0.30,
 # nine times in ten between 0.14 and 0.53.
 FORGET_LOC, FORGET_SCALE = -0.85, 0.6
+FORGET_SHARED = 0.7  # how alike the houses' z are: forgetting is mostly the voter's, not the house's
 SINKHORN_STEPS = 120
 
 
@@ -46,6 +51,10 @@ class Survey:
     groups: np.ndarray
     answers: np.ndarray
     by: str = "row"  # "row": each group adds to 100; "col": each answer does
+
+    def __post_init__(self):
+        if self.by not in ("row", "col"):
+            raise ValueError(f"{self.name}: by is {self.by!r}, not row or col")
 
 
 def sinkhorn(links, log_rows, log_cols, steps: int = SINKHORN_STEPS):
@@ -98,11 +107,14 @@ class TransferModel:
             a, b = s.counts.shape
             counts[i, :a, :b], groups[i, :a], answers[i, :b] = s.counts, s.groups, s.answers
         by_col = jnp.array([s.by == "col" for s in surveys])
-        house = jnp.array([self.houses.index(s.house) for s in surveys])
+        which = np.array([self.houses.index(s.house) for s in surveys])
+        house, same = jnp.array(which), which[:, None] == which[None]
         counts, groups, answers = map(jnp.array, (counts, groups, answers))
         log_rows, log_cols = jnp.log(self.rows), jnp.log(self.cols)
         seen = self.cols[None].repeat(n, 0) if cols_seen is None else cols_seen / cols_seen.sum(1, keepdims=True)
         log_seen, cells = jnp.log(jnp.array(seen)), k * k
+        alike = jnp.array(np.linalg.inv((1 - FORGET_SHARED) * np.eye(nh) + FORGET_SHARED))
+        bias = jnp.array(np.linalg.inv((1 - SAME_HOUSE) * np.eye(n) + SAME_HOUSE * same))
         self.size = cells + 2 * n * k + nh
 
         def split(x):
@@ -121,8 +133,9 @@ class TransferModel:
             links, a, b, forget = split(x)
             tables = jax.vmap(lambda c: sinkhorn(links, log_rows, c))(log_seen)
             fit = jax.vmap(survey_loglik)(tables, counts, groups, answers, a, b, forget[house], by_col).sum()
-            penalty = (links**2).sum() / SD_LINK**2 + (a**2).sum() / SD_EARLIER**2
-            penalty = penalty + (b**2).sum() / SD_LATER**2 + (x[-nh:] ** 2).sum()
+            penalty = ((links - LOYAL * jnp.eye(k)) ** 2).sum() / SD_LINK**2
+            penalty = penalty + (a * (bias @ a)).sum() / SD_EARLIER**2 + (b * (bias @ b)).sum() / SD_LATER**2
+            penalty = penalty + x[-nh:] @ alike @ x[-nh:]
             return 0.5 * penalty - fit
 
         self._split, self._loss = split, jax.jit(jax.value_and_grad(loss))
@@ -162,8 +175,16 @@ class TransferModel:
         """`n` tables from the normal approximation at the fit, each on its own margins if given."""
         h = np.array(self._hessian(self.x))
         w, v = np.linalg.eigh((h + h.T) / 2)
-        z = np.random.default_rng(seed).normal(size=(n, self.size))
-        x = self.x + (z / np.sqrt(np.maximum(w, 1e-2))) @ v.T
-        rows = np.repeat(self.rows[None], n, 0) if rows is None else rows
-        cols = np.repeat(self.cols[None], n, 0) if cols is None else cols
-        return np.array(self._with_margins(jnp.array(x), jnp.array(rows), jnp.array(cols)))
+        if w.min() <= 0:
+            raise RuntimeError("the fit is not at a minimum")
+        # The symmetric root: the draws do not depend on the signs or the order the eigenvectors come in,
+        # so the same polls give the same margins on any machine.
+        root = (v / np.sqrt(w)) @ v.T
+        x = self.x + np.random.default_rng(seed).normal(size=(n, self.size)) @ root
+        rows = np.repeat(self.rows[None], n, 0) if rows is None else rows / rows.sum(1, keepdims=True)
+        cols = np.repeat(self.cols[None], n, 0) if cols is None else cols / cols.sum(1, keepdims=True)
+        tables = np.array(self._with_margins(jnp.array(x), jnp.array(rows), jnp.array(cols)))
+        off = np.abs(tables.sum(2) - rows).max()
+        if not off < 1e-3:
+            raise RuntimeError(f"the draws miss a total by {off:.2g}")
+        return tables
