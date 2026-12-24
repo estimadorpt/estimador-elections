@@ -383,20 +383,27 @@ def origins(cells) -> np.ndarray:
     return np.swapaxes(parts / ages.sum(-2, keepdims=True), -1, -2)
 
 
+def with_totals(cells) -> np.ndarray:
+    """The 36 groups and everything they add up to: 84 rows, sex (both first) by age (all first) by
+    education (all first)."""
+    out = cells.reshape(*cells.shape[:-2], len(SEXES), len(BANDS), len(EDUCATION), -1)
+    for axis in (-4, -3, -2):
+        out = np.concatenate([out.sum(axis, keepdims=True), out], axis=axis)
+    return out.reshape(*cells.shape[:-2], -1, cells.shape[-1])
+
+
 def precision(draws) -> dict:
-    """The margins of the page's 36 groups, from the draws.
+    """The page's margins, from the draws of its 36 groups for the whole country.
 
-    `low` and `high` are the 5th and 95th percentiles of `shares` for the whole country, in percent,
-    and `origins` holds the same of `origins`; `first` is how often each party leads the group, and
-    `first_by_band` how often it leads an age.
+    `low` and `high` are the 5th and 95th percentiles of `shares`, in percent, and `first` is how
+    often each party leads: one row for each of the 84 groups of `with_totals`. `origins` holds the
+    percentiles of `origins`.
     """
-    low, high = np.percentile(100 * shares(draws), [5, 95], axis=0)
+    groups = with_totals(draws)
+    low, high = np.percentile(100 * shares(groups), [5, 95], axis=0)
     from_low, from_high = np.percentile(100 * origins(draws), [5, 95], axis=0)
-    ages = draws.reshape(len(draws), 2, len(BANDS), 3, -1).sum((1, 3))
-
-    def leads(votes):
-        party = votes[..., [OPTIONS.index(p) for p in PARTIES]]
-        return (party.argmax(-1)[..., None] == np.arange(len(PARTIES))).mean(0)
+    leader = groups[..., [OPTIONS.index(p) for p in PARTIES]].argmax(-1)
+    first = (leader[..., None] == np.arange(len(PARTIES))).mean(0)
 
     def rows(values, digits):
         return [[round(float(v), digits) for v in row] for row in values]
@@ -407,8 +414,7 @@ def precision(draws) -> dict:
         "parties": PARTIES,
         "low": rows(low, 1),
         "high": rows(high, 1),
-        "first": rows(leads(draws), 3),
-        "first_by_band": rows(leads(ages), 3),
+        "first": rows(first, 3),
         "origins": {"low": rows(from_low, 1), "high": rows(from_high, 1)},
     }
 

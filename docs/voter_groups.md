@@ -27,8 +27,8 @@ order among graduates; PS ahead of Chega among women and behind it among men.
    never how many.
 3. Repeat everything 400 times with the survey resampled by municipality, the exit poll redrawn (a quarter of its size,
    since it interviewed at 50 polling places) and each group moved by as much as groups strayed from added effects in the
-   survey's six waves since 2009. The 5th and 95th percentiles are the 90% margins: of each group's shares, and of the
-   part of each party's votes that comes from each age, from women and from graduates (`precision` in the file).
+   survey's six waves since 2009. The 5th and 95th percentiles are the 90% margins: of the shares of each group
+   and of every age, sex and level of education as a whole, and of the part of each party's votes that comes from each age, from women and from graduates (`precision` in the file).
 
 ## What it does not know
 

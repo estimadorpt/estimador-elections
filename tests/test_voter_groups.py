@@ -20,6 +20,7 @@ from src.voter_groups import (
     origins,
     redraw,
     shares,
+    with_totals,
 )
 
 PARTY = [OPTIONS.index(p) for p in PARTIES]
@@ -110,15 +111,26 @@ def test_the_file_has_the_simulators_shape_and_margins_around_each_share(voters)
     assert data["options"] == OPTIONS and len(data["circles"]) == 20
     assert data["version"] == 2 and data["precision"]["bands"] == BANDS
     cells = np.array([c["cells"] for c in data["circles"]], float).sum(0)
-    middle = 100 * shares(by_page_group(cells))
+    middle = 100 * shares(with_totals(by_page_group(cells)))
     low, high = (np.array(data["precision"][k]) for k in ("low", "high"))
-    assert low.shape == high.shape == (36, len(OPTIONS)) and (low <= high).all()
+    assert low.shape == high.shape == (84, len(OPTIONS)) and (low <= high).all()
     inside = (low - 0.5 <= middle) & (middle <= high + 0.5)
     assert inside.mean() > 0.95
-    for key, rows in (("first", 36), ("first_by_band", len(BANDS))):
-        first = np.array(data["precision"][key])
-        assert first.shape == (rows, len(PARTIES))
-        np.testing.assert_allclose(first.sum(1), 1, atol=0.01)
+    # Everyone together is the official result, which has no margin.
+    assert (high[0] - low[0]).max() < 0.2
+    first = np.array(data["precision"]["first"])
+    assert first.shape == (84, len(PARTIES))
+    np.testing.assert_allclose(first.sum(1), 1, atol=0.01)
+
+
+def test_totals_come_before_the_groups_they_add_up():
+    cells = np.random.default_rng(3).random((5, 36, 12))
+    out = with_totals(cells).reshape(5, 3, 7, 4, 12)
+    one = cells.reshape(5, 2, 6, 3, 12)
+    np.testing.assert_allclose(out[:, 1:, 1:, 1:], one)
+    np.testing.assert_allclose(out[:, 0, 0, 0], cells.sum(1))
+    np.testing.assert_allclose(out[:, 2, 0, 3], one[:, 1, :, 2].sum(1))
+    np.testing.assert_allclose(out[:, 0, 6, 0], one[:, :, 5].sum((1, 2)))
 
 
 def test_a_redrawn_poll_moves_little_for_large_groups_and_more_for_small_ones(poll):
