@@ -113,9 +113,9 @@ Largest error on the two big parties, in points:
    'PPD/PSD.IL=AD'`), and which official parishes are not on the map. Parties that stand together are
    given with `--joint IL=AD`, and the seats of each constituency with `--seats` when they change.
 2. **In the days before**, the site. The live files need a public https folder that lets estimador.pt read
-   them (CORS), sends an ETag and is not cached for more than a few seconds. Its address goes in
-   estimador-web's `src/lib/config/live-night.ts` and its host on `/privacidade`. By midnight before the
-   eve: `HOMEPAGE = { mode: 'night' }` is online, `pt.estimador.nowcast` is stopped on the Mac and the
+   them (CORS), sends an ETag and is not cached for more than a few seconds. Its address and the day of
+   the vote go in estimador-web's `src/lib/config/live-night.ts`, and its host on `/privacidade`. By
+   midnight before the eve: `HOMEPAGE = { mode: 'night' }` is online, `pt.estimador.nowcast` is stopped on the Mac and the
    social posts are held, because nothing new that comes from polls may be published until 20:00 on the day.
 3. **On the day**, start both, and the copy to where the page reads (`--then './copy.sh'`, run after each
    write). Nothing that comes from polls may be published from midnight before the eve of the vote until
