@@ -112,18 +112,23 @@ Largest error on the two big parties, in points:
    ballot. `live --once` then says whether a party has no list that this code knows (`--list
    'PPD/PSD.IL=AD'`), and which official parishes are not on the map. Parties that stand together are
    given with `--joint IL=AD`, and the seats of each constituency with `--seats` when they change.
-2. **On the day**, start both, and the copy to where the page reads (`--then './copy.sh'`, run after each
+2. **In the days before**, the site. The live files need a public https folder that lets estimador.pt read
+   them (CORS), sends an ETag and is not cached for more than a few seconds. Its address goes in
+   estimador-web's `src/lib/config/live-night.ts` and its host on `/privacidade`. By midnight before the
+   eve: `HOMEPAGE = { mode: 'night' }` is online, `pt.estimador.nowcast` is stopped on the Mac and the
+   social posts are held, because nothing new that comes from polls may be published until 20:00 on the day.
+3. **On the day**, start both, and the copy to where the page reads (`--then './copy.sh'`, run after each
    write). Nothing that comes from polls may be published from midnight before the eve of the vote until
    the last polls close, at 20:00 in Lisbon (Lei 10/2000, articles 1 and 10), so until then `live.json`
    only says when it opens.
-3. **At 20:00** the televisions publish their exit polls: write their average in the `--exit-poll` file,
+4. **At 20:00** the televisions publish their exit polls: write their average in the `--exit-poll` file,
    with how far each may be off, and the projection takes it in.
-4. **During the night** nothing needs doing. A parish is left out, and named on the page, while its votes
+5. **During the night** nothing needs doing. A parish is left out, and named on the page, while its votes
    do not add up or are more than `STRANGE` = 4 standard deviations from what was expected of it. Of the
    15,409 parish results of the five nights four are; AD's votes typed under another list are in 97% of
    parishes, PS and CDU swapped in 54 to 85%. A parish withdrawn or corrected is taken as it now stands.
    Both programs carry on where they stopped if started again.
-5. **Afterwards** estimador-data's `log.jsonl` holds the minute each parish came in: the second real clock,
+6. **Afterwards** estimador-data's `log.jsonl` holds the minute each parish came in: the second real clock,
    after that of 2019.
 
 The official map has 3,259 parishes since 2025, against the 3,092 used here: `parishes_2026.csv`
