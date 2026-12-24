@@ -30,11 +30,16 @@ Each run:
 5. Resets the web worktree `~/code/estimador-web-nowcast-publish` to `origin/main`, exports the
    run (`src/export_nowcast_web.py`, which refuses a scenario bias form, a target other than the
    last poll, seats that do not add to 230, shares that do not add to 1, or a poll count that
-   disagrees with `run.json`), runs estimador-web's `scripts/validate-data.mjs`, commits the four
+   disagrees with `run.json`), runs estimador-web's `scripts/validate-data.mjs`, commits the
    files and pushes to `main` (fetch, rebase and retry up to four times: the football job pushes
    to the same branch). Azure deploys on push.
    If `TRANSFERS` is set, it then writes `vote_transfers.json` for the page "Quem mudou"
    (`docs/vote_transfers.md`); a refusal there leaves that page as it was and never stops the estimate.
+   Three things beside the estimate never hold it back; each prints a note when it fails, and the
+   page leaves its block out: the 308 municipalities (`municipalities.json`), what stands behind the
+   estimate (`src/nowcast_context.py`, `context.json`) and the list of published estimates
+   (`src/nowcast_history.py`, `history.json` and `history.csv`), which also picks up from the git
+   log any estimate published since the last one it holds.
 6. Sends an ntfy alert (topic `bc-estimador`) with the new medians, or with the reason nothing
    was published (the same failure is not repeated within 6 hours). On any failure the last good
    estimate stays online.
@@ -54,7 +59,7 @@ reproducible from `input_polls.csv`, `fit_commit.txt` and the seed in `run.json`
 | `outputs/nowcast_daily.state` | the poll hash and folder of the last published run |
 | `outputs/nowcast_daily.attempt` | the poll hash, outcome (`failed` or `accepted`) and folder of the last fit |
 | `~/Library/Logs/estimador-nowcast{,.err}.log` | launchd's stdout and stderr |
-| estimador-web `public/data/elections/legislative-nowcast/` | `nowcast.json`, `district_forecast.json`, `contested_summary.json` |
+| estimador-web `public/data/elections/legislative-nowcast/` | `nowcast.json`, `district_forecast.json`, `contested_summary.json`, `municipalities.json`, `context.json`, `history.json`, `history.csv` |
 | estimador-web `data/build-only/elections/legislative-nowcast/` | `seat_forecast_simulations.json` (read at build only) |
 
 ## By hand

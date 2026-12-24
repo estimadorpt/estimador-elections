@@ -16,6 +16,7 @@ Written under the web checkout:
     public/data/elections/legislative-nowcast/contested_summary.json  per-district seat changes
     public/data/elections/legislative-nowcast/municipalities.json   shares and chances in the 308 municipalities
     public/data/elections/legislative-nowcast/context.json          what stands behind the estimate, and what-ifs on the seats
+    public/data/elections/legislative-nowcast/history.json, .csv    this estimate added to the ones published before
     data/build-only/elections/legislative-nowcast/seat_forecast_simulations.json  8 000 seat draws
 
 Shares are fractions of the vote for the eight modelled parties (AD, PS, CH, IL, L, CDU, BE,
@@ -31,7 +32,7 @@ import os
 import subprocess
 import sys
 from datetime import datetime, timezone
-from typing import Optional
+from typing import Callable, Optional
 
 import numpy as np
 import pandas as pd
@@ -268,16 +269,35 @@ def fit_commit(run_dir: str) -> Optional[str]:
         return f.read().strip() or None
 
 
-def context(run_dir: str, previous: str) -> Optional[dict]:
-    """The blocks beside the estimate (`src/nowcast_context.py`). They never hold the estimate back:
-    None when they fail, and the site, which reads the run they were made from, leaves them out."""
+def beside(name: str, make: Callable[[], dict]) -> Optional[dict]:
+    """A file the page shows beside the estimate. It never holds the estimate back: None when it fails, and the
+    site dates the old one by its own run or leaves its block out."""
     try:
-        from src.nowcast_context import build as build_context
-
-        return build_context(run_dir, previous)
+        return make()
     except Exception as e:  # whatever it is, the estimate goes out
-        print(f"note: no context.json ({type(e).__name__}: {e})", file=sys.stderr)
+        print(f"note: no new {name} ({type(e).__name__}: {e})", file=sys.stderr)
         return None
+
+
+def municipalities(draws: np.ndarray, parties: list[str]) -> dict:
+    """The estimate in each municipality (`src/election_night/municipalities.py`)."""
+    from src.election_night.municipalities import estimate
+
+    return estimate(draws, parties)
+
+
+def context(run_dir: str, previous: str) -> dict:
+    """What stands behind the estimate, and what-ifs on the seats (`src/nowcast_context.py`)."""
+    from src.nowcast_context import build as build_context
+
+    return build_context(run_dir, previous)
+
+
+def published(web: str) -> dict:
+    """The estimate just written, added to the published ones (`src/nowcast_history.py`)."""
+    from src.nowcast_history import add
+
+    return {"estimates": len(add(web))}
 
 
 def build(run_dir: str, code_dir: str = ".", fit_code: Optional[str] = None) -> dict:
@@ -290,7 +310,6 @@ def build(run_dir: str, code_dir: str = ".", fit_code: Optional[str] = None) -> 
     previous = next(iter(contested["districts"].values())).get("previous_election")
     if not previous:
         raise ExportRefused("contested_summary.json does not name the previous election")
-    from src.election_night.municipalities import estimate
     from src.evaluation.backtest import PARTIES  # the column order of national_draws.npy
 
     parties = [str(p) for p in PARTIES]
@@ -338,14 +357,13 @@ def build(run_dir: str, code_dir: str = ".", fit_code: Optional[str] = None) -> 
         os.path.join(PUBLIC_DIR, "nowcast.json"): nowcast,
         os.path.join(PUBLIC_DIR, "district_forecast.json"): district_forecast(run_dir, run, parties),
         os.path.join(PUBLIC_DIR, "contested_summary.json"): contested,
-        os.path.join(PUBLIC_DIR, "municipalities.json"): {
-            "run": {k: nowcast["run"][k] for k in ("id", "as_of", "last_poll")},
-            **estimate(draws, parties),
-        },
         os.path.join(BUILD_ONLY_DIR, "seat_forecast_simulations.json"): seats,
     }
-    if beside := context(run_dir, previous):
-        files[os.path.join(PUBLIC_DIR, "context.json")] = beside
+    if places := beside("municipalities.json", lambda: municipalities(draws, parties)):
+        run_of = {k: nowcast["run"][k] for k in ("id", "as_of", "last_poll")}
+        files[os.path.join(PUBLIC_DIR, "municipalities.json")] = {"run": run_of, **places}
+    if behind := beside("context.json", lambda: context(run_dir, previous)):
+        files[os.path.join(PUBLIC_DIR, "context.json")] = behind
     return files
 
 
@@ -385,6 +403,8 @@ def main(argv=None) -> int:
         return 0
     for path in write(files, args.web):
         print(f"wrote {path}")
+    if history := beside("history.json", lambda: published(args.web)):
+        print(f"wrote the history, {history['estimates']} estimates")
     head = files[os.path.join(PUBLIC_DIR, "nowcast.json")]
     print(json.dumps({"last_poll": head["run"]["last_poll"], "national": {r["party"]: r["median"] for r in head["national"]}}))
     return 0

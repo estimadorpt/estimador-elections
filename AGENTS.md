@@ -111,6 +111,12 @@ run hourly by launchd (`ops/launchd/pt.estimador.nowcast.plist`) from the dedica
 `ACCEPTED_` only when the gate passes, exports it with `src/export_nowcast_web.py` and pushes the
 data to estimador-web's main. The runbook is `docs/live_nowcast.md`.
 
+**What the export writes beside the estimate**: the 308 municipalities (`src/election_night/municipality_files.py`,
+`municipalities.json`), what stands behind it (`src/nowcast_context.py`, `context.json`: past misses, joint lists, what each
+poll changed, governments at the same month) and every estimate published so far (`src/nowcast_history.py`, `history.json` and
+`history.csv`; `--rebuild` makes them again from estimador-web's git log). A failure there prints a note and never holds the
+estimate back.
+
 **Vote transfers** (`src/vote_transfers/`, `docs/vote_transfers.md`): one table from every survey, the
 official totals and a correction for switchers who forget, for "2025 to now", for past pairs, by
 município and on election night. Its survey tables are unpublished ERC breakdowns: they stay in
