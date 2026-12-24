@@ -116,6 +116,8 @@ def test_the_file_has_the_simulators_shape_and_margins_around_each_share(voters)
     assert low.shape == high.shape == (84, len(OPTIONS)) and (low <= high).all()
     inside = (low - 0.5 <= middle) & (middle <= high + 0.5)
     assert inside.mean() > 0.95
+    for stray in data["precision"]["district_stray"].values():
+        assert set(stray) == {"sex", "age", "edu"} and min(stray.values()) > 0
     # Everyone together is the official result, which has no margin.
     assert (high[0] - low[0]).max() < 0.2
     first = np.array(data["precision"]["first"])

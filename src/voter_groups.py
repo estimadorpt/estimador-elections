@@ -76,6 +76,15 @@ FITTED = [o for o in OPTIONS if o != "JPP"]
 # random group effects, waves 2009 to 2024: PS 0.05, AD 0.2, left 0.1, Chega 0.15, abstention 0.1).
 STRAY = {"AD": 0.2, "PS": 0.05, "ABS": 0.1}
 STRAY_OTHERS = 0.15
+# How far the gaps between groups differ from one district to the next, on the same scale (lasting
+# district effects in the six waves: 0.05 to 0.15 by sex, by age and by education, half of it for
+# staying at home). The site widens a district's margins by it. Nobody asked JPP's voters, so its
+# gaps may be as large as those of any other party: here, the middle one of the eight.
+DISTRICT_STRAY = {
+    "parties": {"sex": 0.1, "age": 0.15, "edu": 0.15},
+    "ABS": {"sex": 0.05, "age": 0.07, "edu": 0.07},
+    "JPP": {"sex": 0.17, "age": 0.6, "edu": 0.4},
+}
 EXIT_POLL_N = 35_022
 DESIGN_EFFECT = 4.0
 SOURCES = [
@@ -397,7 +406,7 @@ def precision(draws) -> dict:
 
     `low` and `high` are the 5th and 95th percentiles of `shares`, in percent, and `first` is how
     often each party leads: one row for each of the 84 groups of `with_totals`. `origins` holds the
-    percentiles of `origins`.
+    percentiles of `origins`, and `district_stray` what a single district adds to a group's margin.
     """
     groups = with_totals(draws)
     low, high = np.percentile(100 * shares(groups), [5, 95], axis=0)
@@ -416,6 +425,7 @@ def precision(draws) -> dict:
         "high": rows(high, 1),
         "first": rows(first, 3),
         "origins": {"low": rows(from_low, 1), "high": rows(from_high, 1)},
+        "district_stray": DISTRICT_STRAY,
     }
 
 
