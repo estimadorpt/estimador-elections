@@ -76,7 +76,7 @@ publishes the page's two files.
 | File | Made by | Read by |
 |---|---|---|
 | `tables.csv` | estimador-data `scripts/past_vote_tables.py` | `nowcast.py` |
-| `surveys_<first>_<second>.json` | the same | `pairs.py` |
+| `surveys_<first>_<second>.json` | once per past pair, by hand from the deposited reports, the exit poll and the post-election study | `pairs.py` |
 | `history.json`, `links_*.json`, `places_*.json` | `pairs.py` | the page (earlier elections, municípios), `night.py` |
 
 ## Running it
