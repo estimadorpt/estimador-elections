@@ -38,8 +38,11 @@ from .parishes import (
     PARTIES,
     K,
     Transition,
+    cds_apart,
     cds_before,
+    district_of,
     largest_other,
+    results,
     transition,
 )
 from .projection import SPREAD, Night, national_shares, seats
@@ -190,20 +193,19 @@ def simpler(n: Night, counted: np.ndarray) -> Dict[str, np.ndarray]:
     return out
 
 
-def result(n: Night) -> Tuple[np.ndarray, np.ndarray]:
+def result(year: int) -> Tuple[np.ndarray, np.ndarray]:
     """The final votes of the country by category, and the seats of the nine lists."""
-    votes = (n.in_district.T @ n.t.votes1)[None]
-    own = np.bincount(n.district_no, n.t.cds1) / np.bincount(
-        n.district_no, n.t.votes1[:, 0]
-    )
+    by_district = lambda v: v.groupby(v.index.map(district_of)).sum()
+    votes = by_district(results(year)[CATEGORIES])
+    own = by_district(cds_apart(year)) / votes.AD
     z = seats(
-        votes,
-        n.district_names,
-        seats_by_district(n.t.second),
-        largest_other(n.t.second),
-        dict(zip(n.district_names, own)),
+        votes.values[None],
+        list(votes.index),
+        seats_by_district(year),
+        largest_other(year),
+        own.to_dict(),
     )
-    return votes[0].sum(0), z[0].sum(0)
+    return votes.values.sum(0), z[0].sum(0)
 
 
 # --- exit polls --------------------------------------------------------------------------------
@@ -241,8 +243,6 @@ def exit_polls(path: str) -> pd.DataFrame:
 
 def exit_poll(path: str, year: int) -> Tuple[np.ndarray, np.ndarray]:
     """(shares, sds) for `draws`: the errors are those of the exit polls of earlier elections."""
-    from .parishes import results
-
     d = exit_polls(path)
     share, sd = np.full(K, np.nan), np.full(K, np.nan)
     misses = {}
@@ -279,7 +279,7 @@ def _job(a) -> list:
     cats, truth = CATEGORIES, n.p.t.votes1.sum(0) / n.p.cast1.sum()
     other = largest_other(n.t.first)
     seat = seats_by_district(year)
-    true_seats = result(n)[1]
+    true_seats = result(year)[1]
     first = int(np.argmax(true_seats))
     versions = {"ours": {}, "no polls": {"polls": False}}
     if exits:

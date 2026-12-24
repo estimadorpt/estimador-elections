@@ -187,7 +187,7 @@ def test_the_2025_count_gives_the_official_domestic_seats():
 )
 def test_psd_and_cds_win_seats_as_the_two_lists_they_were(year, ps, ad, first_count):
     n = replay.night(year)
-    votes, z = replay.result(n)
+    votes, z = replay.result(year)
     assert z.sum() == 226
     assert (z[1], z[0]) == (ps, ad)
     # one list with the votes of both would have won more

@@ -208,10 +208,18 @@ def surprises(n: Night, parties: np.ndarray, counted: np.ndarray) -> dict:
     }
 
 
+def outcome(year: int) -> dict:
+    """What an election gave each list: its share of all votes cast, and its seats."""
+    votes, won = result(year)
+    return {
+        k: {"share": round(float(votes[i] / votes.sum()), 4), "seats": int(won[i])}
+        for i, k in enumerate(LISTS)
+    }
+
+
 def replay_files(year: int = 2025, seed: int = 0) -> tuple[dict, dict]:
     n = night(year)
     seat_map, other = seats_by_district(year), largest_other(n.t.first)
-    truth, true_seats = result(n)
     by_clock = year == clock.NIGHT
     none = np.zeros(len(n.t), bool)
     if by_clock:
@@ -238,18 +246,12 @@ def replay_files(year: int = 2025, seed: int = 0) -> tuple[dict, dict]:
         "names": {"AD": STOOD_AS[year]} if year in STOOD_AS else {},
         "polls": {k: round(float(n.national[i]), 4) for i, k in enumerate(PARTIES)},
         "before": {k: round(float(first[i]), 4) for i, k in enumerate(PARTIES)},
-        "result": {
-            k: {
-                "share": round(float(truth[i] / truth.sum()), 4),
-                "seats": int(true_seats[i]),
-            }
-            for i, k in enumerate(LISTS)
-        },
+        "result": outcome(year),
         "moments": moments,
     }
     rank = np.empty(len(sequence), int)
     rank[sequence] = np.arange(len(sequence))
-    k = np.sort(np.argsort(-truth[: len(PARTIES)])[:ON_THE_MAP])
+    k = np.sort(np.argsort(-n.t.votes1.sum(0)[: len(PARTIES)])[:ON_THE_MAP])
     parishes = {
         **the_map(n, results(year).name.reindex(n.t.codes), n.p.cast1),
         **surprises(n, k, ~none),

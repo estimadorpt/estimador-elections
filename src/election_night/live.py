@@ -22,7 +22,10 @@ What stands between the official count and the model:
 - parishes taken back. The projection is made afresh from the whole count each time, so a parish that is
   withdrawn is simply not in it;
 - new lists. The ballot is known before the vote: if no name on it stands for one of the parties, this
-  stops and says so (`--list`, `--joint`).
+  stops and says so (`--list`, `--joint`);
+- the law. From midnight before the eve of the vote until the last polls close, at 20:00 in Lisbon,
+  nothing that comes from polls may be published, forecasts included (Lei 10/2000, articles 1 and 10).
+  Until then `live.json` only says when it opens.
 
 `docs/election_night.md` has the order of things on the night.
 """
@@ -36,7 +39,7 @@ import subprocess
 import time
 from dataclasses import dataclass, field, replace
 from datetime import datetime
-from typing import Dict, List, Optional, Sequence, Tuple
+from typing import Callable, Dict, List, Optional, Sequence, Tuple
 from zoneinfo import ZoneInfo
 
 import numpy as np
@@ -48,6 +51,7 @@ from .export_web import (
     ON_THE_MAP,
     STOOD_AS,
     moment,
+    outcome,
     still_out,
     surprises,
     the_map,
@@ -75,17 +79,16 @@ from .projection import STRANGE, Night
 from .replay import polls_before, seats_by_district
 
 LISBON = ZoneInfo("Europe/Lisbon")
+OPENS = "20:00"  # when the last polls close, those of the Azores
 OFFICIAL_MAP = os.path.join(INPUTS, "parishes_2026.csv")
 KEPT_SHARE, KEPT_MINUTES = 0.01, 10
+# If more of the parishes than this look strange, it is the expectation that is wrong, not the typing.
 HELD_AT_MOST = 0.02
-"""If more of the parishes than this look strange, it is the expectation that is wrong, not the typing."""
-OTHER_WEIGHT = (
-    3000  # votes: how much the last election says of the largest of the other lists
-)
+# In votes, how much the last election says of the largest of the other lists.
+OTHER_WEIGHT = 3000
 QUIET = 900.0  # seconds without a change after the last parish: the night is over
-REHEARSALS = [
-    y for _, y in PAIRS if y >= 2019
-]  # those on the map of 3,092 parishes throughout
+# The nights on the map of 3,092 parishes throughout.
+REHEARSALS = [y for _, y in PAIRS if y >= 2019]
 
 Place = Tuple[str, ...]  # district, municipality, parish
 
@@ -248,9 +251,10 @@ class LiveNight:
         self.night = n = Night(before_the_vote(t), polls, absent=absent)
         self.places = Places(table, list(t.codes))
         self.seat_map, self.date, self.draws = seat_map, date, draws
+        self.opens = datetime.fromisoformat(f"{date}T{OPENS}").replace(tzinfo=LISBON)
         self.lists, self.absent, self.names = lists or {}, set(absent), names or {}
         self.cds_stands = np.isin(n.district_names, list(cds_stands))
-        self.other_before = largest_other(t.first)
+        self.other_before, self.last = largest_other(t.first), outcome(t.first)
         self.exit_poll: Optional[Tuple[np.ndarray, np.ndarray]] = None
         self.map = the_map(
             n, results(t.first).name.reindex(t.codes), n.p.voters.round()
@@ -361,22 +365,25 @@ class LiveNight:
 
     # --- what the page reads ---
 
-    def main_file(self) -> dict:
-        n, t = self.night, self.night.t
-        first = t.votes0.sum(0) / t.votes0.sum()
-        return {
+    def main_file(self, is_open: bool = True) -> dict:
+        file = {
             "election": self.date,
-            "previous": ELECTIONS[t.first],
+            "previous": ELECTIONS[self.night.t.first],
             "parishes": len(self.places),
             "seats": int(sum(self.seat_map.values())),
             "order": "live",
             "names": self.names,
-            "polls": {k: round(float(n.national[i]), 4) for i, k in enumerate(PARTIES)},
-            "before": {k: round(float(first[i]), 4) for i, k in enumerate(PARTIES)},
+            "absent": sorted(self.absent),
+            "last": self.last,
+            "opens": self.opens.isoformat(),
             "updated": self.updated,
             "held": self.held,
-            "moments": self.moments,
+            "moments": [],
         }
+        if is_open:
+            shares = zip(PARTIES, self.night.national.tolist())
+            file.update(polls={k: round(v, 4) for k, v in shares}, moments=self.moments)
+        return file
 
     def parishes_file(self) -> dict:
         """The map's figures: tenths of a point, and the place of each parish in the order they came."""
@@ -526,13 +533,15 @@ def follow(
     then: Optional[str] = None,
     once: bool = False,
     tell=print,
+    clock: Callable[[], datetime] = lambda: datetime.now(LISBON),
 ) -> None:
     """Read `state` again and again; write the page's files each time the count moves, then run `then`.
     `exit_poll` is a file that may appear, or change, while this runs."""
 
     def publish() -> None:
-        write_whole(out, "live-parishes.json", live.parishes_file())
-        write_whole(out, "live.json", live.main_file())
+        if is_open:
+            write_whole(out, "live-parishes.json", live.parishes_file())
+        write_whole(out, "live.json", live.main_file(is_open))
         if then:
             done = subprocess.run(then, shell=True, capture_output=True, text=True)
             if done.returncode:
@@ -540,10 +549,16 @@ def follow(
 
     os.makedirs(out, exist_ok=True)
     write_whole(out, "live-map.json", live.map)
+    is_open = clock() >= live.opens
     if not live.carry_on(read(os.path.join(out, "live.json")) or {}):
         publish()
+    if not is_open:
+        tell(f"nothing goes on the page before {live.opens:%H:%M of %d %B} in Lisbon")
     read_at, typed, moved, checked = None, None, time.monotonic(), False
     while True:
+        if not is_open and clock() >= live.opens:
+            is_open = True
+            publish()
         if exit_poll and os.path.exists(exit_poll):
             if os.path.getmtime(exit_poll) != typed:
                 typed = os.path.getmtime(exit_poll)
@@ -561,7 +576,7 @@ def follow(
                 )
             check_places(live, state, tell)
             checked = True
-        if now and now["read_at"] != read_at and now["parishes"]:
+        if is_open and now and now["read_at"] != read_at and now["parishes"]:
             read_at, start = now["read_at"], time.monotonic()
             if m := live.take_in(now):
                 publish()

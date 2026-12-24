@@ -2,6 +2,7 @@
 
 import json
 from dataclasses import replace
+from datetime import datetime
 
 import numpy as np
 import pytest
@@ -171,6 +172,24 @@ def test_parties_that_stand_together_start_from_what_both_had(south):
     assert t.votes0[:, il].sum() == 0 < south.votes0[:, il].sum()
     parties = a_night(t, polls=polls, absent=["IL"]).moments[0]["parties"]
     assert parties["IL"]["share"] < 0.001 and parties["IL"]["seats"] == 0
+
+
+def test_nothing_from_polls_goes_out_before_the_last_polls_close(south, rows, tmp_path):
+    path, out = tmp_path / "state.json", tmp_path / "page"
+    path.write_text(json.dumps(state(rows[:60])))
+    read = lambda name: json.loads((out / name).read_text())
+    at = lambda hour, minute: lambda: datetime(
+        2025, 5, 18, hour, minute, tzinfo=L.LISBON
+    )
+    ways = {"once": True, "tell": lambda said: None}
+    L.follow(a_night(south), str(path), str(out), clock=at(19, 59), **ways)
+    closed = read("live.json")
+    assert closed["opens"] == "2025-05-18T20:00:00+01:00"
+    assert closed["moments"] == [] and "polls" not in closed
+    assert not (out / "live-parishes.json").exists()
+    L.follow(a_night(south), str(path), str(out), clock=at(20, 0), **ways)
+    assert [m["at"] == 0 for m in read("live.json")["moments"]] == [True, False]
+    assert (out / "live-parishes.json").exists()
 
 
 def test_it_follows_the_file_carries_on_and_takes_an_exit_poll(south, rows, tmp_path):
