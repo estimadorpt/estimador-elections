@@ -15,6 +15,7 @@ Written under the web checkout:
     public/data/elections/legislative-nowcast/district_forecast.json  mean district shares
     public/data/elections/legislative-nowcast/contested_summary.json  per-district seat changes
     public/data/elections/legislative-nowcast/municipalities.json   shares and chances in the 308 municipalities
+    public/data/elections/legislative-nowcast/context.json          what stands behind the estimate, and what-ifs on the seats
     data/build-only/elections/legislative-nowcast/seat_forecast_simulations.json  8 000 seat draws
 
 Shares are fractions of the vote for the eight modelled parties (AD, PS, CH, IL, L, CDU, BE,
@@ -267,6 +268,18 @@ def fit_commit(run_dir: str) -> Optional[str]:
         return f.read().strip() or None
 
 
+def context(run_dir: str, previous: str) -> Optional[dict]:
+    """The blocks beside the estimate (`src/nowcast_context.py`). They never hold the estimate back:
+    None when they fail, and the site, which reads the run they were made from, leaves them out."""
+    try:
+        from src.nowcast_context import build as build_context
+
+        return build_context(run_dir, previous)
+    except Exception as e:  # whatever it is, the estimate goes out
+        print(f"note: no context.json ({type(e).__name__}: {e})", file=sys.stderr)
+        return None
+
+
 def build(run_dir: str, code_dir: str = ".", fit_code: Optional[str] = None) -> dict:
     """Every file of the export, as {relative path: content}."""
     run = check_run(run_dir)
@@ -321,7 +334,7 @@ def build(run_dir: str, code_dir: str = ".", fit_code: Optional[str] = None) -> 
         "trend": trend_series(run_dir, previous),
         "polls": polls,
     }
-    return {
+    files = {
         os.path.join(PUBLIC_DIR, "nowcast.json"): nowcast,
         os.path.join(PUBLIC_DIR, "district_forecast.json"): district_forecast(run_dir, run, parties),
         os.path.join(PUBLIC_DIR, "contested_summary.json"): contested,
@@ -331,6 +344,9 @@ def build(run_dir: str, code_dir: str = ".", fit_code: Optional[str] = None) -> 
         },
         os.path.join(BUILD_ONLY_DIR, "seat_forecast_simulations.json"): seats,
     }
+    if beside := context(run_dir, previous):
+        files[os.path.join(PUBLIC_DIR, "context.json")] = beside
+    return files
 
 
 def write(files: dict, web_root: str) -> list[str]:
