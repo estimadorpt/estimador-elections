@@ -1,0 +1,65 @@
+{
+ "about": "National shares the polls gave two days before each legislative election (eight parties, summing to 100), from the live nowcast model with its variances fixed (src/models/poll_rw_fast.py)",
+ "shares": {
+  "2011": {
+   "AD": 52.13,
+   "PS": 33.05,
+   "CH": 0.0,
+   "IL": 0.0,
+   "L": 0.0,
+   "CDU": 8.29,
+   "BE": 6.53,
+   "PAN": 0.0
+  },
+  "2015": {
+   "AD": 44.59,
+   "PS": 36.16,
+   "CH": 0.0,
+   "IL": 0.0,
+   "L": 0.0,
+   "CDU": 10.13,
+   "BE": 8.21,
+   "PAN": 0.91
+  },
+  "2019": {
+   "AD": 34.11,
+   "PS": 39.73,
+   "CH": 1.34,
+   "IL": 1.2,
+   "L": 1.17,
+   "CDU": 7.31,
+   "BE": 10.72,
+   "PAN": 4.43
+  },
+  "2022": {
+   "AD": 35.82,
+   "PS": 37.42,
+   "CH": 6.65,
+   "IL": 4.7,
+   "L": 1.44,
+   "CDU": 5.42,
+   "BE": 6.29,
+   "PAN": 2.26
+  },
+  "2024": {
+   "AD": 33.35,
+   "PS": 29.51,
+   "CH": 17.29,
+   "IL": 5.66,
+   "L": 3.24,
+   "CDU": 3.37,
+   "BE": 5.62,
+   "PAN": 1.95
+  },
+  "2025": {
+   "AD": 33.89,
+   "PS": 27.65,
+   "CH": 20.02,
+   "IL": 6.14,
+   "L": 4.38,
+   "CDU": 3.35,
+   "BE": 3.01,
+   "PAN": 1.56
+  }
+ }
+}
