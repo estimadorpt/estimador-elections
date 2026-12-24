@@ -50,6 +50,20 @@ The estimate of 22 December 2026, quick model:
 | first in seats, `all` | 46% | 39% | 13% |
 | first in seats, `measured` | 49% | 34% | 14% |
 
+The full model says the same. Fitted with half the job's draws (4 x 1000+1000), against the run on the
+site that day:
+
+| | PS | Chega | AD |
+|---|---|---|---|
+| share, `all` (on the site) | 29.4 | 28.4 | 25.4 |
+| share, `measured` | 29.8 | 27.6 | 25.7 |
+| first in seats, `all` | 46% | 40% | 13% |
+| first in seats, `measured` | 51% | 34% | 13% |
+
+No divergences and every effective sample size above 840. One of its 11,882 values has an r-hat of
+1.0102, just over the gate's 1.01. The largest r-hat falls as the draws grow: it was 1.0046 in the run on
+the site, which has twice as many.
+
 ## Reading
 
 The errors are the same, so this was a question of what the estimate should mean. `measured` says what
