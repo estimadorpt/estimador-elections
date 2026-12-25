@@ -1,4 +1,5 @@
 import os
+import numpy as np
 import pytest
 import tempfile
 import shutil
@@ -62,9 +63,13 @@ def test_load_mode(test_args):
     
     # Basic assertions
     assert loaded_model is not None
-    assert loaded_model.trace is not None
-    assert hasattr(loaded_model.model, 'model')
-    assert loaded_model.model.model is not None
+    assert loaded_model.model_instance is not None
+    
+    # Every draw comes back as it was saved; the PyMC model is only built again to fit
+    saved = fitted_model.trace.posterior
+    assert set(loaded_model.trace.posterior.data_vars) == set(saved.data_vars)
+    for name in saved.data_vars:
+        np.testing.assert_array_equal(loaded_model.trace.posterior[name].values, saved[name].values, err_msg=name)
 
 @pytest.mark.optional
 def test_cross_validate_mode(test_args):
