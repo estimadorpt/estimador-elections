@@ -594,8 +594,9 @@ class TestSystemRegressionDetection:
         
         # Coordinate factorizations should be identical
         for i in range(1, len(datasets)):
-            assert datasets[0].unique_pollsters == datasets[i].unique_pollsters, f"Pollster coordinates differ (run {i})"
-            assert datasets[0].unique_elections == datasets[i].unique_elections, f"Election coordinates differ (run {i})"
+            # pandas indexes: == compares them item by item, so compare them as lists, order included
+            assert list(datasets[0].unique_pollsters) == list(datasets[i].unique_pollsters), f"Pollster coordinates differ (run {i})"
+            assert list(datasets[0].unique_elections) == list(datasets[i].unique_elections), f"Election coordinates differ (run {i})"
             assert datasets[0].political_families == datasets[i].political_families, f"Party coordinates differ (run {i})"
         
         print("✅ Coordinate factorization stability validated")
