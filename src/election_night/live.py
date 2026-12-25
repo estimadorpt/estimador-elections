@@ -35,10 +35,12 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
+import signal
 import subprocess
 import time
 from dataclasses import dataclass, field, replace
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Callable, Dict, List, Optional, Sequence, Tuple
 from zoneinfo import ZoneInfo
 
@@ -76,7 +78,7 @@ from .parishes import (
     upcoming,
 )
 from .projection import STRANGE, Night
-from .replay import polls_before, seats_by_district
+from .replay import polls_before, seats_by_district, still_to_come
 
 LISBON = ZoneInfo("Europe/Lisbon")
 OPENS = "20:00"  # when the last polls close, those of the Azores
@@ -84,11 +86,18 @@ OFFICIAL_MAP = os.path.join(INPUTS, "parishes_2026.csv")
 KEPT_SHARE, KEPT_MINUTES = 0.01, 10
 # If more of the parishes than this look strange, it is the expectation that is wrong, not the typing.
 HELD_AT_MOST = 0.02
-# In votes, how much the last election says of the largest of the other lists.
-OTHER_WEIGHT = 3000
-QUIET = 900.0  # seconds without a change after the last parish: the night is over
+# In votes, how much the last election says of the largest of the other lists. On the nights since 2015 this
+# served Madeira best, the one place where another list is within reach of a seat.
+OTHER_WEIGHT = 500
+THEN_AT_MOST = 60.0  # seconds that the command run after each write may take
+# Seconds without a change after the last parish before the night is over: a correction of Viseu took an hour in 2019.
+QUIET = 7200.0
 # The nights on the map of 3,092 parishes throughout.
 REHEARSALS = [y for _, y in PAIRS if y >= 2019]
+
+# What a coalition's name on the ballot is made of.
+ACRONYMS = {"PPD", "PSD", "CDS-PP", "CDS", "PS", "CH", "CHEGA", "IL", "L", "LIVRE", "PCP-PEV", "PCP",
+            "PEV", "CDU", "BE", "PAN"}  # fmt: skip
 
 Place = Tuple[str, ...]  # district, municipality, parish
 
@@ -161,6 +170,19 @@ class Count:
     total: np.ndarray  # votes by category in every parish published
     published: np.ndarray  # mask over the official parishes
     held: List[dict] = field(default_factory=list)  # those kept out, and why
+    over: bool = (
+        False  # every parish is in, by this map or by the official site's own number
+    )
+
+
+def unmoved(a: Count, b: Count) -> bool:
+    """Whether nothing that the projection or the page reads is different. The totals alone do not say:
+    a mistyped number of voters put right, or a parish where nobody voted, leaves them as they were.
+    """
+    read = ("votes", "roll", "cds", "whole", "total", "published")
+    return a.others == b.others and all(
+        np.array_equal(getattr(a, k), getattr(b, k)) for k in read
+    )
 
 
 def adds_up(row: dict) -> bool:
@@ -211,6 +233,9 @@ def take_count(state: dict, places: Places, party_of) -> Count:
         c.cds[unit] += cds
         c.came[unit] = max(c.came[unit], row["first"])
     c.whole = sound & (parts == places.parts)
+    # One parish with another name than the map's would otherwise keep the night open for ever.
+    total = state.get("parishes_total") or np.inf
+    c.over = bool(c.published.all() or len(state["parishes"]) >= total)
     return c
 
 
@@ -256,6 +281,7 @@ class LiveNight:
         self.cds_stands = np.isin(n.district_names, list(cds_stands))
         self.other_before, self.last = largest_other(t.first), outcome(t.first)
         self.exit_poll: Optional[Tuple[np.ndarray, np.ndarray]] = None
+        self.roll_before = n.t.registered1.copy()
         self.map = the_map(
             n, results(t.first).name.reindex(t.codes), n.p.voters.round()
         )
@@ -294,28 +320,37 @@ class LiveNight:
         there = {self.party_of(b) for b in ballot} | self.absent
         return [p for p in PARTIES if p not in there]
 
+    def unknown_parts(self, ballot: Sequence[str]) -> List[str]:
+        """Lists this code takes for one of the others although a party's own acronym is in their name: AD
+        changes its name from the mainland to the islands, and `missing_parties` is content with one.
+        """
+        inside = lambda b: set(re.split(r"[./+]", b.upper().replace("B.E.", "BE")))
+        return [b for b in ballot if self.party_of(b) is None and inside(b) & ACRONYMS]
+
     def _largest_other(self, c: Count) -> Dict[str, float]:
         """The largest of the other lists' part of their votes, by constituency: the count so far, leaning
-        on the last election (`OTHER_WEIGHT` votes)."""
+        on the last election (`OTHER_WEIGHT` votes, fewer as the constituency fills up).
+        """
         out = dict(self.other_before)
-        for code in self.night.district_names:
+        left = still_to_come(self.night, c.whole)
+        for code, lean in zip(self.night.district_names, OTHER_WEIGHT * left):
             if here := c.others.get(_plain(DISTRICTS[code])):
                 top, whole = max(here.values()), sum(here.values())
                 before = self.other_before.get(code, 0.0)
-                out[code] = (top + OTHER_WEIGHT * before) / (whole + OTHER_WEIGHT)
+                out[code] = (top + lean * before) / (whole + lean)
         return out
 
     def take_in(self, state: dict) -> Optional[dict]:
         """The projection for the count as it stands in `state`, or None when it did not move."""
         n, c = self.night, take_count(state, self.places, self.party_of)
-        if self.count is not None and np.array_equal(self.count.total, c.total):
+        if self.count is not None and unmoved(self.count, c):
             return None
         whole = np.flatnonzero(c.whole)
         n.publish(whole, c.votes[whole], c.roll[whole], c.cds[whole])
         here = np.bincount(n.district_no[whole], c.cds[whole], len(self.cds_stands))
         self.cds_stands |= here > 0
         counted = c.whole.copy()
-        if not c.published.all():  # once everything is in, it is what it is
+        if not c.over:  # once everything is in, it is what it is
             odd = whole[n.strange(whole) > STRANGE] if len(whole) else whole
             if len(odd) <= max(3, HELD_AT_MOST * len(whole)):
                 counted[odd] = False
@@ -324,6 +359,9 @@ class LiveNight:
                     {"parish": f"{self.map['name'][i]}, {where[i]}", "why": "unlike"}
                     for i in odd
                 ]
+        # What is still out is weighed by the roll known before the vote: one published with a mistake
+        # in it, or since taken back, would go on moving the projection.
+        n.t.registered1[~counted] = self.roll_before[~counted]
         self.count, self.held, self.counted = c, c.held, counted
         self.updated = state["read_at"]
         if not counted.any():
@@ -361,7 +399,8 @@ class LiveNight:
         if new["counted"] >= KEPT_SHARE:
             whole = new["voters"] / new["counted"]
         for m in self.moments[1:]:
-            m["at"] = round(min(1.0, m["voters"] / whole), 4)
+            # Seven decimals tell a single vote: with four, the first small parish landed on the start.
+            m["at"] = round(min(1.0, m["voters"] / whole), 7)
 
     # --- what the page reads ---
 
@@ -398,12 +437,17 @@ class LiveNight:
         figures = surprises(self.night, largest, self.counted)
         return {"updated": self.updated, **figures, "order": order.tolist()}
 
-    def carry_on(self, file: dict) -> bool:
-        """Take back the moments of a night already under way, after a restart."""
-        same = file.get("order") == "live" and file.get("election") == self.date
-        if same:
-            self.moments = [self.moments[0], *file["moments"][1:]]
-        return same and len(self.moments) > 1
+    def carry_on(self, file: dict, now: datetime) -> bool:
+        """Take back the moments of a night already under way, after a restart. A dress rehearsal for the same
+        date may have left its file in the folder: it is not of tonight if its time is not.
+        """
+        if file.get("order") != "live" or file.get("election") != self.date:
+            return False
+        written = datetime.fromisoformat(file["updated"])
+        if not self.opens <= written <= now + timedelta(minutes=5):
+            return False
+        self.moments = [self.moments[0], *file["moments"][1:]]
+        return len(self.moments) > 1
 
 
 # --- setting up ----------------------------------------------------------------------------------
@@ -486,10 +530,14 @@ def next_night(
 
 
 def read(path: str) -> Optional[dict]:
+    """A file as it stands; None while there is none, or only part of one."""
     if not os.path.exists(path):
         return None
-    with open(path, encoding="utf-8") as f:
-        return json.load(f)
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
 
 
 def write_whole(folder: str, name: str, data: dict) -> None:
@@ -498,6 +546,22 @@ def write_whole(folder: str, name: str, data: dict) -> None:
     with open(path + ".part", "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
     os.replace(path + ".part", path)
+
+
+def run_after(command: str, tell=print) -> None:
+    """Run what copies the files to where the page reads them. One that hangs is ended with all it started,
+    so that an old copy does not land on top of a newer one."""
+    how = {"stdout": subprocess.DEVNULL, "stderr": subprocess.PIPE, "text": True}
+    started = subprocess.Popen(command, shell=True, start_new_session=True, **how)
+    try:
+        said = started.communicate(timeout=THEN_AT_MOST)[1]
+    except subprocess.TimeoutExpired:
+        os.killpg(started.pid, signal.SIGKILL)
+        started.communicate()
+        tell(f"  '{command}' did not end in {THEN_AT_MOST:g} s; left for next time")
+        return
+    if started.returncode:
+        tell(f"  '{command}' failed: {said.strip()[-300:]}")
 
 
 def check_places(live: LiveNight, state: str, tell=print) -> None:
@@ -545,14 +609,13 @@ def follow(
             write_whole(out, "live-parishes.json", live.parishes_file())
         write_whole(out, "live.json", live.main_file(is_open))
         if then:
-            done = subprocess.run(then, shell=True, capture_output=True, text=True)
-            if done.returncode:
-                tell(f"  '{then}' failed: {done.stderr.strip()[-300:]}")
+            run_after(then, tell)
 
     os.makedirs(out, exist_ok=True)
     write_whole(out, "live-map.json", live.map)
     is_open = clock() >= live.opens
-    if not live.carry_on(read(os.path.join(out, "live.json")) or {}):
+    before = read(os.path.join(out, "live.json")) or {}
+    if not (is_open and live.carry_on(before, clock())):
         publish()
     if not is_open:
         tell(f"nothing goes on the page before {live.opens:%H:%M of %d %B} in Lisbon")
@@ -564,17 +627,28 @@ def follow(
         if exit_poll and os.path.exists(exit_poll):
             if os.path.getmtime(exit_poll) != typed:
                 typed = os.path.getmtime(exit_poll)
-                live.exit_poll = exit_poll_from(exit_poll)
-                live.before_the_count()
-                live.count, read_at = None, None  # project again with it
-                tell(f"exit poll taken from {exit_poll}")
-                publish()
+                try:
+                    live.exit_poll = exit_poll_from(exit_poll)
+                except (OSError, ValueError, TypeError, AttributeError) as error:
+                    tell(f"{exit_poll} NOT taken, put it right and save again: {error}")
+                else:
+                    live.before_the_count()
+                    live.count, read_at = None, None  # project again with it
+                    tell(f"exit poll taken from {exit_poll}")
+                    publish()
         now = read(state)
         if now and not checked:
+            if (day := now.get("date", live.date)) != live.date:
+                raise SystemExit(f"{state} is of the vote of {day}, not of {live.date}")
             if missing := live.missing_parties(now["ballot"]):
                 raise SystemExit(
                     f"no list on the ballot stands for {', '.join(missing)}. Say which one does with --list, "
                     f"or --joint if they stand inside another. On the ballot: {', '.join(now['ballot'])}"
+                )
+            if unknown := live.unknown_parts(now["ballot"]):
+                raise SystemExit(
+                    f"{', '.join(unknown)} would be counted among the other lists. Say whose votes they "
+                    "are with --list NAME=PARTY"
                 )
             check_places(live, state, tell)
             checked = True
@@ -592,7 +666,7 @@ def follow(
                     f"{m['time']}  {100 * m['counted']:5.1f}%  {m['parishes']} parishes  {said}  "
                     f"held {len(live.held)}  {moved - start:.1f} s"
                 )
-        over = live.count is not None and live.count.published.all()
+        over = live.count is not None and live.count.over
         if once or (over and time.monotonic() - moved > QUIET):
             return
         time.sleep(every)
