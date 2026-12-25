@@ -159,7 +159,7 @@ class ElectionsFacade:
         with self.model_instance.model:
             # --- Prior Predictive Checks ---
             print("Sampling prior predictive...")
-            self.prior = pm.sample_prior_predictive()
+            self.prior = pm.sample_prior_predictive(random_seed=sampler_kwargs.get("random_seed"))
             # --- End Prior Predictive Checks ---
 
             # --- Main Sampling (Posterior) ---
