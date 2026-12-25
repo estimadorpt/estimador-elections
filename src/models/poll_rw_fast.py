@@ -6,13 +6,15 @@ sparse least-squares solve instead of 50 minutes of sampling. On the run of 22 D
 the run's mean shares within 0.1 point.
 
 It answers questions that need many fits, such as "what did this poll change?"
-(`src/nowcast_context.py`). It has no margins and is never the published estimate.
+(`src/nowcast_context.py`). `possible_shares` draws the paths around the most likely one, for tests that need
+margins (`src/evaluation/live_sentences.py`). None of it is ever the published estimate.
 """
 
 from __future__ import annotations
 
 import os
 from dataclasses import dataclass
+from typing import Sequence, Tuple
 
 import numpy as np
 import scipy.sparse as sp
@@ -74,14 +76,63 @@ class _Equations:
         )
         self.size += m
 
-    def solve(self, n: int) -> np.ndarray:
+    def _normal(self, n: int) -> Tuple[sp.csc_matrix, np.ndarray]:
         rows, cols, values, rhs = (np.concatenate(x) for x in zip(*self.blocks))
         a = sp.csr_matrix((values, (rows, cols)), shape=(self.size, n))
-        return sla.spsolve((a.T @ a + sp.eye(n) * 1e-10).tocsc(), a.T @ rhs)
+        return (a.T @ a + sp.eye(n) * 1e-10).tocsc(), a.T @ rhs
+
+    def solve(self, n: int) -> np.ndarray:
+        return sla.spsolve(*self._normal(n))
+
+    def some(self, n: int, wanted: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
+        """The likeliest value of a few of the unknowns, and their covariance."""
+        precision, rhs = self._normal(n)
+        solved = sla.splu(precision)
+        one_each = np.zeros((n, len(wanted)))
+        one_each[wanted, np.arange(len(wanted))] = 1.0
+        return solved.solve(rhs)[wanted], solved.solve(one_each)[wanted]
+
+
+def _to_shares(level: np.ndarray, exists: np.ndarray) -> np.ndarray:
+    """Log-ratios to shares among the parties that exist (last axis: the parties)."""
+    weight = np.where(exists, np.exp(level - level.max(-1, keepdims=True)), 0.0)
+    return weight / weight.sum(-1, keepdims=True)
 
 
 def national_shares(data: RWData, v: Variances, reference: str = "all") -> np.ndarray:
-    """(P,) shares on the target date, summing to 1.
+    """(P,) shares on the target date, summing to 1. `reference` as in `_equations`."""
+    return likely_path(data, v, reference)[-1]
+
+
+def likely_path(data: RWData, v: Variances, reference: str = "all") -> np.ndarray:
+    """(T, P) shares in every week of the grid, on the most likely path."""
+    eq, opinion, n = _equations(data, v, reference)
+    return _to_shares(eq.solve(n)[opinion], data.exists)
+
+
+def possible_shares(
+    data: RWData,
+    v: Variances,
+    weeks: Sequence[int],
+    size: int,
+    rng: np.random.Generator,
+    reference: str = "all",
+) -> np.ndarray:
+    """(size, weeks, P) shares in a few weeks of the grid, each draw one possible path through all of them."""
+    eq, opinion, n = _equations(data, v, reference)
+    weeks = np.asarray(weeks)
+    level, covariance = eq.some(n, opinion[weeks].ravel())
+    factor = np.linalg.cholesky(
+        (covariance + covariance.T) / 2 + 1e-12 * np.eye(level.size)
+    )
+    paths = level + rng.normal(size=(size, level.size)) @ factor.T
+    return _to_shares(paths.reshape(size, len(weeks), -1), data.exists[weeks])
+
+
+def _equations(
+    data: RWData, v: Variances, reference: str
+) -> Tuple[_Equations, np.ndarray, int]:
+    """The model as equations, where the opinion of each week and party stands, and how many unknowns there are.
 
     reference: the firms whose leans for a party add up to zero. "all", as the model has it, counts
     every firm of the last 17 years; "measured" counts only those that ever reported that party.
@@ -141,6 +192,4 @@ def national_shares(data: RWData, v: Variances, reference: str = "all") -> np.nd
         raise ValueError(f"unknown reference {reference!r}")
     eq.add(lean.T, counted.T, 0.0, FIXED)
 
-    last = eq.solve(T * P + J * P + N + R)[opinion[-1]]
-    weight = np.where(data.exists[-1], np.exp(last - last.max()), 0.0)
-    return weight / weight.sum()
+    return eq, opinion, T * P + J * P + N + R
