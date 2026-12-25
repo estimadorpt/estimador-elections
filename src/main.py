@@ -190,7 +190,9 @@ def fit_model(args):
             draws=args.draws, 
             tune=args.tune, 
             target_accept=args.target_accept, 
-            max_treedepth=12 # Increase max_treedepth
+            max_treedepth=12, # Increase max_treedepth
+            chains=args.chains,
+            random_seed=args.seed # np.random.seed does not reach PyMC's sampler
         )
         
         # Calculate elapsed time
@@ -638,8 +640,8 @@ def cross_validate(args):
             elections_model = ElectionsFacade(
                 election_date=election_date,
                 model_class=StaticBaselineElectionModel,
-                baseline_timescales=args.baseline_timescales,
-                election_timescales=args.election_timescales,
+                baseline_timescales=args.baseline_timescale,
+                election_timescales=args.election_timescale,
                 debug=args.debug
             )
             
@@ -648,7 +650,9 @@ def cross_validate(args):
                 elections_model.run_inference(
                     draws=args.draws,
                     tune=args.tune,
-                    target_accept=0.9
+                    target_accept=0.9,
+                    chains=args.chains,
+                    random_seed=args.seed
                 )
                 
                 # Save the inference results
@@ -670,10 +674,6 @@ def cross_validate(args):
                     'status': 'failed'
                 })
                 
-            # Save plots - Comment out the call
-            if not args.fast:
-                # save_plots(elections_model, election_dir)
-                print(f"Plot generation skipped for {election_date} (plots commented out).")
         
         # Summarize cross-validation results
         if cv_results:
@@ -1504,7 +1504,8 @@ def compare_forecasts_mode(args):
         if args.debug:
             traceback.print_exc()
 
-def main(args=None):
+def build_parser() -> argparse.ArgumentParser:
+    """Every option of the command line, with its default."""
     parser = argparse.ArgumentParser(description="Election Model CLI")
 
     def _parse_years_list(value: str) -> List[int]:
@@ -1772,6 +1773,11 @@ def main(args=None):
         help="Paths to ERC municipal poll parquet files to integrate into the municipal model",
     )
 
+    return parser
+
+
+def main(args=None):
+    parser = build_parser()
     args = parser.parse_args(args)
     
     # --- Argument Validation ---

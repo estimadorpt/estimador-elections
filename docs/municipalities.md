@@ -39,9 +39,9 @@ true as often as they said:
 | chance given to the favourite | places | came first |
 |---|---|---|
 | 50 to 60% | 163 | 54% |
-| 60 to 70% | 190 | 70% |
-| 70 to 80% | 188 | 78% |
-| 80 to 90% | 235 | 83% |
+| 60 to 70% | 186 | 69% |
+| 70 to 80% | 190 | 78% |
+| 80 to 90% | 237 | 84% |
 | 90 to 97% | 261 | 95% |
 | over 97% | 472 | 100% |
 
@@ -58,7 +58,11 @@ most.
 - **A place's last surprise says nothing about its next one.** Tested on four pairs of elections: the
   slopes change sign. So no local momentum is used.
 - **JPP** stands for "other lists" in Madeira, with the part of their votes it had last time in each
-  municipality. No national poll measures it.
+  municipality. No poll measures it, so it keeps its last share there, with a 90% margin of about 4
+  points either way: from 2015 to 2025 its share moved by 2.2 points with the region and by 1.1 more in
+  each place (`HOME_LIST_SD`; margins of that size, each election left out in turn, held 100%, 100%,
+  80% and 70% of its results, so they may be a little narrow). Until 25 December 2026 it moved with the
+  small lists of the whole country, which gave it 3 to 38% in Santa Cruz.
 - **Local lists and local candidates** cannot be seen. Ventura's vote in Penamacor, where his opponent
   António José Seguro comes from, lowers Chega there by about three points.
 
@@ -71,4 +75,6 @@ most.
   citizens who live there, the municipalities with the most similar inhabitants, and how far the vote
   is from what the inhabitants suggest. Written by `python -m src.election_night.municipality_files
   --web …` after an election or a census. Shares add the PSD and the CDS as AD in every year; who came
-  first is read from the lists as they stood (in 2009 the PS won with the two apart).
+  first is read from the lists as they stood (in 2009 the PS won with the two apart), and two lists with
+  the same votes are written "AD=PS": it happened in Nordeste in 2009, in Crato in 2011 and in ten
+  parishes in 2025. JPP has its own shares in the ten municipalities where it had 5% or more (`other`).

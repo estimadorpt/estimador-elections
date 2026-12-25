@@ -13,7 +13,7 @@ Key responsibilities:
 from __future__ import annotations
 
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Dict, Iterable, List, Mapping, Optional, Sequence, Tuple, Set
 
 import arviz as az
@@ -91,6 +91,8 @@ class MunicipalCouplingDataset:
     national_clr: pd.DataFrame
     district_offsets: pd.DataFrame
     donor_weights: pd.DataFrame
+    # Who ran together: election year -> municipality code -> list name -> its parties
+    coalition_mappings: Dict[int, Dict[str, Dict[str, List[str]]]] = field(default_factory=dict)
 
     def get_training_splits(
         self,
@@ -912,6 +914,7 @@ def build_municipal_coupling_dataset(
         national_clr=national_clr,
         district_offsets=district_offsets,
         donor_weights=donor_weights,
+        coalition_mappings=coalition_aliases,
     )
 
 

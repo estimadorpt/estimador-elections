@@ -21,6 +21,7 @@ import os
 import sys
 import subprocess
 import tempfile
+import shlex
 import shutil
 import time
 from pathlib import Path
@@ -34,6 +35,9 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '../../'))
 from src.data.dataset import ElectionDataset
 from src.models.elections_facade import ElectionsFacade
 from src.models.dynamic_gp_election_model import DynamicGPElectionModel
+
+# The pipeline runs in the environment the tests run in (the same one under `pixi run test`)
+PYTHON = shlex.quote(sys.executable)
 
 
 @dataclass
@@ -348,7 +352,7 @@ class TestCurrentSystemBehavior:
         
         # Step 1: Train model
         train_cmd = (
-            f"pixi run python -m src.main "
+            f"{PYTHON} -m src.main "
             f"--mode train "
             f"--model-type dynamic_gp "
             f"--election-date {election_date} "
@@ -361,14 +365,13 @@ class TestCurrentSystemBehavior:
         train_time, train_returncode = self._run_pipeline_command(train_cmd, "Integration test training")
         assert train_returncode == 0, "Training failed in integration test"
         
-        # Find the generated training directory
-        train_dirs = list(test_output_dir.glob("dynamic_gp_run_*"))
-        assert len(train_dirs) == 1, f"Expected 1 training dir, found {len(train_dirs)}"
-        actual_train_dir = train_dirs[0]
+        # A run given an --output-dir is written straight into it
+        actual_train_dir = test_output_dir
+        assert (actual_train_dir / "trace.zarr").exists(), f"No trace saved in {actual_train_dir}"
         
         # Step 2: Generate predictions
         predict_cmd = (
-            f"pixi run python -m src.main "
+            f"{PYTHON} -m src.main "
             f"--mode predict "
             f"--load-dir {actual_train_dir}"
         )
@@ -378,7 +381,7 @@ class TestCurrentSystemBehavior:
         
         # Step 3: Generate visualizations
         viz_cmd = (
-            f"pixi run python -m src.main "
+            f"{PYTHON} -m src.main "
             f"--mode viz "
             f"--load-dir {actual_train_dir}"
         )
@@ -480,7 +483,7 @@ class TestCurrentSystemBehavior:
             output_dir = self.temp_output_dir / f"deterministic_test_{i}"
             
             train_cmd = (
-                f"pixi run python -m src.main "
+                f"{PYTHON} -m src.main "
                 f"--mode train "
                 f"--model-type dynamic_gp "
                 f"--election-date 2024-03-10 "
@@ -493,10 +496,9 @@ class TestCurrentSystemBehavior:
             _, returncode = self._run_pipeline_command(train_cmd, f"Deterministic test {i+1}")
             assert returncode == 0, f"Training {i+1} failed"
             
-            train_dirs = list(output_dir.glob("dynamic_gp_run_*"))
-            assert len(train_dirs) == 1
-            
-            output = self._load_pipeline_output(train_dirs[0])
+            # A run given an --output-dir is written straight into it
+            output = self._load_pipeline_output(output_dir)
+            assert output.fit_metrics, f"Training {i+1} saved no fit metrics in {output_dir}"
             outputs.append(output)
         
         # Compare outputs - they should be very similar
@@ -522,7 +524,7 @@ class TestCurrentSystemBehavior:
         output_dir = self.temp_output_dir / "performance_test"
         
         train_cmd = (
-            f"pixi run python -m src.main "
+            f"{PYTHON} -m src.main "
             f"--mode train "
             f"--model-type dynamic_gp "
             f"--election-date 2024-03-10 "
@@ -594,8 +596,9 @@ class TestSystemRegressionDetection:
         
         # Coordinate factorizations should be identical
         for i in range(1, len(datasets)):
-            assert datasets[0].unique_pollsters == datasets[i].unique_pollsters, f"Pollster coordinates differ (run {i})"
-            assert datasets[0].unique_elections == datasets[i].unique_elections, f"Election coordinates differ (run {i})"
+            # pandas indexes: == compares them item by item, so compare them as lists, order included
+            assert list(datasets[0].unique_pollsters) == list(datasets[i].unique_pollsters), f"Pollster coordinates differ (run {i})"
+            assert list(datasets[0].unique_elections) == list(datasets[i].unique_elections), f"Election coordinates differ (run {i})"
             assert datasets[0].political_families == datasets[i].political_families, f"Party coordinates differ (run {i})"
         
         print("✅ Coordinate factorization stability validated")

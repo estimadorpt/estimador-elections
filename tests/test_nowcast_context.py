@@ -149,6 +149,23 @@ def test_seats_are_the_runs_own_and_all_230(run_dir):
     assert drawn.mean().to_dict() == pytest.approx(shown[PARTIES].mean().to_dict())
 
 
+def test_the_chances_of_each_seat_add_up_to_the_estimate(run_dir):
+    seats = Seats(str(run_dir))
+    circles = seats.chances()
+    assert len(circles) == 20 and sum(c["seats"] for c in circles.values()) == 226
+    total = dict.fromkeys(PARTIES, 0.0)
+    for circle in circles.values():
+        for party, reached in circle["at_least"].items():
+            assert reached == sorted(reached, reverse=True) and 0 < reached[0] <= 1
+            total[party] += sum(reached)
+        # one of the parties takes every seat, so the chances add up to the seats
+        assert sum(map(sum, circle["at_least"].values())) == pytest.approx(
+            circle["seats"], abs=0.01
+        )
+    home = seats.draw(seats.national).mean() - np.mean(seats.abroad, axis=0)
+    assert [total[p] for p in PARTIES] == pytest.approx(list(home), abs=0.01)
+
+
 def test_seats_refuse_a_run_they_cannot_reproduce(run_dir, tmp_path):
     (tmp_path / "national_draws.npy").write_bytes(
         (run_dir / "national_draws.npy").read_bytes()

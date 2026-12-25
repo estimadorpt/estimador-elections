@@ -131,6 +131,19 @@ def test_the_exporter_adds_an_estimate_and_what_was_published_since(checkout):
     ]
 
 
+def test_an_older_run_published_again_does_not_hide_a_date_the_history_lacks(checkout):
+    _commit(checkout, "2030-01-02")
+    rebuild(str(checkout))
+    _commit(checkout, "2030-01-05")  # its history file failed that day
+    _commit(checkout, "2030-01-02")  # then somebody went back to the earlier run
+    _put(checkout, "2030-01-09")
+    assert [e["date"] for e in add(str(checkout))] == [
+        "2030-01-02",
+        "2030-01-05",
+        "2030-01-09",
+    ]
+
+
 def test_with_no_history_yet_it_starts_from_the_log(checkout):
     _commit(checkout, "2030-01-02")
     _commit(checkout, "2030-01-02", {"PS": 0.5, "CH": 0.3, "AD": 0.2})

@@ -159,7 +159,9 @@ def _load(web: str, name: str):
 
 
 def published(web: str, ref: str = "HEAD", after: str = "") -> list[dict]:
-    """The estimates in the checkout's git log, oldest first; with `after`, only the ones of a later date."""
+    """The estimates in the checkout's git log, oldest first; with `after`, only the ones of a later date. The log is
+    read to its end: an older run published again (`--publish-run`) may sit above a date the history still lacks.
+    """
 
     def git(*args: str) -> str:
         return subprocess.run(
@@ -170,7 +172,7 @@ def published(web: str, ref: str = "HEAD", after: str = "") -> list[dict]:
     for commit in git("log", "--format=%H", ref, "--", NOWCAST).split():
         nowcast = json.loads(git("show", f"{commit}:{NOWCAST}"))
         if nowcast["run"]["as_of"] <= after:
-            break
+            continue
         if not any(e["date"] == nowcast["run"]["as_of"] for e in estimates):
             estimates.append(
                 entry(nowcast, json.loads(git("show", f"{commit}:{DRAWS}")))

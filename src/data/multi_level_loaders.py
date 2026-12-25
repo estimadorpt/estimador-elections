@@ -18,6 +18,32 @@ from src.data.geographic_mapping import (
 from src.data.coalition_manager import get_default_coalition_manager
 
 
+def fill_from_codes(parish_df: pd.DataFrame, geographic_mapping: pd.DataFrame) -> pd.DataFrame:
+    """
+    Give every parish the table does not know its district and municipality, from its own code.
+
+    The table lists the 3,092 parishes that have voted since 2013. In 2009 and 2011 there were 4,260,
+    and the 2,063 merged since then, with half the country's votes, would otherwise have no district and
+    be left out of every total by district or municipality.
+    """
+    unknown = parish_df['district_name'].isna()
+    if not unknown.any():
+        return parish_df
+    codes = parish_df.loc[unknown, 'territory_code'].str.extract(r'^LOCAL-(\d{2})(\d{2})(\d{2})$')
+    names = geographic_mapping.drop_duplicates('district_code').set_index('district_code')['district_name']
+    districts = pd.to_numeric(codes[0]).map(names)
+    if districts.isna().any():
+        raise ValueError(f"no district for {parish_df.loc[districts.index[districts.isna()], 'territory_code'].tolist()[:5]}")
+    parish_df = parish_df.copy()
+    parish_df.loc[unknown, 'district_name'] = districts
+    parish_df.loc[unknown, 'district_code'] = codes[0].astype(int)
+    parish_df.loc[unknown, 'municipality_code'] = codes[1].astype(int)
+    parish_df.loc[unknown, 'parish_code'] = codes[2]
+    parish_df.loc[unknown, 'full_municipality_id'] = codes[0] + '-' + codes[1]
+    parish_df.loc[unknown, 'full_parish_id'] = codes[0] + '-' + codes[1] + '-' + codes[2]
+    return parish_df
+
+
 def load_parish_level_results(
     election_dates: List[str], 
     political_families: List[str],
@@ -86,6 +112,7 @@ def load_parish_level_results(
             on='territory_code',
             how='left'
         )
+        parish_df = fill_from_codes(parish_df, geographic_mapping)
         
         # Map party columns to standard political families using coalition manager
         parish_df = coalition_manager.map_election_data_columns(

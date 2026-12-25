@@ -12,7 +12,7 @@ add up to 230, or shares that do not add up to 1.
 Written under the web checkout:
 
     public/data/elections/legislative-nowcast/nowcast.json          what the page prints
-    public/data/elections/legislative-nowcast/district_forecast.json  mean district shares
+    public/data/elections/legislative-nowcast/district_forecast.json  per district, mean shares and the chances of each party's first, second... seat
     public/data/elections/legislative-nowcast/contested_summary.json  per-district seat changes
     public/data/elections/legislative-nowcast/municipalities.json   shares and chances in the 308 municipalities
     public/data/elections/legislative-nowcast/context.json          what stands behind the estimate, and what-ifs on the seats
@@ -225,10 +225,11 @@ def _num(value: str) -> Optional[float]:
         return None
 
 
-def polls_since(run_dir: str, previous: str) -> list[dict]:
+def polls_since(run_dir: str, previous: str, as_of: Optional[str] = None) -> list[dict]:
     """The polls since the last election the loader keeps (load_wikipedia_polls' rules: a sample
     size, a fieldwork end and modelled shares adding to 50 or more; one row per pollster and
-    fieldwork end, Wikipedia's first), as published (shares of each poll's own total)."""
+    fieldwork end, Wikipedia's first), as published (shares of each poll's own total). A poll dated after
+    `as_of` (a mistyped year) is left out, as the model leaves it out."""
     with open(os.path.join(run_dir, "input_polls.csv"), encoding="utf-8") as f:
         raw = list(csv.DictReader(f))
     raw.sort(key=lambda r: (r.get("source") or "wikipedia") != "wikipedia")  # stable: Wikipedia's rows first
@@ -243,7 +244,7 @@ def polls_since(run_dir: str, previous: str) -> list[dict]:
         if key in seen:
             continue
         seen.add(key)
-        if end <= previous:
+        if end <= previous or (as_of and end > as_of):
             continue
         shares = {p: round(v / 100, 4) for p in POLL_PARTY_COLUMNS if (v := _num(r.get(p, ""))) is not None}
         rows.append(
@@ -273,7 +274,9 @@ def beside(name: str, make: Callable[[], dict]) -> Optional[dict]:
     """A file the page shows beside the estimate. It never holds the estimate back: None when it fails, and the
     site dates the old one by its own run or leaves its block out."""
     try:
-        return make()
+        made = make()
+        json.dumps(made, allow_nan=False)  # what JSON cannot hold would stop the writing, or the site's check, later
+        return made
     except Exception as e:  # whatever it is, the estimate goes out
         print(f"note: no new {name} ({type(e).__name__}: {e})", file=sys.stderr)
         return None
@@ -291,6 +294,17 @@ def context(run_dir: str, previous: str) -> dict:
     from src.nowcast_context import build as build_context
 
     return build_context(run_dir, previous)
+
+
+def seat_chances(run_dir: str) -> dict:
+    """How often each party elects at least one, two, three... deputies in each circle (`src/nowcast_context.py`)."""
+    from src.nowcast_context import Seats
+
+    return Seats(run_dir).chances()
+
+
+def with_chances(districts: list[dict], chances: dict) -> list[dict]:
+    return [{**row, **chances[row["district_name"]]} for row in districts]
 
 
 def published(web: str) -> dict:
@@ -317,7 +331,7 @@ def build(run_dir: str, code_dir: str = ".", fit_code: Optional[str] = None) -> 
     draws = np.load(os.path.join(run_dir, "national_draws.npy"))
     seats = attach_vote_shares(seats, draws, parties)
     national = national_rows(run_dir, parties)
-    polls = polls_since(run_dir, previous)
+    polls = polls_since(run_dir, previous, run.get("as_of"))
     model_count = int(run.get("n_polls_since_last_election", -1))
     if not polls or abs(len(polls) - model_count) > MAX_POLL_COUNT_GAP:
         raise ExportRefused(f"input_polls.csv lists {len(polls)} polls since {previous}, the model read {model_count}")
@@ -354,9 +368,11 @@ def build(run_dir: str, code_dir: str = ".", fit_code: Optional[str] = None) -> 
         "trend": trend_series(run_dir, previous),
         "polls": polls,
     }
+    districts = district_forecast(run_dir, run, parties)
+    districts = beside("chances of each seat", lambda: with_chances(districts, seat_chances(run_dir))) or districts
     files = {
         os.path.join(PUBLIC_DIR, "nowcast.json"): nowcast,
-        os.path.join(PUBLIC_DIR, "district_forecast.json"): district_forecast(run_dir, run, parties),
+        os.path.join(PUBLIC_DIR, "district_forecast.json"): districts,
         os.path.join(PUBLIC_DIR, "contested_summary.json"): contested,
         os.path.join(BUILD_ONLY_DIR, "seat_forecast_simulations.json"): seats,
     }

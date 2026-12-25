@@ -1,13 +1,13 @@
 import os
+import numpy as np
 import pytest
 import tempfile
 import shutil
 from datetime import datetime
-import argparse
 import glob
 
-from src.main import fit_model, load_model, cross_validate
-from src.config import DEFAULT_BASELINE_TIMESCALE, DEFAULT_ELECTION_TIMESCALES
+from src.data.dataset import ElectionDataset
+from src.main import build_parser, fit_model, load_model, cross_validate
 
 @pytest.fixture
 def test_args():
@@ -15,19 +15,16 @@ def test_args():
     # Create a temporary directory
     temp_dir = tempfile.mkdtemp()
     
-    # Basic args that all tests will use - use minimal values
-    args = argparse.Namespace(
-        election_date='2024-03-10',  # Most recent election
-        baseline_timescales=[DEFAULT_BASELINE_TIMESCALE],
-        election_timescales=[30],  # Use only one timescale to simplify model
-        draws=1,  # Absolute minimum for testing
-        tune=1,   # Absolute minimum for testing
-        debug=False,  # Disable debug output to reduce logging
-        fast=True,  # Skip plots and diagnostics
-        notify=False,
-        cutoff_date=None,
-        output_dir=temp_dir
-    )
+    # Basic args that all tests will use - use minimal values. They come from the command line's own
+    # parser, so an option the modes read and the command line does not have fails here too.
+    args = build_parser().parse_args([
+        '--mode', 'train',
+        '--election-date', '2024-03-10',
+        '--draws', '1',  # Absolute minimum for testing
+        '--tune', '1',   # Absolute minimum for testing
+        '--chains', '1',
+        '--output-dir', os.path.join(temp_dir, 'run'),
+    ])
     
     yield args
     
@@ -37,7 +34,7 @@ def test_args():
 @pytest.mark.optional
 def test_fit_mode(test_args):
     """Test that fit mode runs without errors"""
-    test_args.mode = 'fit'
+    test_args.mode = 'train'
     
     # Run fit_model
     model = fit_model(test_args)
@@ -54,27 +51,25 @@ def test_fit_mode(test_args):
 def test_load_mode(test_args):
     """Test that load mode runs without errors"""
     # First fit a model to load
-    test_args.mode = 'fit'
+    test_args.mode = 'train'
     fitted_model = fit_model(test_args)
     assert fitted_model is not None
     
-    # Find the timestamp directory with the trace
-    result_dirs = [d for d in os.listdir(test_args.output_dir) 
-                  if os.path.isdir(os.path.join(test_args.output_dir, d)) and
-                  os.path.exists(os.path.join(test_args.output_dir, d, 'trace.zarr'))]
-    assert len(result_dirs) > 0, f"No directories with trace.zarr found in {test_args.output_dir}"
+    # A run given an --output-dir is written straight into it
+    assert os.path.exists(os.path.join(test_args.output_dir, 'trace.zarr'))
     
-    # Now test loading from the first result directory
-    test_args.mode = 'load'
-    test_args.load_dir = os.path.join(test_args.output_dir, result_dirs[0])
-    
-    loaded_model = load_model(test_args)
+    # Now test loading from it, as viz, diagnose and predict do
+    loaded_model = load_model(test_args, test_args.output_dir)
     
     # Basic assertions
     assert loaded_model is not None
-    assert loaded_model.trace is not None
-    assert hasattr(loaded_model.model, 'model')
-    assert loaded_model.model.model is not None
+    assert loaded_model.model_instance is not None
+    
+    # Every draw comes back as it was saved; the PyMC model is only built again to fit
+    saved = fitted_model.trace.posterior
+    assert set(loaded_model.trace.posterior.data_vars) == set(saved.data_vars)
+    for name in saved.data_vars:
+        np.testing.assert_array_equal(loaded_model.trace.posterior[name].values, saved[name].values, err_msg=name)
 
 @pytest.mark.optional
 def test_cross_validate_mode(test_args):
@@ -89,8 +84,8 @@ def test_cross_validate_mode(test_args):
     cv_results = cross_validate(test_args)
     
     # Basic assertions
-    assert cv_results is not None
-    assert len(cv_results) > 0
+    assert [r['election_date'] for r in cv_results] == ElectionDataset.historical_election_dates
+    assert {r['status'] for r in cv_results} == {'completed'}, cv_results
     assert os.path.exists(os.path.join(test_args.output_dir, 'cross_validation'))
     assert os.path.exists(os.path.join(test_args.output_dir, 'cross_validation', 'cross_validation_results.csv'))
 
@@ -101,23 +96,21 @@ def test_all_modes_sequential(test_args):
     test_args.tune = 1
     
     # 1. First fit a model
-    test_args.mode = 'fit'
+    test_args.mode = 'train'
     fitted_model = fit_model(test_args)
     assert fitted_model is not None
     
-    # Find the result directory to load from
-    result_dirs = [d for d in os.listdir(test_args.output_dir) 
-                  if os.path.isdir(os.path.join(test_args.output_dir, d)) and
-                  os.path.exists(os.path.join(test_args.output_dir, d, 'trace.zarr'))]
-    assert len(result_dirs) > 0
+    # A run given an --output-dir is written straight into it
+    assert os.path.exists(os.path.join(test_args.output_dir, 'trace.zarr'))
     
-    # 2. Then load it
-    test_args.mode = 'load'
-    test_args.load_dir = os.path.join(test_args.output_dir, result_dirs[0])
-    loaded_model = load_model(test_args)
+    # 2. Then load it, as viz, diagnose and predict do
+    loaded_model = load_model(test_args, test_args.output_dir)
     assert loaded_model is not None
+    assert loaded_model.trace is not None
     
     # 3. Finally run cross-validation
     test_args.mode = 'cross-validate'
     cv_results = cross_validate(test_args)
-    assert cv_results is not None 
+    # cross_validate returns [] when it stops, and marks an election it could not fit as failed
+    assert [r['election_date'] for r in cv_results] == ElectionDataset.historical_election_dates
+    assert {r['status'] for r in cv_results} == {'completed'}, cv_results

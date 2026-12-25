@@ -224,6 +224,17 @@ def test_the_lead_is_signed_towards_the_second_party_and_a_tie_counts_half():
     assert lead["votes"][0] < lead["votes"][1] < lead["votes"][2]
 
 
+def test_the_mean_lead_stays_inside_its_range_when_nearly_every_draw_agrees():
+    # At 22:00 of 2019 most draws had PS 24 seats ahead and a few 25 or 26: a mean of 24.1 with a range of 24
+    # to 24, which the page takes for a broken file.
+    share, z = np.full((100, 9), 0.1), np.full((100, 9), 20)
+    z[:, 0], z[:3, 0] = 82, 80  # AD
+    z[:, 1] = 106  # PS
+    assert (z[:, 0] - z[:, 1]).mean() < -24
+    low, mean, high, _ = leads(share, z)["PS-AD"]["seats"]
+    assert low == mean == high == -24
+
+
 # --- the clock of 2019 ---
 
 
