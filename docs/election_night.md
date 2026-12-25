@@ -34,7 +34,9 @@ guide to the result.
    (and an exit poll, if one is given) enter last, as measurements of the national total, so they fade by
    themselves as the count grows.
 5. **Seats.** 4,000 draws of votes by constituency go through D'Hondt. PSD and CDS are one party
-   throughout (AD), but where they stood apart (2019, most of 2022) the seats are those of two lists.
+   throughout (AD), but where they stood apart (2019, most of 2022) the seats are those of two lists. How
+   AD's votes divide between the two starts from the last time CDS stood there and rests on it less and
+   less as the constituency fills up, so a complete count gives the official seats.
 6. **The needle.** For each pair of the three big parties, how far ahead the second is in votes and in
    seats: the mean, the 90% range and the chance of being ahead (`export_web.leads`). The page puts the
    needle between the two parties likeliest to win.
@@ -58,7 +60,7 @@ five nights of the largest error on the big parties, in points (three simulated 
 `regression` is a ridge regression of the change on past vote, size, turnout, census traits and
 constituency, close to what the Washington Post's elex-model does with its default settings.
 
-- Seats in the wrong party, of 226: 11.1 before the count, 5.5 at 1%, 3.7 at 5%, 2.2 at 20%, 0.9 at 50%.
+- Seats in the wrong party, of 226: 11.1 before the count, 5.5 at 1%, 3.7 at 5%, 2.2 at 20%, 1.0 at 50%.
 - The 90% margins held 84 to 92% of the time up to a third of the count, 90 to 99% after it.
 - The real winner in seats had 98% or more from 0.5% counted in four of the nights. In 2024, when AD and
   PS finished two seats apart, one replay gave the runner-up 80% at 5% counted.
@@ -110,24 +112,31 @@ Largest error on the two big parties, in points:
 
 1. **Once the ballot is known** (weeks before): `--places` in estimador-data fetches the parishes and the
    ballot. `live --once` then says whether a party has no list that this code knows (`--list
-   'PPD/PSD.IL=AD'`), and which official parishes are not on the map. Parties that stand together are
-   given with `--joint IL=AD`, and the seats of each constituency with `--seats` when they change.
+   'PPD/PSD.IL=AD'`), and which official parishes are not on the map. It also stops at a coalition that
+   would be counted among the other lists although a party's acronym is in its name: AD's changes from the
+   mainland to the islands. Parties that stand together are given with `--joint IL=AD`, and the seats of
+   each constituency with `--seats` when they change.
 2. **In the days before**, the site. The live files need a public https folder that lets estimador.pt read
-   them (CORS), sends an ETag and is not cached for more than a few seconds. Its address and the day of
-   the vote go in estimador-web's `src/lib/config/live-night.ts`, and its host on `/privacidade`. By
-   midnight before the eve: `HOMEPAGE = { mode: 'night' }` is online, `pt.estimador.nowcast` is stopped on the Mac and the
-   social posts are held, because nothing new that comes from polls may be published until 20:00 on the day.
+   them (CORS) and their `Date` header (`Access-Control-Expose-Headers: Date`: the page tells how old the
+   figures are by the server's clock, not the reader's), sends an ETag and is not cached for more than a
+   few seconds. Its address and the day of the vote go in estimador-web's `src/lib/config/live-night.ts`,
+   and its host on `/privacidade`. By midnight before the eve: `HOMEPAGE = { mode: 'night' }` is online,
+   `pt.estimador.nowcast` is stopped on the Mac and the social posts are held, because nothing new that
+   comes from polls may be published until 20:00 on the day.
 3. **On the day**, start both, and the copy to where the page reads (`--then './copy.sh'`, run after each
-   write). Nothing that comes from polls may be published from midnight before the eve of the vote until
-   the last polls close, at 20:00 in Lisbon (Lei 10/2000, articles 1 and 10), so until then `live.json`
-   only says when it opens.
+   write; one that takes over a minute is ended and left for the next). Nothing that comes from polls may
+   be published from midnight before the eve of the vote until the last polls close, at 20:00 in Lisbon
+   (Lei 10/2000, articles 1 and 10), so until then `live.json` only says when it opens.
 4. **At 20:00** the televisions publish their exit polls: write their average in the `--exit-poll` file,
-   with how far each may be off, and the projection takes it in.
+   with how far each may be off, and the projection takes it in. A slip in that file is reported and the
+   projection goes on without it.
 5. **During the night** nothing needs doing. A parish is left out, and named on the page, while its votes
    do not add up or are more than `STRANGE` = 4 standard deviations from what was expected of it. Of the
    15,409 parish results of the five nights four are; AD's votes typed under another list are in 97% of
    parishes, PS and CDU swapped in 54 to 85%. A parish withdrawn or corrected is taken as it now stands.
-   Both programs carry on where they stopped if started again.
+   Both programs carry on where they stopped if started again, and `live.py` refuses a `state.json` of
+   another election. The reader goes on asking while the official site is down, and asks at a slower pace
+   once it is told to. Both end by themselves two hours after the last change, once every parish is in.
 6. **Afterwards** estimador-data's `log.jsonl` holds the minute each parish came in: the second real clock,
    after that of 2019.
 
@@ -135,15 +144,21 @@ The official map has 3,259 parishes since 2025, against the 3,092 used here: `pa
 (`scripts/build_official_map.py`) says which one each belongs to, checked by the number of voters. A
 parish that was split counts once all its parts are in.
 
-**Rehearsed on 24 December 2026**, with a stand-in for the official site at twenty times the clock
-(`rehearsal.py`, which gives the commands). An update takes 3 to 6 seconds.
+**Rehearsed on 25 December 2026**, with a stand-in for the official site at twenty times the clock
+(`rehearsal.py`, which gives the commands) and the page open throughout. An update takes 1 to 5 seconds.
 
 | night | at first | 21:00 | 21:30 | end |
 |---|---|---|---|---|
-| 2019, at its own times | 0.3 at 6% | 0.7 at 27% | 0.1 at 47% | the official votes and seats |
-| 2025, on the new map, five typing errors planted | 0.4 at 6% | 0.3 at 28% | 0.1 at 47% | the official votes and seats |
+| 2019, at its own times | 0.4 at 1% | 0.8 at 15% | 0.5 at 43% | the official votes and seats |
+| 2025, on the new map, five typing errors planted | 2.7 at 0.2% | 0.1 at 12% | 0.1 at 45% | the official votes and seats |
 
-The figures are the largest error on the big parties, in points. All five planted errors were caught.
+The figures are the largest error on the big parties, in points, and the share of the votes counted. In 2019
+PS and AD had their final seats from 21:34 on. In 2025 none of the three big parties was more than 3 seats off
+from 20:19 on, and all three were right from 21:46, but for one seat of the AD's at 22:32. The five planted
+errors were caught, and let in once corrected. In the night of 2025 both programs were killed and started
+again and the site stopped answering for eight minutes; the moments before that stayed on the page and the
+count caught up. The rehearsals stopped the page twice: for a mean a hair outside its own margin, and for a
+file whose time was behind the one before it. Both are corrected.
 
 ## What to keep in mind
 
@@ -161,8 +176,8 @@ The figures are the largest error on the big parties, in points. All five plante
 - **Exit polls** are optional (`Night.draws(exit_poll=…)`) and the published replay does not use them. On
   these nights they cut the error before the count from 3.3 to 1.8 points and changed little after 2%.
 - **Emigration** (4 seats) is counted days later and is not projected.
-- **"Other lists"** compete for seats with the share their largest list had last time in that
-  constituency, so JPP can win its seat in Madeira.
+- **"Other lists"** compete for seats with the largest of them. Its part of their votes is last time's in
+  that constituency until the count says better, so JPP can win its seat in Madeira.
 
 ## Commands
 

@@ -1,18 +1,27 @@
 """The projection fed by the official count, as on a real night (src/election_night/live.py)."""
 
 import json
+import time
 from dataclasses import replace
 from datetime import datetime, timedelta
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
 
 from src.election_night import live as L
 from src.election_night.export_web import moment
-from src.election_night.parishes import CATEGORIES, PARTIES, largest_other, transition
-from src.election_night.projection import Night
+from src.election_night.parishes import (
+    _NOT_LISTS,
+    CATEGORIES,
+    PARTIES,
+    _lists,
+    largest_other,
+    transition,
+)
+from src.election_night.projection import Night, seats
 from src.election_night.rehearsal import OPENS, Site
-from src.election_night.replay import polls_before, seats_by_district
+from src.election_night.replay import cds_part, polls_before, result, seats_by_district
 
 SOUTH = ("02", "07", "12")  # Beja, Évora, Portalegre: small enough for a quick test
 SEATS = {d: seats_by_district(2025)[d] for d in SOUTH}
@@ -76,6 +85,9 @@ def test_a_live_night_says_what_the_replay_says(south, rows):
             r["parties"][party]["share"], abs=2e-4
         )
         assert m["parties"][party]["seats"] == r["parties"][party]["seats"]
+    for row in m["parties"].values():  # a margin holds the figure printed beside it
+        assert row["low"] <= row["share"] <= row["high"]
+        assert row["seatsLow"] <= row["seats"] <= row["seatsHigh"]
 
 
 def test_it_knows_nothing_of_the_votes_before_they_are_published(south):
@@ -256,3 +268,140 @@ def test_the_stand_in_answers_as_the_official_site_does():
     assert (
         votes + counted["blankVotes"] + counted["nullVotes"] == counted["totalVoters"]
     )
+
+
+@pytest.mark.parametrize("first, year", [(2015, 2019), (2019, 2022), (2024, 2025)])
+def test_with_every_vote_in_the_seats_are_the_official_ones(first, year):
+    # in 2022 the vote of 2019 still weighed on PSD and CDS's shares of Lisboa: a seat went to PS
+    t = transition(first, year)
+    names, number = np.unique(t.district, return_inverse=True)
+    voters = SimpleNamespace(voters=t.votes1.sum(1))
+    n = SimpleNamespace(t=t, p=voters, district_names=names, district_no=number)
+    everywhere = np.ones(len(t), bool)
+    d = _lists(year)
+    alone = [c for c in d.columns if c not in _NOT_LISTS and L.column_of(c) is None]
+    by_place = d[alone].fillna(0).groupby(d.index.map(L.district_of)).sum()
+    others = {
+        L._plain(L.DISTRICTS[code]): {k: v for k, v in row.items() if v}
+        for code, row in by_place.iterrows()
+    }
+    count = SimpleNamespace(others=others, whole=everywhere)
+    live = SimpleNamespace(night=n, other_before=largest_other(first))
+    other = L.LiveNight._largest_other(live, count)
+    votes = np.array([[t.votes1[number == j].sum(0) for j in range(len(names))]])
+    ours = seats(votes, names, seats_by_district(year), other, cds_part(n, everywhere))
+    assert ours[0].sum(0).tolist() == [int(x) for x in result(year)[1]]
+
+
+def test_a_roll_typed_wrong_does_not_weigh_on_what_is_still_out(south, rows):
+    live = a_night(south)
+    big = rows[-1]
+    rest = rows[-60:-1]
+    without = live.take_in(state(rest))
+    typed = {**big, "roll": 10 * big["roll"]}
+    held = live.take_in(state([*rest, typed], "19:15"))
+    assert [h["why"] for h in live.held] == ["unlike"]
+    assert held["counted"] == without["counted"]
+    for party in PARTIES:
+        assert held["parties"][party]["share"] == without["parties"][party]["share"]
+
+
+@pytest.mark.parametrize(
+    "typed", ['{"PS": [29.0, 1.5],}', '{"Livre": [6, 1]}', '{"PS": 29.0}', "", "[29]"]
+)
+def test_a_slip_in_the_exit_poll_does_not_stop_the_night(south, tmp_path, typed):
+    (tmp_path / "exit.json").write_text(typed)
+    (tmp_path / "state.json").write_text('{"read_at": "2025-05-18T19:')  # half a file
+    said, out = [], tmp_path / "page"
+    L.follow(
+        a_night(south),
+        str(tmp_path / "state.json"),
+        str(out),
+        exit_poll=str(tmp_path / "exit.json"),
+        once=True,
+        tell=said.append,
+    )
+    assert any("NOT taken" in line for line in said)
+    assert len(json.loads((out / "live.json").read_text())["moments"]) == 1
+
+
+def test_a_copy_that_hangs_does_not_hold_the_night_nor_land_later(
+    tmp_path, monkeypatch
+):
+    monkeypatch.setattr(L, "THEN_AT_MOST", 0.3)
+    said, late = [], tmp_path / "late"
+    L.run_after(f"(sleep 1; touch {late}) & sleep 5", said.append)
+    assert any("did not end" in line for line in said)
+    time.sleep(1.2)
+    assert not late.exists(), "what it started has ended too"
+    L.run_after("echo no room >&2; exit 3", said.append)
+    assert "failed: no room" in said[-1]
+
+
+def test_one_vote_apart_is_not_the_same_place_on_the_axis(south, rows):
+    live = a_night(south)
+    live.take_in(state(rows[:1]))
+    live.take_in(state(rows[:2], "19:12"))
+    late = {
+        **rows[-1],
+        "votes": {**rows[-1]["votes"], "PS": rows[-1]["votes"]["PS"] - 1},
+    }
+    late["voters"] -= 1
+    live.take_in(state([*rows[:-1], late], "23:30"))
+    live.take_in(state(rows, "23:45"))
+    at = [m["at"] for m in live.moments]
+    assert at[0] == 0 < at[1] and at == sorted(set(at)) and at[-1] == 1
+
+
+def test_a_parish_the_map_does_not_know_does_not_keep_the_night_open(south, rows):
+    renamed = {**rows[3], "parish": "Freguesia Nova"}
+    everyone = {**state([*rows[:3], renamed, *rows[4:]], "23:30")}
+    live = a_night(south)
+    live.take_in(everyone)
+    assert not live.count.over
+    live = a_night(south)
+    live.take_in({**everyone, "parishes_total": len(rows)})
+    assert live.count.over and [h["why"] for h in live.held] == ["name"]
+
+
+def test_what_a_rehearsal_left_is_not_taken_for_tonight(south, rows, tmp_path):
+    path, out = tmp_path / "state.json", tmp_path / "page"
+    at = lambda day, hour: lambda: datetime(2025, 5, day, hour, tzinfo=L.LISBON)
+    ways = {"once": True, "tell": lambda said: None}
+    moments = lambda: len(json.loads((out / "live.json").read_text())["moments"])
+    path.write_text(json.dumps(state(rows[:60], "21:30")))
+    L.follow(a_night(south), str(path), str(out), clock=at(18, 23), **ways)
+    assert moments() == 2
+    path.unlink()  # the night itself: its file says 22:30, and it is 20:00 or the morning before
+    L.follow(a_night(south), str(path), str(out), clock=at(18, 20), **ways)
+    assert moments() == 1
+    L.follow(a_night(south), str(path), str(out), clock=at(18, 9), **ways)
+    assert moments() == 0
+
+
+def test_a_correction_that_leaves_the_totals_alone_is_taken_in(south, rows):
+    live = a_night(south)
+    slip = {**rows[5], "voters": rows[5]["voters"] + 300}
+    live.take_in(state([*rows[:5], slip, *rows[6:]], "23:30"))
+    assert [h["why"] for h in live.held] == ["sum"]
+    m = live.take_in(state(rows, "23:40"))
+    assert live.held == [] and m["counted"] == 1 and m["units"] == len(south)
+
+
+def test_a_coalition_with_another_name_in_one_constituency_stops_it_too(south):
+    ballot = the_count()[0]["votes"]
+    live = a_night(south)
+    assert live.unknown_parts(ballot) == []
+    islands = [*ballot, "PPD/PSD.CDS-PP.IL", "B.E./L"]
+    assert live.missing_parties(islands) == []
+    assert live.unknown_parts(islands) == ["PPD/PSD.CDS-PP.IL", "B.E./L"]
+    for year in L.REHEARSALS:
+        past = [c for c in _lists(year).columns if c not in _NOT_LISTS]
+        assert live.unknown_parts(past) == []
+
+
+def test_the_count_of_another_election_is_not_taken(south, rows, tmp_path):
+    path, how = tmp_path / "state.json", {"once": True, "tell": lambda said: None}
+    path.write_text(json.dumps({**state(rows[:3]), "date": "2019-10-06"}))
+    with pytest.raises(SystemExit, match="2019-10-06"):
+        L.follow(a_night(south), str(path), str(tmp_path / "page"), **how)

@@ -59,7 +59,8 @@ BIG = {
 }
 
 
-CDS_WEIGHT = 5000  # votes
+# In votes. With 100 the division itself comes out closer, but the seats of 2015, 2019 and 2022 no better.
+CDS_WEIGHT = 5000
 
 
 @lru_cache(maxsize=None)
@@ -86,11 +87,19 @@ def night(year: int, **options) -> Night:
     return Night(t, polls_before(year), absent=not_standing(t), **options)
 
 
+def still_to_come(n: Night, counted: np.ndarray) -> np.ndarray:
+    """The part of each constituency's expected voters whose parishes are not counted yet; exactly 0 for
+    one that is all in."""
+    of = lambda v: np.bincount(n.district_no, v, len(n.district_names))
+    return of(n.p.voters * ~counted) / of(n.p.voters)
+
+
 def cds_part(
     n: Night, counted: np.ndarray, stands: Optional[np.ndarray] = None
 ) -> Dict[str, float]:
     """The part of AD's votes that a CDS list of its own holds, in the constituencies where one stands:
-    the parishes counted so far, leaning on the last time it stood there (`CDS_WEIGHT` votes).
+    the parishes counted so far, leaning on the last time it stood there (`CDS_WEIGHT` votes, fewer as
+    the constituency fills up and none once it is all in).
     `stands` says where that is, a mask over the constituencies: the ballot is known before the vote.
     """
     here = lambda v, which: np.bincount(
@@ -100,8 +109,9 @@ def cds_part(
         stands = here(n.t.cds1, slice(None)) > 0
     own, both = here(n.t.cds1, counted), here(n.t.votes1[:, 0], counted)
     before = cds_before(n.t.second) if stands.any() else {}
+    lean = CDS_WEIGHT * still_to_come(n, counted)
     return {
-        d: (own[j] + CDS_WEIGHT * before.get(d, 0.15)) / (both[j] + CDS_WEIGHT)
+        d: (own[j] + lean[j] * before.get(d, 0.15)) / max(both[j] + lean[j], 1.0)
         for j, d in enumerate(n.district_names)
         if stands[j]
     }

@@ -355,7 +355,12 @@ class TestMunicipalDisaggregation:
 
 
 class TestCoalitionManagerMunicipal:
-    """Test municipal functionality of CoalitionManager."""
+    """Test municipal functionality of CoalitionManager.
+
+    The manager reads the lists that ran in each of the 308 municipalities in October 2025
+    (data/municipal_coalitions_2025.parquet), by municipality name. Until September 2025 it held two
+    invented examples under the codes 01-01 and 11-01 instead, which these tests used to ask for.
+    """
     
     def setup_method(self):
         """Set up test coalition manager."""
@@ -363,15 +368,19 @@ class TestCoalitionManagerMunicipal:
     
     def test_municipal_structure_loading(self):
         """Test that municipal structures are loaded correctly."""
-        # Test Aveiro structure
-        aveiro_structure = self.manager.get_municipal_structure('01-01')
-        assert aveiro_structure.municipality_id == '01-01'
-        assert 'PSD' in aveiro_structure.local_coalitions
-        assert 'CDS' in aveiro_structure.local_coalitions
+        # Every municipality has its own, on any machine: the file is the repository's
+        assert len(self.manager.municipal_structures) == 308
         
-        # Test Lisboa structure
-        lisboa_structure = self.manager.get_municipal_structure('11-01')
-        assert 'PSD_IL' in lisboa_structure.local_coalitions
+        # Test Espinho structure: PSD and CDS ran against each other
+        espinho_structure = self.manager.get_municipal_structure('Espinho')
+        assert espinho_structure.municipality_id == 'Espinho'
+        assert espinho_structure.local_coalitions['PPD/PSD'] == ['PSD']
+        assert espinho_structure.local_coalitions['CDS–PP'] == ['CDS']
+        
+        # Test Lisboa structure: PSD, CDS and IL ran together
+        lisboa_structure = self.manager.get_municipal_structure('Lisboa')
+        assert lisboa_structure.municipality_id == 'Lisboa'
+        assert set(lisboa_structure.local_coalitions['PPD/PSD.IL.CDS–PP']) == {'PSD', 'CDS', 'IL'}
         
         # Test fallback to default
         unknown_structure = self.manager.get_municipal_structure('99-99')
@@ -387,18 +396,20 @@ class TestCoalitionManagerMunicipal:
             'CH': 0.12
         }
         
-        # Test Aveiro (competing PSD vs CDS)
-        aveiro_predictions = self.manager.propagate_national_to_municipal(national_polls, '01-01')
-        assert aveiro_predictions['PSD'] == pytest.approx(0.255)
-        assert aveiro_predictions['CDS'] == pytest.approx(0.045)
-        assert aveiro_predictions['IL'] == pytest.approx(0.08)
-        assert 'AD' not in aveiro_predictions
+        # Test Espinho (competing PSD vs CDS)
+        espinho_predictions = self.manager.propagate_national_to_municipal(national_polls, 'Espinho')
+        assert espinho_predictions['PPD/PSD'] == pytest.approx(0.255)
+        assert espinho_predictions['CDS–PP'] == pytest.approx(0.045)
+        assert espinho_predictions['IL'] == pytest.approx(0.08)
+        assert 'AD' not in espinho_predictions
         
-        # Test Lisboa (PSD+IL coalition)
-        lisboa_predictions = self.manager.propagate_national_to_municipal(national_polls, '11-01')
-        assert lisboa_predictions['PSD_IL'] == pytest.approx(0.335)
+        # Test Lisboa (PSD+CDS+IL coalition)
+        lisboa_predictions = self.manager.propagate_national_to_municipal(national_polls, 'Lisboa')
+        assert lisboa_predictions['PPD/PSD.IL.CDS–PP'] == pytest.approx(0.38)
         assert 'PSD' not in lisboa_predictions
+        assert 'CDS' not in lisboa_predictions
         assert 'IL' not in lisboa_predictions
+        assert 'AD' not in lisboa_predictions
         
         # Test rural (traditional AD)
         rural_predictions = self.manager.propagate_national_to_municipal(national_polls, 'rural-99')
@@ -415,18 +426,18 @@ class TestCoalitionManagerMunicipal:
         assert 'AD' in national_parties
         
         # Municipal spaces should transform AD appropriately
-        aveiro_predictions = self.manager.propagate_national_to_municipal(national_polls, '01-01')
-        lisboa_predictions = self.manager.propagate_national_to_municipal(national_polls, '11-01')
+        espinho_predictions = self.manager.propagate_national_to_municipal(national_polls, 'Espinho')
+        lisboa_predictions = self.manager.propagate_national_to_municipal(national_polls, 'Lisboa')
         
         # Different municipal coordinate spaces
-        assert set(aveiro_predictions.keys()) != set(lisboa_predictions.keys())
+        assert set(espinho_predictions.keys()) != set(lisboa_predictions.keys())
         
         # But vote shares should be conserved (approximately)
-        aveiro_total = sum(aveiro_predictions.values())
+        espinho_total = sum(espinho_predictions.values())
         lisboa_total = sum(lisboa_predictions.values())
         national_total = sum(national_polls.values())
         
-        assert aveiro_total == pytest.approx(national_total, abs=0.01)
+        assert espinho_total == pytest.approx(national_total, abs=0.01)
         assert lisboa_total == pytest.approx(national_total, abs=0.01)
 
 

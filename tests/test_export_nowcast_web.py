@@ -5,7 +5,7 @@ import os
 
 import pytest
 
-from src.export_nowcast_web import REQUIRED, ExportRefused, attach_vote_shares, beside, check_run, national_rows, polls_since, seat_draws
+from src.export_nowcast_web import REQUIRED, ExportRefused, attach_vote_shares, beside, check_run, national_rows, polls_since, seat_draws, with_chances
 
 PARTIES = ["PS", "CH", "AD"]
 
@@ -137,3 +137,21 @@ def test_what_stands_beside_the_estimate_never_holds_it_back(capsys):
     assert beside("municipalities.json", fails) is None
     assert "no new municipalities.json" in capsys.readouterr().err
     assert beside("municipalities.json", lambda: {"places": {}}) == {"places": {}}
+
+
+def test_a_figure_json_cannot_hold_leaves_only_its_own_file_out(capsys):
+    assert beside("context.json", lambda: {"gap": float("nan")}) is None
+    assert beside("context.json", lambda: {"polls": np.int64(3)}) is None
+    assert capsys.readouterr().err.count("no new context.json") == 2
+
+
+def test_a_district_without_chances_does_not_stop_the_export():
+    districts = [{"district_name": "Norte"}, {"district_name": "Sul"}]
+    assert with_chances(districts[:1], {"Norte": {"seats": 3}}) == [{"district_name": "Norte", "seats": 3}]
+    assert beside("chances of each seat", lambda: with_chances(districts, {"Norte": {"seats": 3}})) is None
+
+
+def test_a_poll_dated_after_the_run_is_not_listed(tmp_path):
+    lines = ["pollster,fieldwork_start,fieldwork_end,sample_size,AD,PS,CH", "A,2030-01-01,2030-01-04,800,30,30,30", "B,2030-01-01,2031-01-05,800,30,30,30"]
+    (tmp_path / "input_polls.csv").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    assert [p["pollster"] for p in polls_since(str(tmp_path), "2029-01-01", "2030-01-06")] == ["A"]

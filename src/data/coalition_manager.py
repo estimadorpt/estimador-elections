@@ -236,7 +236,7 @@ class CoalitionManager:
     def _load_complete_municipal_data(self):
         """Load complete municipal coalition data from the new parquet format."""
         # Use the parquet format from the data directory
-        parquet_path = "/Users/bernardocaldas/code/models/data/municipal_coalitions_2025.parquet"
+        parquet_path = os.path.join(DATA_DIR, "municipal_coalitions_2025.parquet")
 
         if not os.path.exists(parquet_path):
             print(f"Warning: Municipal coalition data not found at {parquet_path}")

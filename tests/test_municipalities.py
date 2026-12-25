@@ -1,10 +1,17 @@
-"""The vote in each municipality (src/election_night/municipalities.py)."""
+"""The vote in each municipality (src/election_night/municipalities.py and municipality_files.py)."""
+
+import json
 
 import numpy as np
 import pytest
 
 from src.election_night import municipalities as m
-from src.election_night.municipality_files import addresses
+from src.election_night.municipality_files import (
+    addresses,
+    came_first,
+    list_share,
+    names,
+)
 from src.election_night.parishes import (
     CATEGORIES,
     PARTIES,
@@ -72,6 +79,26 @@ def test_jpp_is_named_where_it_is_strong():
     assert (other.share[other.index.str[:2] < "30"] < m.SHOWN_OTHER).all()
 
 
+def test_a_list_at_home_keeps_its_share_whatever_the_small_lists_do_elsewhere():
+    t = transition(2024, 2025)
+    t = t.take(np.isin(t.district, ["30"]))
+    now = t.votes0.sum(0) / t.votes0.sum()
+    places = m.Municipalities(t, now)
+    at = places.codes.tolist().index("3108")  # Santa Cruz
+    before, oth = m.other_lists(2024).share["3108"], CATEGORIES.index("OTH")
+    for others in (
+        0.3,
+        3,
+    ):  # a third of the small lists' vote across the country, or three times it
+        national = now.copy()
+        national[oth] *= others
+        x = places.draws(np.repeat(national[None] / national.sum(), 400, 0))
+        assert np.allclose(x.sum(-1), 1) and x.min() >= 0
+        jpp = x[:, at, oth] * m.other_lists(2024).part["3108"]
+        assert jpp.mean() == pytest.approx(before, abs=0.005)
+        assert jpp.std() == pytest.approx(np.hypot(*m.HOME_LIST_SD), rel=0.15)
+
+
 def test_blank_and_null_votes_and_other_lists_keep_their_part():
     before = np.r_[np.full(8, 0.95 / 8), 0.03, 0.02]
     x = m.with_the_rest(np.full((5, 8), 0.125), before)
@@ -102,3 +129,41 @@ def test_the_file_names_every_place_and_its_chances_add_up():
 def test_two_places_with_one_name_get_two_addresses():
     got = addresses({"0806": "Lagoa", "4201": "Lagoa", "0101": "Águeda"})
     assert got == {"0806": "lagoa", "4201": "lagoa-acores", "0101": "agueda"}
+
+
+def test_two_lists_with_the_same_votes_both_came_first():
+    winner = came_first(2009)
+    assert winner["4202"] == "AD=PS"  # Nordeste, 1,099 votes each
+    assert came_first(2011)["1206"] == "AD=PS"  # Crato, 699 each
+    assert winner[""] == "PS"
+    parishes = came_first(2025, 6)
+    assert (parishes.str.contains("=")).sum() == 10
+    assert parishes.map(lambda f: len(set(f.split("="))) == f.count("=") + 1).all()
+
+
+def test_a_list_of_one_region_has_its_own_share_at_each_election():
+    assert list_share(2011, "JPP").max() == 0  # it had not been founded
+    assert list_share(2025, "JPP")["3108"] == pytest.approx(0.246, abs=0.001)
+    assert list_share(2025, "JPP", 6)["310804"] == pytest.approx(0.386, abs=0.001)
+    assert list_share(2025, "JPP", 0)[""] == pytest.approx(0.0034, abs=0.0005)
+
+
+def test_names_are_written_out(tmp_path):
+    folder = tmp_path / "public/data/population/v1.0.0"
+    folder.mkdir(parents=True)
+    places = {
+        "municipalities": [["0210", "Moura", "02"]],
+        "parishes": [
+            [
+                "021001",
+                "União das freguesias de Moura (Santo Agostinho) e Santo Amador",
+            ],
+            ["141602", "União de freguesias da cidade de Santarém"],
+            ["180601", "Fragosela"],
+        ],
+    }
+    (folder / "places.json").write_text(json.dumps(places), encoding="utf-8")
+    got = names(str(tmp_path))
+    assert got["021001"] == "Moura (Santo Agostinho) e Santo Amador"
+    assert got["141602"] == "Cidade de Santarém"
+    assert (got["180601"], got["0210"]) == ("Fragosela", "Moura")

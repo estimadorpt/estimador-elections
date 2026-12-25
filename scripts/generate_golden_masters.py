@@ -81,13 +81,12 @@ def generate_golden_masters():
         
         run_command(train_cmd, "Training model for golden masters")
         
-        # Find the generated training directory (it will have a timestamp)
-        train_dirs = list((test_baselines_dir / "train").glob("dynamic_gp_run_*"))
-        if not train_dirs:
-            print("ERROR: No training output directory found")
+        # A run given an --output-dir is written straight into it
+        latest_train_dir = test_baselines_dir / "train"
+        if not (latest_train_dir / "trace.zarr").exists():
+            print(f"ERROR: No trace saved in {latest_train_dir}")
             sys.exit(1)
         
-        latest_train_dir = max(train_dirs, key=lambda x: x.stat().st_mtime)
         print(f"Training completed in: {latest_train_dir}")
         
         # Step 2: Generate predictions

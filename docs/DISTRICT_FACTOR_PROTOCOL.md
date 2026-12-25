@@ -92,6 +92,11 @@ The model cannot tune c leave-one-election-out: it takes c from the elections be
 CRPS 0.607 against 0.605, 90% coverage 0.82 against 0.85, and in stage B seat-total coverage 0.92 to
 0.94 at every horizon, the same as the tuned √p.
 
+**With every parish counted.** Until 25 December 2026 the results of 2009 and 2011 lost the parishes that
+were merged in 2013, about half of the votes. Counted whole, the scores of the targets that start from
+them get better for both (√p 0.526 in 2011 and 1.068 in 2015, the log-share noise 0.697 and 1.119), the
+others do not move, and the verdict stands: √p better in 4 of 6, mean gain 5.2%.
+
 Under the amended rule, the log-share noise could not be a baseline: tuned for CRPS it fails both
 coverage gates (0.58 for district shares, 0.84 for seat totals at 7 days), so the rule gives no
 verdict against it.
@@ -116,23 +121,25 @@ python -m src.evaluation.district_protocol --variants between --quick RUN --nati
 | | 2011 | 2015 | 2019 | 2022 | 2024 | 2025 | 90% coverage |
 |---|---|---|---|---|---|---|---|
 | Election in between | none | European 2014 | European 2019 | presidential 2021 | none | European 2024 | |
-| Blend swing, √p | 0.569 | 1.186 | 0.524 | 0.436 | 0.520 | 0.387 | 0.85 |
-| With the election in between | 0.569 | **0.782** | **0.346** | **0.389** | 0.519 | **0.369** | 0.85 |
+| Blend swing, √p | 0.526 | 1.068 | 0.523 | 0.436 | 0.519 | 0.387 | 0.83 |
+| With the election in between | 0.521 | **0.696** | **0.346** | **0.389** | 0.523 | **0.369** | 0.83 |
 
-Better in 6 of 6, mean gain 13.9%, sign-flip p 0.0001 (2011 and 2024 only through the noise, tuned
+Better in 5 of 6, mean gain 14.0%, sign-flip p 0.0001 (2011 and 2024 move only through the noise, tuned
 with the rule). Seats in the wrong district, given the true national vote and with no noise, fall from
-11 to 8 in 2015, 9 to 6 in 2019 and 5 to 4 in 2022, and stay at 8 in 2024 and 4 in 2025.
+11 to 9 in 2015, 9 to 6 in 2019 and 5 to 4 in 2022, and stay at 7 in 2011, 8 in 2024 and 4 in 2025.
 
 Stage B, averages over 2015–2025. The national draws saved in November are not at hand, so they come
 from the quick model (`src/models/poll_rw_fast.py`) with the spread of the live run:
 
 | Horizon | District-seat RPS | Seat-total RPS | Seat-total 90% coverage |
 |---|---|---|---|
-| 7 days | 19.92 → 18.70 | 2.120 → 2.094 | 0.94 → 0.97 |
-| 28 days | 25.33 → 24.48 | 2.993 → 3.015 | 0.94 → 0.94 |
-| 56 days | 27.36 → 26.62 | 3.267 → 3.294 | 0.89 → 0.89 |
+| 7 days | 19.74 → 18.68 | 2.140 → 2.107 | 0.94 → 0.97 |
+| 28 days | 24.75 → 23.97 | 2.908 → 2.924 | 0.94 → 0.94 |
+| 56 days | 26.86 → 26.16 | 3.200 → 3.217 | 0.89 → 0.89 |
 
-Better at every horizon in 4 of 5 elections; the seat totals are at most 0.8% worse.
+Better at every horizon in 4 of 5 elections; the seat totals are at most 0.6% worse. (Run again on 25
+December 2026 with every parish of 2009 and 2011 counted; the first run, without them, gave the same
+verdict: 6 of 6, 13.9%, 0.8%.)
 
 What to keep in mind:
 
