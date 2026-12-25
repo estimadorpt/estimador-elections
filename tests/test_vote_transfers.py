@@ -6,10 +6,12 @@ this repository."""
 import json
 
 import numpy as np
+import pandas as pd
 import pytest
 
 from src.vote_transfers import CATEGORIES, OTHER, PARTIES
 from src.vote_transfers import nowcast as nc
+from src.vote_transfers import pairs, parish_model
 from src.vote_transfers.model import Survey, TransferModel, recall
 from src.vote_transfers.night import fit_totals
 from src.vote_transfers.night import main as night_main
@@ -108,7 +110,7 @@ def test_parishes_mend_a_survey_that_leans_and_keep_every_total():
     np.testing.assert_allclose(moved.sum(0), later.sum(0) / earlier.sum(), atol=1e-6)
 
 
-def test_one_fit_of_polls_and_parishes_keeps_every_total_and_mends_the_polls():
+def _country():
     """An invented country: how loyal a place is follows its one census figure, and the polls lean."""
     rng = np.random.default_rng(8)
     truth = _truth(4)
@@ -119,20 +121,52 @@ def test_one_fit_of_polls_and_parishes_keeps_every_total_and_mends_the_polls():
     tables = links / links.sum(2, keepdims=True) * earlier[:, :, None]
     true, later = tables.sum(0) / tables.sum(), tables.sum(1)
     leaning = true * np.exp(rng.normal(0, 0.25, K))[:, None] * np.exp(rng.normal(0, 0.25, K))
-    surveys = _surveys(leaning / leaning.sum(), 0.3, n=2000)
+    return true, town, earlier, later, census, _surveys(leaning / leaning.sum(), 0.3, n=2000)
+
+
+def test_one_fit_of_polls_and_parishes_keeps_every_total_and_mends_the_polls():
+    true, town, earlier, later, census, surveys = _country()
     together = parish_table(surveys, town, earlier, later, census, K - 1)
     np.testing.assert_allclose(together.sum(1), earlier.sum(0) / earlier.sum(), atol=1e-4)
     np.testing.assert_allclose(together.sum(0), later.sum(0) / earlier.sum(), atol=1e-4)
     printed = sum(s.counts for s in surveys)
     assert _misplaced(together, true) < 0.7 * _misplaced(printed / printed.sum(), true)
 
+
+def test_the_one_fit_listens_to_the_polls_the_parishes_and_the_census(monkeypatch):
+    _, town, earlier, later, census, surveys = _country()
+    fit = lambda s=surveys, z=census: parish_table(s, town, earlier, later, z, K - 1)
+    together = fit()
+    silent = [Survey(s.name, s.house, 0 * s.counts, s.groups, s.answers) for s in surveys]
+    assert _misplaced(fit(s=silent), together) > 1
+    assert _misplaced(fit(z=0 * census), together) > 0.02
+    for name in ("PLACES_COUNT", "SD_UNSEEN"):
+        with monkeypatch.context() as without:
+            without.setattr(parish_model, name, 0.0)
+            assert _misplaced(fit(), together) > 0.02, name
+
+
+def test_a_past_pair_is_halfway_and_its_draws_follow_the_table(monkeypatch):
+    _, town, earlier, later, census, surveys = _country()
+    codes = [f"{t:04d}{i:02d}" for i, t in enumerate(town)]
+    results = {1: pd.DataFrame(earlier, codes), 2: pd.DataFrame(later, codes)}
+    monkeypatch.setattr(pairs, "parish_results", lambda year, mainland: results[year])
+    monkeypatch.setattr(pairs, "parish_pair", lambda first, second: (codes, earlier, later))
+    monkeypatch.setattr(pairs, "census_of", lambda asked: census)
+    monkeypatch.setattr(pairs, "DRAWS", 60)
+    table, draws, roll = pairs.fit_pair(surveys, 1, 2)
+    rows, cols = earlier.sum(0) / roll, later.sum(0) / roll
+
     alone = TransferModel(surveys, earlier.sum(0), later.sum(0), K - 1).fit().table
     settled = with_parishes(alone, town, earlier, later)
-    middle = halfway(settled, together, earlier.sum(0), later.sum(0))
-    np.testing.assert_allclose(middle.sum(1), earlier.sum(0) / earlier.sum(), atol=1e-6)
-    np.testing.assert_allclose(middle, halfway(together, settled, earlier.sum(0), later.sum(0)))
-    np.testing.assert_allclose(halfway(settled, settled, earlier.sum(0), later.sum(0)), settled, atol=1e-6)
-    assert _misplaced(middle, settled) < _misplaced(together, settled)
+    together = parish_table(surveys, town, earlier, later, census, K - 1)
+    np.testing.assert_allclose(table, halfway(settled, together, rows, cols), atol=1e-6)
+    np.testing.assert_allclose(table, halfway(together, settled, rows, cols), atol=1e-6)
+    np.testing.assert_allclose(halfway(settled, settled, rows, cols), settled, atol=1e-6)
+    np.testing.assert_allclose(draws.sum(2), np.repeat(rows[None], len(draws), 0), atol=1e-4)
+    # The draws moved with the table: from `settled`, in the same direction and about as far.
+    moved, middle = np.log(table / settled), np.log(draws).mean(0) - np.log(settled)
+    assert 0.7 < (table * moved * middle).sum() / (table * moved**2).sum() < 1.3
 
 
 def test_every_parish_of_the_past_pairs_has_its_census_figures():

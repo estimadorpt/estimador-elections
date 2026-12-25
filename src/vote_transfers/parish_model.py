@@ -40,7 +40,8 @@ from .night import fit_totals
 from .results import DATA
 
 CENSUS = os.path.join(DATA, "parish_census_components.csv")
-# Changes of the links, as sd of the logarithm. Chosen on New Zealand's 2005 and 2014 elections.
+# Changes of the links, as sd of the logarithm. Chosen on New Zealand's 2005 and 2014 elections, all but
+# SD_CENSUS: that test has no census figures, so its size is a guess, tried on invented Portuguese elections.
 SD_TOWN = 0.3  # how much a later vote draws in one município, from every earlier vote
 SD_TOWN_LINK = 0.2  # and from one earlier vote
 SD_CENSUS = 0.2  # per standard deviation of a census component

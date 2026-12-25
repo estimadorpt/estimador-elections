@@ -67,19 +67,33 @@ Without the change of the links, 62% of the 90% ranges held; with it, 96%.
 **Halfway between two readings (step 5, 25 December 2026).** By itself the single fit of polls and
 parishes (Greiner and Quinn 2010; Klima et al. 2019) does worse than step 4 unless the parishes weigh little.
 The two misplace different votes, and halfway does better than either. New Zealand's 2005 and 2014
-elections chose its settings and the other five judged them; the marks were written before the runs.
+elections chose its settings and the other five judged them.
 
 | Test | Step 4 | Halfway |
 |---|---|---|
 | New Zealand, the five elections that did not choose the settings: votes misplaced | 2.3% | 2.1%, better in all five |
 | All seven elections: 90% ranges that hold | 97% | 96% |
-| 16 invented elections over Portugal's parishes: votes misplaced | 4.6% | 4.1%, better in 15 |
-| Portuguese polling firms left out, on surveys not used before (four) | | better in all four, two of them narrowly |
+| 16 invented elections over Portugal's parishes: votes misplaced (polls alone: 4.4%) | 4.6% | 4.1%, better in 15 |
+| The same elections with places twice as different: 90% ranges that hold the truth | 94% | 96% |
+| Portuguese polling firms left out, seven | | better in four; the mark was five |
+| The same on surveys not used before, four | | better in all four, two of them narrowly |
+
+How sure this is: about 25 ways of combining polls and parishes were tried in one night. Halfway missed its
+first mark on Portugal's firms, and the mark it then met was set for new surveys, two of them from firms already
+seen. The parishes themselves are worth less on the invented elections than in New Zealand: halfway beat the polls
+alone in 7 of 16, by a lot where 45% or more forgot their switch (4.8% misplaced against 6.7%), and lost
+narrowly where fewer did (3.7% against 3.4%).
 
 Its weak point: where the polls hid 45% of New Zealand's splits, well over the 30% that step 3 expects, halfway
 did worse than step 4 in all seven elections (3.0% against 2.6%). With 15% and 30% hidden it did better in all.
 The invented elections over Portugal's parishes do not repeat this: with 45% or more forgotten, halfway
 was better in four of five. New Zealand's test has no census figures.
+
+**Twenty tables from two firms (25 December 2026).** The model gives the tables of one firm a common lean
+towards each party, but no error of their own on who moved where. Given one, of any size from 0.1 to 0.5 on the
+logarithm, the fit to today's polls got no better, and at 0.3 the ranges of the three largest parties grew by 1 to 3 points in
+all. So the model stays as it is. An error that both firms share cannot be seen in their tables: step 3 is the
+only place it enters.
 
 In Portugal the truth is unknown, so the test leaves one polling house out at a time and asks how well the
 table from the others predicts it. Adding the parishes helped for six of the seven houses in the two pairs.
