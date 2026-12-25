@@ -14,7 +14,9 @@ Code in `src/vote_transfers/`, tests in `tests/test_vote_transfers.py`.
 3. **People forget that they switched.** A share of switchers name today's party as last time's, one
    share per polling house. The prior centres on 30%, nine times in ten between 14% and 53%: panels
    that asked the same people twice lose a quarter to a half of switching this way (Schoen 2009 for
-   Germany; for the Netherlands, 30% of voters switched by their own memory and 44% by the panel). The
+   Germany; for Belgium, 30% of voters switched by their own memory and 44% by the panel). In Portugal, ICS
+   asked the same people their 2005 vote again in 2006 (hdl 10400.20/2058 and 2107): our count of the 304 who also named the
+   party they felt closest to gives 44%, between 30% and 56%, and 34% without those whose identity is in doubt. The
    houses' shares are tied together: forgetting is mostly the voter's, so more houses do not measure it.
 4. **Past elections are read in the same way**: steps 1 to 3 on both official totals (`pairs.py`). The parishes' results do
    not move the national table. Five ways of using them were tested, and none beat the polls alone across two real elections.

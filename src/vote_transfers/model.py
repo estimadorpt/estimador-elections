@@ -10,7 +10,7 @@ earlier voters does now) or columns (where each party's voters of today come fro
 the survey's bias towards an earlier and a later vote. `recall` lets a share of the people who moved
 between two parties name today's party as the earlier one, one share per polling house: panels that
 asked the same people twice find that a quarter to a half of switching is lost this way (Schoen 2009
-for Germany; the Dutch panel in Democratic Audit, 2014). The surveys cannot measure that share by
+for Germany; the Belgian panel of 2009 to 2014, Democratic Audit). The surveys cannot measure that share by
 themselves (docs/vote_transfers.md), so its prior carries the panels' range.
 """
 
