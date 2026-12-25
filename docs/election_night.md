@@ -144,15 +144,21 @@ The official map has 3,259 parishes since 2025, against the 3,092 used here: `pa
 (`scripts/build_official_map.py`) says which one each belongs to, checked by the number of voters. A
 parish that was split counts once all its parts are in.
 
-**Rehearsed on 24 December 2026**, with a stand-in for the official site at twenty times the clock
-(`rehearsal.py`, which gives the commands). An update takes 3 to 6 seconds.
+**Rehearsed on 25 December 2026**, with a stand-in for the official site at twenty times the clock
+(`rehearsal.py`, which gives the commands) and the page open throughout. An update takes 1 to 5 seconds.
 
 | night | at first | 21:00 | 21:30 | end |
 |---|---|---|---|---|
-| 2019, at its own times | 0.3 at 6% | 0.7 at 27% | 0.1 at 47% | the official votes and seats |
-| 2025, on the new map, five typing errors planted | 0.4 at 6% | 0.3 at 28% | 0.1 at 47% | the official votes and seats |
+| 2019, at its own times | 0.4 at 1% | 0.8 at 15% | 0.4 at 43% | the official votes and seats |
+| 2025, on the new map, five typing errors planted | 2.7 at 0.2% | 0.1 at 12% | 0.1 at 45% | the official votes and seats |
 
-The figures are the largest error on the big parties, in points. All five planted errors were caught.
+The figures are the largest error on the big parties, in points, and the share of the votes counted. In 2019
+PS and AD had their final seats from 21:34 on. In 2025 none of the three big parties was more than 3 seats off
+from 20:19 on, and all three were right from 21:46. The five planted errors were caught, and let in once
+corrected. In the night of 2025 both programs were killed and started again and the site stopped answering
+for eight minutes; the moments before that stayed on the page and the count caught up. The rehearsals stopped
+the page twice: for a mean a hair outside its own margin, and for a file whose time was behind the one before
+it. Both are corrected.
 
 ## What to keep in mind
 
