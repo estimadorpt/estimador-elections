@@ -16,6 +16,7 @@ import pytensor.tensor as pt
 pytensor.config.cxx = "/usr/bin/clang++"
 
 from src.data.municipal_coupling import (
+    TOKEN_TO_PARTY,
     MUNICIPAL_ELECTION_DATES,
     TARGET_PARTIES,
     MunicipalCouplingDataset,
@@ -52,6 +53,10 @@ class MunicipalCouplingModel:
         self.train_years = list(train_years)
         self.test_year = test_year
         self.parties: List[str] = list(TARGET_PARTIES)
+        self.party_to_index: Dict[str, int] = {
+            party: idx for idx, party in enumerate(self.parties)
+        }
+        self.coalition_mappings = dataset.coalition_mappings
         self.party_vote_columns = [f"votes_{party}" for party in self.parties]
         self.party_clr_columns = [f"clr_{party}" for party in self.parties]
         self.concentration_prior_rate = concentration_prior_rate
@@ -657,6 +662,52 @@ class MunicipalCouplingModel:
         exp_linear = np.exp(linear)
         shares = exp_linear / exp_linear.sum(axis=2, keepdims=True)
         return shares
+
+    def _get_coalition_mapping(
+        self, election_year: int, municipality_code: str
+    ) -> Dict[str, List[str]]:
+        """The lists that ran in a municipality that year, each with its parties."""
+        return self.coalition_mappings.get(int(election_year), {}).get(str(municipality_code), {})
+
+    def _aggregate_vector_to_coalitions(
+        self, values: np.ndarray, coalition_mapping: Mapping[str, Sequence[str]]
+    ) -> Dict[str, np.ndarray]:
+        """Add up party shares (last axis) into the lists that ran.
+
+        Every share is counted once. A party that no list names, or that two lists name (two
+        citizens' groups are both OTHER, and the model has one share for them), stays under its
+        own name.
+        """
+        values = np.asarray(values, dtype=float)
+        # The files say CDS, the model CDS-PP
+        lists = {
+            name: {TOKEN_TO_PARTY.get(token, token) for token in components}
+            for name, components in coalition_mapping.items()
+        }
+        named = [party for components in lists.values() for party in components]
+        aggregated: Dict[str, np.ndarray] = {}
+        counted = set()
+        for name, components in lists.items():
+            own = [p for p in components if p in self.party_to_index and named.count(p) == 1]
+            if own:
+                aggregated[name] = values[..., [self.party_to_index[p] for p in own]].sum(axis=-1)
+                counted.update(own)
+        for party, idx in self.party_to_index.items():
+            if party not in counted:
+                aggregated[party] = aggregated.get(party, 0.0) + values[..., idx]
+        return aggregated
+
+    def aggregate_samples_to_coalitions(
+        self, samples: np.ndarray, election_year: int, municipality_code: str
+    ) -> Dict[str, np.ndarray]:
+        """Posterior shares (samples, parties) of one municipality as shares of the lists that ran.
+
+        Each sample's shares add up to one.
+        """
+        samples = np.asarray(samples, dtype=float)
+        shares = samples / samples.sum(axis=-1, keepdims=True)
+        mapping = self._get_coalition_mapping(election_year, municipality_code)
+        return self._aggregate_vector_to_coalitions(shares, mapping)
 
     def evaluate_holdout(self, idata: az.InferenceData, election_year: int) -> CouplingEvaluation:
         shares = self.predict_vote_shares(idata, election_year)

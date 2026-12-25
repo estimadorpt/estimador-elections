@@ -1,5 +1,8 @@
 import numpy as np
 
+from src.config import DATA_DIR
+from src.data.municipal_common import TARGET_PARTIES
+from src.data.municipal_coupling import _load_coalition_mappings
 from src.models.municipal_coupling_model import MunicipalCouplingModel
 
 
@@ -56,3 +59,27 @@ def test_aggregate_samples_to_coalitions_normalizes_rows():
     assert np.allclose(row_sums, 1.0)
     assert np.isclose(aggregated["CentroDireita"][0], 0.30)
     assert np.isclose(aggregated["CentroDireita"][1], 0.42)
+
+
+def test_a_party_two_lists_name_is_counted_once_under_its_own_name():
+    parties = ["PS", "PSD", "OTHER"]
+    mapping = {"PPD/PSD": ["PSD"], "Grupo A": ["OTHER"], "Grupo B": ["OTHER"]}
+    model = _make_stub_model(parties)
+
+    aggregated = model._aggregate_vector_to_coalitions(np.array([0.4, 0.35, 0.25]), mapping)
+
+    assert aggregated == {"PPD/PSD": 0.35, "PS": 0.4, "OTHER": 0.25}
+
+
+def test_the_2025_lists_of_lisboa_join_their_parties():
+    parties = list(TARGET_PARTIES)
+    lists, _, _ = _load_coalition_mappings([2025], DATA_DIR)
+    model = _make_stub_model(parties, coalition_mappings=lists)
+    samples = np.random.default_rng(0).dirichlet(np.ones(len(parties)), size=20)
+
+    aggregated = model.aggregate_samples_to_coalitions(samples, 2025, "LOCAL-110600")
+
+    together = samples[:, [parties.index(p) for p in ("PSD", "CDS-PP", "IL")]].sum(axis=1)
+    np.testing.assert_allclose(aggregated["PPD/PSD.IL.CDS–PP"], together)
+    assert not {"PSD", "CDS-PP", "IL"} & set(aggregated)
+    np.testing.assert_allclose(sum(aggregated.values()), 1.0)
