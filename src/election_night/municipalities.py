@@ -31,6 +31,7 @@ from .expected import NEW, swing
 from .learn import correlation, variances
 from .parishes import (
     _NOT_LISTS,
+    CATEGORIES,
     PARTIES,
     K,
     Transition,
@@ -44,6 +45,10 @@ LISTS = PARTIES + ["OTH"]
 POLLING_ERROR = 0.14  # of a party's share, on the log scale: the live estimate's own
 FILE = "municipalities.json"
 SHOWN_OTHER = 0.05  # another list is shown by name from this share of a municipality
+# A list with a home of its own (JPP in Madeira) does not follow the small lists of the rest of the
+# country. From one election to the next, 2015 to 2025, its share of a municipality moved by 2.2 points
+# with the whole region and by 1.1 more of the place's own (standard deviations about no change).
+HOME_LIST_SD = (0.022, 0.011)
 
 
 @lru_cache(maxsize=None)
@@ -87,6 +92,10 @@ class Municipalities:
             correlation(t.second)[:K, :K] + 1e-9 * np.eye(K)
         )
         self.roots = self._roots(spread)
+        # Where another list is large enough to be named: its last share, and its part of the others.
+        other = other_lists(t.first).reindex(self.codes)
+        self.home = np.flatnonzero((other.share >= SHOWN_OTHER).values)
+        self.home_share, self.home_part = other[["share", "part"]].values[self.home].T
 
     def _roots(self, spread: float) -> List[np.ndarray]:
         """For each category, a square root of the covariance between municipalities of what their
@@ -130,7 +139,26 @@ class Municipalities:
         for k in range(K):
             x[:, :, k] += z[:, k] @ self.roots[k]
         x = np.clip(x, 0, None)
-        return x / x.sum(-1, keepdims=True)
+        x /= x.sum(-1, keepdims=True)
+        return self._home_lists(x, r)
+
+    def _home_lists(self, x: np.ndarray, r: np.random.Generator) -> np.ndarray:
+        """The same, where a list is at home: it keeps its last share, give or take what such a share has
+        moved between elections, and the others divide the rest as they did."""
+        if len(self.home) == 0:
+            return x
+        n, oth = len(x), CATEGORIES.index("OTH")
+        region, own = HOME_LIST_SD
+        moved = region * r.normal(size=(n, 1)) + own * r.normal(
+            size=(n, len(self.home))
+        )
+        others = np.clip(self.home_share + moved, 0, None) / self.home_part
+        here = x[:, self.home]
+        here[:, :, oth] = 0
+        here *= ((1 - others) / here.sum(-1))[:, :, None]
+        here[:, :, oth] = others
+        x[:, self.home] = here
+        return x
 
 
 def first(x: np.ndarray, part: np.ndarray) -> np.ndarray:
