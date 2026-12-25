@@ -160,6 +160,24 @@ class Seats:
             shares = np.stack([shares[:, :, m].sum(-1) for m in lists], axis=-1)
         return seats_from_district_shares(shares, self.district_seats).sum(1)
 
+    def chances(self) -> Dict[str, dict]:
+        """Per circle, its seats and how often each party elects at least one, two, three... of them."""
+        won = seats_from_district_shares(
+            self.shares(self.national), self.district_seats
+        )
+        out = {}
+        for d, (circle, size) in enumerate(zip(self.circles, self.district_seats)):
+            reached = (won[:, d, :, None] > np.arange(size)).mean(0)  # (parties, size)
+            out[circle] = {
+                "seats": size,
+                "at_least": {
+                    p: [round(float(v), 4) for v in row if v > 0]
+                    for p, row in zip(self.parties, reached)
+                    if row[0] > 0
+                },
+            }
+        return out
+
     def draw(self, national: np.ndarray, together: Sequence[str] = ()) -> pd.DataFrame:
         """Seats of each list in every possible result; `together` names parties that share a list."""
         lists = [[p] for p in self.parties if p not in together]

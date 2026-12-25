@@ -12,7 +12,7 @@ add up to 230, or shares that do not add up to 1.
 Written under the web checkout:
 
     public/data/elections/legislative-nowcast/nowcast.json          what the page prints
-    public/data/elections/legislative-nowcast/district_forecast.json  mean district shares
+    public/data/elections/legislative-nowcast/district_forecast.json  per district, mean shares and the chances of each party's first, second... seat
     public/data/elections/legislative-nowcast/contested_summary.json  per-district seat changes
     public/data/elections/legislative-nowcast/municipalities.json   shares and chances in the 308 municipalities
     public/data/elections/legislative-nowcast/context.json          what stands behind the estimate, and what-ifs on the seats
@@ -293,6 +293,13 @@ def context(run_dir: str, previous: str) -> dict:
     return build_context(run_dir, previous)
 
 
+def seat_chances(run_dir: str) -> dict:
+    """How often each party elects at least one, two, three... deputies in each circle (`src/nowcast_context.py`)."""
+    from src.nowcast_context import Seats
+
+    return Seats(run_dir).chances()
+
+
 def published(web: str) -> dict:
     """The estimate just written, added to the published ones (`src/nowcast_history.py`)."""
     from src.nowcast_history import add
@@ -354,9 +361,12 @@ def build(run_dir: str, code_dir: str = ".", fit_code: Optional[str] = None) -> 
         "trend": trend_series(run_dir, previous),
         "polls": polls,
     }
+    districts = district_forecast(run_dir, run, parties)
+    if chances := beside("chances of each seat", lambda: seat_chances(run_dir)):
+        districts = [{**row, **chances[row["district_name"]]} for row in districts]
     files = {
         os.path.join(PUBLIC_DIR, "nowcast.json"): nowcast,
-        os.path.join(PUBLIC_DIR, "district_forecast.json"): district_forecast(run_dir, run, parties),
+        os.path.join(PUBLIC_DIR, "district_forecast.json"): districts,
         os.path.join(PUBLIC_DIR, "contested_summary.json"): contested,
         os.path.join(BUILD_ONLY_DIR, "seat_forecast_simulations.json"): seats,
     }
