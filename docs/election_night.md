@@ -149,16 +149,16 @@ parish that was split counts once all its parts are in.
 
 | night | at first | 21:00 | 21:30 | end |
 |---|---|---|---|---|
-| 2019, at its own times | 0.4 at 1% | 0.8 at 15% | 0.4 at 43% | the official votes and seats |
+| 2019, at its own times | 0.4 at 1% | 0.8 at 15% | 0.5 at 43% | the official votes and seats |
 | 2025, on the new map, five typing errors planted | 2.7 at 0.2% | 0.1 at 12% | 0.1 at 45% | the official votes and seats |
 
 The figures are the largest error on the big parties, in points, and the share of the votes counted. In 2019
 PS and AD had their final seats from 21:34 on. In 2025 none of the three big parties was more than 3 seats off
-from 20:19 on, and all three were right from 21:46. The five planted errors were caught, and let in once
-corrected. In the night of 2025 both programs were killed and started again and the site stopped answering
-for eight minutes; the moments before that stayed on the page and the count caught up. The rehearsals stopped
-the page twice: for a mean a hair outside its own margin, and for a file whose time was behind the one before
-it. Both are corrected.
+from 20:19 on, and all three were right from 21:46, but for one seat of the AD's at 22:32. The five planted
+errors were caught, and let in once corrected. In the night of 2025 both programs were killed and started
+again and the site stopped answering for eight minutes; the moments before that stayed on the page and the
+count caught up. The rehearsals stopped the page twice: for a mean a hair outside its own margin, and for a
+file whose time was behind the one before it. Both are corrected.
 
 ## What to keep in mind
 
