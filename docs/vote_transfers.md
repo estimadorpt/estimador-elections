@@ -20,13 +20,18 @@ Code in `src/vote_transfers/`, tests in `tests/test_vote_transfers.py`.
    município gets a table of its own that fits its parishes' two results. The sum of those tables and
    the surveys' table settle on one in between, 40 rounds at a weight of 0.95 for the parishes a round
    (`pairs.with_parishes`).
-5. **Places.** The national links are fitted to every mainland parish's totals and added up by
+5. **A second reading of the parishes** (past elections only). `parish_model.py` fits the surveys and
+   every parish at once: each parish's links are the country's, changed by its município and by eight
+   components of its census figures (`data/parish_census_components.csv`), and a parish's result counts
+   for a twentieth of its size beside the interviews. The published table is halfway between this one and
+   step 4's, and every draw moves as the table does.
+6. **Places.** The national links are fitted to every mainland parish's totals and added up by
    município. A município's own table from step 4 did no better at this on New Zealand's electorates.
 
 The margins hold nine draws in ten. They carry sampling and the surveys' bias, the share who forget,
 the polling error of the estimate, how differently each party's earlier voters turn out or stay undecided
-and, for places, how far one place may differ from the country. Step 4 narrows the draws more than it
-earns, so each also gets a random change of its links, with the size that made New Zealand's ranges hold.
+and, for places, how far one place may differ from the country. The parishes narrow the draws more than
+they earn, so each also gets a random change of its links, with the size that made New Zealand's ranges hold.
 
 Undecided people and those who would not vote are left out where a poll publishes them apart (Pitagórica).
 Aximage has already shared its undecided out among the parties, partly by their earlier vote, so its tables
@@ -44,7 +49,7 @@ Review of 24 December 2026, on the code as it is. The marks to pass were written
 | The same with the links centred on no loyalty, as the code first had it | loyalty read 2 to 2.4 points too low, 87% of ranges held |
 | Each poll predicted from the others | 97% of 540 figures inside the 90% predictive range |
 | Each poll and each house left out, only the newest polls, memory from 0% to 50% | every main figure stays inside its published range and no published balance changes sign |
-| New Zealand's true split votes, seven elections, 15%, 30% and 45% of the splits hidden from eight simulated polls of 1,000 | 2.9% of votes misplaced with steps 1 to 3 (1.3% to 5.7%), 2.3% with every polling place (1.6% to 3.2%); 20% to 27% if nobody splits |
+| New Zealand's true split votes, seven elections, 15%, 30% and 45% of the splits hidden from eight simulated polls of 1,000 | 2.9% of votes misplaced with steps 1 to 3 (1.3% to 5.7%), 2.3% with step 4 (1.6% to 3.2%), 2.1% with step 5 (1.2% to 3.8%); 20% to 27% if nobody splits |
 | The balances between the three largest parties in each New Zealand electorate | 94% inside the 90% range; where the range is clear of zero, the direction is right 93% to 100% of the time |
 | Portugal's municípios from a table fitted to each district, not the country | every published balance clear of zero keeps its direction |
 | Two runs with different random numbers | main figures within 1 point |
@@ -58,6 +63,23 @@ group under 100 people, and no heading that calls one balance the largest: the r
 **Surveys and places together (step 4).** Before the review, on the same seven elections, a weight of
 0.90, 0.95 or 0.98 for the places gave 2.0% to 4.2%, 2.1% to 3.5% and 2.5% to 3.2% of votes misplaced.
 Without the change of the links, 62% of the 90% ranges held; with it, 96%.
+
+**Halfway between two readings (step 5, 25 December 2026).** By itself the single fit of polls and
+parishes (Greiner and Quinn 2010; Klima et al. 2019) does worse than step 4 unless the parishes weigh little.
+The two misplace different votes, and halfway does better than either. New Zealand's 2005 and 2014
+elections chose its settings and the other five judged them; the marks were written before the runs.
+
+| Test | Step 4 | Halfway |
+|---|---|---|
+| New Zealand, the five elections that did not choose the settings: votes misplaced | 2.3% | 2.1%, better in all five |
+| All seven elections: 90% ranges that hold | 97% | 96% |
+| 16 invented elections over Portugal's parishes: votes misplaced | 4.6% | 4.1%, better in 15 |
+| Portuguese polling firms left out, on surveys not used before (four) | | better in all four, two of them narrowly |
+
+Its weak point: where the polls hid 45% of New Zealand's splits, well over the 30% that step 3 expects, halfway
+did worse than step 4 in all seven elections (3.0% against 2.6%). With 15% and 30% hidden it did better in all.
+The invented elections over Portugal's parishes do not repeat this: with 45% or more forgotten, halfway
+was better in four of five. New Zealand's test has no census figures.
 
 In Portugal the truth is unknown, so the test leaves one polling house out at a time and asks how well the
 table from the others predicts it. Adding the parishes helped for six of the seven houses in the two pairs.
@@ -87,11 +109,15 @@ publishes the page's two files.
 | `surveys_<first>_<second>.json` | once per past pair, by hand from the deposited reports, the exit poll and the post-election study | `pairs.py` |
 | `history.json`, `links_*.json`, `places_*.json` | `pairs.py` | the page (earlier elections, municípios), `night.py` |
 
+`data/parish_census_components.csv` is public: `scripts/parish_census.py` makes it from the synthetic
+population that estimador.pt publishes. Run it again if `results.parish_pair` comes to
+hold other parishes: a parish without census figures stops `transfers-pairs`.
+
 ## Running it
 
 ```bash
 D=~/code/estimador-data/data/polls/past_vote
-pixi run transfers-pairs --surveys $D --out $D                     # past pairs: about 5 minutes
+pixi run transfers-pairs --surveys $D --out $D                     # past pairs: about 6 minutes
 pixi run transfers --web ../estimador-web --tables $D/tables.csv --history $D/history.json --out /tmp/look.json
 pixi run transfers-night --links $D/links_2024_2025.json --projection votes.npz --out night.json
 ```
