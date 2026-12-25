@@ -85,6 +85,9 @@ def test_a_live_night_says_what_the_replay_says(south, rows):
             r["parties"][party]["share"], abs=2e-4
         )
         assert m["parties"][party]["seats"] == r["parties"][party]["seats"]
+    for row in m["parties"].values():  # a margin holds the figure printed beside it
+        assert row["low"] <= row["share"] <= row["high"]
+        assert row["seatsLow"] <= row["seats"] <= row["seatsHigh"]
 
 
 def test_it_knows_nothing_of_the_votes_before_they_are_published(south):

@@ -86,7 +86,9 @@ def leads(share: np.ndarray, z: np.ndarray) -> dict:
             d = x[:, j] - x[:, i]
             low, high = np.quantile(d, [0.05, 0.95])
             chance = (d > 0).mean() + (d == 0).mean() / 2
-            row[name] = [round(float(q), digits) for q in (low, d.mean(), high)]
+            # When nearly every draw agrees, the few that do not pull the mean out of the 90% range.
+            mean = np.clip(d.mean(), low, high)
+            row[name] = [round(float(q), digits) for q in (low, mean, high)]
             row[name].append(round(float(chance), 3))
         out[f"{a}-{b}"] = row
     return out
@@ -127,15 +129,17 @@ def moment(
     }
     votes = t.votes1[counted].sum(0)
     expected = (p.expected[counted] * p.cast1[counted, None]).sum(0)
-    rounded = round_to(total, z.mean(0))
+    rounded, middle = round_to(total, z.mean(0)), share.mean(0)
     for k, name in enumerate(LISTS):
+        # The seats add up to the house and the shares to one, so it is the margin that gives way: it always
+        # holds the figure printed beside it.
         row = {
-            "share": round(float(share[:, k].mean()), 4),
-            "low": round(float(low[k]), 4),
-            "high": round(float(high[k]), 4),
+            "share": round(float(middle[k]), 4),
+            "low": round(float(min(low[k], middle[k])), 4),
+            "high": round(float(max(high[k], middle[k])), 4),
             "seats": int(rounded[k]),
-            "seatsLow": int(zlow[k]),
-            "seatsHigh": int(zhigh[k]),
+            "seatsLow": int(min(zlow[k], rounded[k])),
+            "seatsHigh": int(max(zhigh[k], rounded[k])),
             "first": round(float(first[k]), 3),
             "second": round(float(second[k]), 3),
             "majority": round(float((z[:, k] >= MAJORITY).mean()), 3),
