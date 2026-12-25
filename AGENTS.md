@@ -114,7 +114,9 @@ run hourly by launchd (`ops/launchd/pt.estimador.nowcast.plist`) from the dedica
 `ACCEPTED_` only when the gate passes, exports it with `src/export_nowcast_web.py` and pushes the
 data to estimador-web's main. The runbook is `docs/live_nowcast.md`.
 
-**What the export writes beside the estimate**: the 308 municipalities (`src/election_night/municipality_files.py`,
+**What the export writes beside the estimate**: how often each party wins its first, second... seat in each district
+(`at_least` in `district_forecast.json`; the site draws from it which seats are safe or open, tested in
+`docs/district_seats_2026-12-25.md`), the 308 municipalities (`src/election_night/municipality_files.py`,
 `municipalities.json`), what stands behind it (`src/nowcast_context.py`, `context.json`: past misses, joint lists, what each
 poll changed, JPP's seat in Madeira, governments at the same month) and every estimate published so far (`src/nowcast_history.py`, `history.json` and
 `history.csv`; `--rebuild` makes them again from estimador-web's git log). A failure there prints a note and never holds the

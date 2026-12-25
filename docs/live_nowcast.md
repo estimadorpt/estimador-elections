@@ -62,6 +62,10 @@ reproducible from `input_polls.csv`, `fit_commit.txt` and the seed in `run.json`
 | estimador-web `public/data/elections/legislative-nowcast/` | `nowcast.json`, `district_forecast.json`, `contested_summary.json`, `municipalities.json`, `context.json`, `history.json`, `history.csv` |
 | estimador-web `data/build-only/elections/legislative-nowcast/` | `seat_forecast_simulations.json` (read at build only) |
 
+`district_forecast.json` also says how often each party wins its first, second... seat in each district
+(`seats`, `at_least`). The Círculos page places the 230 seats from it (`docs/district_seats_2026-12-25.md`);
+without it the page goes back to its table.
+
 ## By hand
 
 ```bash
