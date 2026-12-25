@@ -1,10 +1,11 @@
 """Were the seats the estimate calls safe won, and how many did it put in the wrong district?
 
-The Círculos page of estimador.pt says which seats are safe (one party wins them in nine of ten
-possible results) and puts every seat in a district so that the districts add up to the national
-estimate. Both rest on one figure the export writes: how often a party elects at least one, two,
-three... deputies in a circle. This checks them on the five elections since 2015, 7, 28 and 56 days
-out, with the district step of the live estimate and national shares from the quick model
+The Círculos page of estimador.pt says which seats are safe (one party wins them in 95 of 100
+possible results, the low end of its 90% margin) and puts every seat in a district so that the
+districts add up to the national estimate. Both rest on one figure the export writes: how often a
+party elects at least one, two, three... deputies in a circle. This checks them on the five elections
+since 2015, 7, 28 and 56 days out, with the district step of the live estimate
+(`district_posterior_from_national`) and national shares from the quick model
 (`district_protocol.quick_national`). The result is in `docs/district_seats_2026-12-25.md`.
 
     python -m src.evaluation.district_seats RUN [--national-dir DIR]
@@ -22,20 +23,20 @@ from typing import Optional, Sequence, Tuple
 
 import numpy as np
 import pandas as pd
+import xarray as xr
 from scipy.optimize import Bounds, LinearConstraint, milp
 
 from src.evaluation import district_protocol as protocol
 from src.evaluation.backtest import PARTIES, load_truth, seats_for
 from src.processing.district_swing import (
-    add_sqrt_noise,
-    blend_swing,
-    calibrate_sqrt_noise,
+    district_posterior_from_national,
     seats_from_district_shares,
 )
+from src.processing.in_between import held
 from src.processing.polling_error import add_polling_error
 
-SAFE = 0.9
-BANDS = [0, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.99, 1.0001]
+SAFE = 0.95
+BANDS = [0, 1 - SAFE, 0.2, 0.35, 0.5, 0.65, 0.8, SAFE, 1.0001]
 
 
 def chances(won: np.ndarray) -> np.ndarray:
@@ -92,7 +93,6 @@ def replay(national_dir: str) -> Tuple[pd.DataFrame, pd.DataFrame]:
             return seats_from_district_shares(shares[None], seats)[0]
 
         truth, before = elected(district[day].values), elected(district[last].values)
-        noise = calibrate_sqrt_noise(district, national, day, sizes.values)
         for days in protocol.HORIZONS:
             path = f"{national_dir}/quick__{target}__h{days:03d}__national.npy"
             draws = add_polling_error(
@@ -100,13 +100,21 @@ def replay(national_dir: str) -> Tuple[pd.DataFrame, pd.DataFrame]:
                 protocol.POLLING_TAU[days],
                 np.random.default_rng(100 * i + days),
             )
-            means = blend_swing(
-                draws, national[last].values, district[last].values, 0.5
+            shares = district_posterior_from_national(
+                xr.DataArray(
+                    draws[None],
+                    dims=("chain", "draw", "parties_complete"),
+                    coords={
+                        "chain": [0],
+                        "draw": np.arange(len(draws)),
+                        "parties_complete": PARTIES,
+                    },
+                ),
+                day,
+                seed=7 + 100 * i + days,
+                in_between=held(last, day - pd.Timedelta(days=days)),
             )
-            won = seats_from_district_shares(
-                add_sqrt_noise(means, noise, np.random.default_rng(7 + 100 * i + days)),
-                seats,
-            )
+            won = seats_from_district_shares(shares.values[0], seats)
             chance = chances(won)
             for d, j, k in np.argwhere(chance > 0):
                 cells.append((target, days, chance[d, j, k], truth[d, j] > k))
@@ -151,7 +159,8 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
     safe = cells[cells.said >= SAFE]
     nights = len(places)
     print(
-        f"\nsafe seats: {len(safe) / nights:.0f} a night of {places_total()}, said {safe.said.mean():.1%}, won {safe.won.mean():.1%}"
+        f"\nsafe seats: {len(safe) / nights:.0f} a night of {places_total()}, said {safe.said.mean():.1%}, "
+        f"won {safe.won.sum()} of {len(safe)}"
     )
     print("\nseats in the wrong district\n" + places.to_string(index=False))
     print(places.iloc[:, 2:].mean().round(1).to_string())
