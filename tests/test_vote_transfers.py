@@ -11,13 +11,12 @@ import pytest
 
 from src.vote_transfers import CATEGORIES, OTHER, PARTIES
 from src.vote_transfers import nowcast as nc
-from src.vote_transfers import pairs, parish_model
+from src.vote_transfers import pairs
 from src.vote_transfers.model import Survey, TransferModel, recall
 from src.vote_transfers.night import fit_totals
 from src.vote_transfers.night import main as night_main
 from src.vote_transfers.night import night_draws, read_projection
 from src.vote_transfers.pairs import with_parishes
-from src.vote_transfers.parish_model import census_of, halfway, parish_table
 from src.vote_transfers.results import national_result, parish_pair, parish_results
 from src.vote_transfers.tables import COLUMNS, read_tables
 
@@ -110,74 +109,30 @@ def test_parishes_mend_a_survey_that_leans_and_keep_every_total():
     np.testing.assert_allclose(moved.sum(0), later.sum(0) / earlier.sum(), atol=1e-6)
 
 
-def _country():
-    """An invented country: how loyal a place is follows its one census figure, and the polls lean."""
+def test_a_past_pair_is_the_polls_table_moved_by_the_parishes(monkeypatch):
     rng = np.random.default_rng(8)
     truth = _truth(4)
-    town, census = np.repeat(np.arange(8), 10), rng.normal(0, 1, (80, 1))
-    links = np.log(truth / truth.sum(1, keepdims=True)) + 0.3 * census[:, :, None] * np.eye(K)
-    links = np.exp(links + rng.normal(0, 0.15, (8, K, K))[town])
+    town = np.repeat(np.arange(8), 10)
+    links = truth / truth.sum(1, keepdims=True) * np.exp(rng.normal(0, 0.2, (8, K, K)))[town]
     earlier = 3000 * rng.dirichlet(ROWS * 25, len(town)) + 1
     tables = links / links.sum(2, keepdims=True) * earlier[:, :, None]
     true, later = tables.sum(0) / tables.sum(), tables.sum(1)
     leaning = true * np.exp(rng.normal(0, 0.25, K))[:, None] * np.exp(rng.normal(0, 0.25, K))
-    return true, town, earlier, later, census, _surveys(leaning / leaning.sum(), 0.3, n=2000)
-
-
-def test_one_fit_of_polls_and_parishes_keeps_every_total_and_mends_the_polls():
-    true, town, earlier, later, census, surveys = _country()
-    together = parish_table(surveys, town, earlier, later, census, K - 1)
-    np.testing.assert_allclose(together.sum(1), earlier.sum(0) / earlier.sum(), atol=1e-4)
-    np.testing.assert_allclose(together.sum(0), later.sum(0) / earlier.sum(), atol=1e-4)
-    printed = sum(s.counts for s in surveys)
-    assert _misplaced(together, true) < 0.7 * _misplaced(printed / printed.sum(), true)
-
-
-def test_the_one_fit_listens_to_the_polls_the_parishes_and_the_census(monkeypatch):
-    _, town, earlier, later, census, surveys = _country()
-    fit = lambda s=surveys, z=census: parish_table(s, town, earlier, later, z, K - 1)
-    together = fit()
-    silent = [Survey(s.name, s.house, 0 * s.counts, s.groups, s.answers) for s in surveys]
-    assert _misplaced(fit(s=silent), together) > 1
-    assert _misplaced(fit(z=0 * census), together) > 0.02
-    for name in ("PLACES_COUNT", "SD_UNSEEN"):
-        with monkeypatch.context() as without:
-            without.setattr(parish_model, name, 0.0)
-            assert _misplaced(fit(), together) > 0.02, name
-
-
-def test_a_past_pair_is_halfway_and_its_draws_follow_the_table(monkeypatch):
-    _, town, earlier, later, census, surveys = _country()
+    surveys = _surveys(leaning / leaning.sum(), 0.3, n=2000)
     codes = [f"{t:04d}{i:02d}" for i, t in enumerate(town)]
     results = {1: pd.DataFrame(earlier, codes), 2: pd.DataFrame(later, codes)}
     monkeypatch.setattr(pairs, "parish_results", lambda year, mainland: results[year])
     monkeypatch.setattr(pairs, "parish_pair", lambda first, second: (codes, earlier, later))
-    monkeypatch.setattr(pairs, "census_of", lambda asked: census)
     monkeypatch.setattr(pairs, "DRAWS", 60)
     table, draws, roll = pairs.fit_pair(surveys, 1, 2)
+
+    polls = TransferModel(surveys, earlier.sum(0), later.sum(0), K - 1).fit().table
+    np.testing.assert_allclose(table, with_parishes(polls, town, earlier, later), atol=1e-6)
     rows, cols = earlier.sum(0) / roll, later.sum(0) / roll
-
-    alone = TransferModel(surveys, earlier.sum(0), later.sum(0), K - 1).fit().table
-    settled = with_parishes(alone, town, earlier, later)
-    together = parish_table(surveys, town, earlier, later, census, K - 1)
-    np.testing.assert_allclose(table, halfway(settled, together, rows, cols), atol=1e-6)
-    np.testing.assert_allclose(table, halfway(together, settled, rows, cols), atol=1e-6)
-    np.testing.assert_allclose(halfway(settled, settled, rows, cols), settled, atol=1e-6)
     np.testing.assert_allclose(draws.sum(2), np.repeat(rows[None], len(draws), 0), atol=1e-4)
-    # The draws moved with the table: from `settled`, in the same direction and about as far.
-    moved, middle = np.log(table / settled), np.log(draws).mean(0) - np.log(settled)
-    assert 0.7 < (table * moved * middle).sum() / (table * moved**2).sum() < 1.3
-
-
-def test_every_parish_of_the_past_pairs_has_its_census_figures():
-    for first, second in ((2022, 2024), (2024, 2025)):
-        codes = parish_pair(first, second)[0]
-        census = census_of(codes)
-        assert census.shape == (len(codes), 8) and np.isfinite(census).all()
-        np.testing.assert_allclose(census.mean(0), 0, atol=1e-3)  # standardised over the parishes
-        np.testing.assert_allclose(census.std(0), 1, atol=1e-3)
-    with pytest.raises(ValueError, match="no census figures for 1 parishes, such as 999999"):
-        census_of([codes[0], "999999"])
+    np.testing.assert_allclose(draws.sum(1), np.repeat(cols[None], len(draws), 0), atol=1e-4)
+    middle = np.exp(np.log(draws).mean(0))  # the parishes moved the draws too, not only the table
+    assert _misplaced(middle, table) < 0.6 * _misplaced(middle, polls)
 
 
 def test_the_night_reads_the_projection_and_refuses_a_broken_one(tmp_path, capsys):

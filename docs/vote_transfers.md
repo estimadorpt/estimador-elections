@@ -20,12 +20,7 @@ Code in `src/vote_transfers/`, tests in `tests/test_vote_transfers.py`.
    município gets a table of its own that fits its parishes' two results. The sum of those tables and
    the surveys' table settle on one in between, 40 rounds at a weight of 0.95 for the parishes a round
    (`pairs.with_parishes`).
-5. **A second reading of the parishes** (past elections only). `parish_model.py` fits the surveys and
-   every parish at once: each parish's links are the country's, changed by its município and by eight
-   components of its census figures (`data/parish_census_components.csv`), and a parish's result counts
-   for a twentieth of its size beside the interviews. The published table is halfway between this one and
-   step 4's, and every draw moves as the table does.
-6. **Places.** The national links are fitted to every mainland parish's totals and added up by
+5. **Places.** The national links are fitted to every mainland parish's totals and added up by
    município. A município's own table from step 4 did no better at this on New Zealand's electorates.
 
 The margins hold nine draws in ten. They carry sampling and the surveys' bias, the share who forget,
@@ -49,7 +44,7 @@ Review of 24 December 2026, on the code as it is. The marks to pass were written
 | The same with the links centred on no loyalty, as the code first had it | loyalty read 2 to 2.4 points too low, 87% of ranges held |
 | Each poll predicted from the others | 97% of 540 figures inside the 90% predictive range |
 | Each poll and each house left out, only the newest polls, memory from 0% to 50% | every main figure stays inside its published range and no published balance changes sign |
-| New Zealand's true split votes, seven elections, 15%, 30% and 45% of the splits hidden from eight simulated polls of 1,000 | 2.9% of votes misplaced with steps 1 to 3 (1.3% to 5.7%), 2.3% with step 4 (1.6% to 3.2%), 2.1% with step 5 (1.2% to 3.8%); 20% to 27% if nobody splits |
+| New Zealand's true split votes, seven elections, 15%, 30% and 45% of the splits hidden from eight simulated polls of 1,000 | 2.9% of votes misplaced with steps 1 to 3 (1.3% to 5.7%), 2.3% with step 4 (1.6% to 3.2%); 20% to 27% if nobody splits |
 | The balances between the three largest parties in each New Zealand electorate | 94% inside the 90% range; where the range is clear of zero, the direction is right 93% to 100% of the time |
 | Portugal's municípios from a table fitted to each district, not the country | every published balance clear of zero keeps its direction |
 | Two runs with different random numbers | main figures within 1 point |
@@ -64,30 +59,39 @@ group under 100 people, and no heading that calls one balance the largest: the r
 0.90, 0.95 or 0.98 for the places gave 2.0% to 4.2%, 2.1% to 3.5% and 2.5% to 3.2% of votes misplaced.
 Without the change of the links, 62% of the 90% ranges held; with it, 96%.
 
-**Halfway between two readings (step 5, 25 December 2026).** By itself the single fit of polls and
-parishes (Greiner and Quinn 2010; Klima et al. 2019) does worse than step 4 unless the parishes weigh little.
-The two misplace different votes, and halfway does better than either. New Zealand's 2005 and 2014
-elections chose its settings and the other five judged them.
+**Other ways of adding places, and demographics (25 December 2026): none adopted.** Three were tested:
 
-| Test | Step 4 | Halfway |
-|---|---|---|
-| New Zealand, the five elections that did not choose the settings: votes misplaced | 2.3% | 2.1%, better in all five |
-| All seven elections: 90% ranges that hold | 97% | 96% |
-| 16 invented elections over Portugal's parishes: votes misplaced (polls alone: 4.4%) | 4.6% | 4.1%, better in 15 |
-| The same elections with places twice as different: 90% ranges that hold the truth | 94% | 96% |
-| Portuguese polling firms left out, seven | | better in four; the mark was five |
-| The same on surveys not used before, four | | better in all four, two of them narrowly |
+- *Places and demographics alone*: McCartan and Kuriwaki's method (arXiv 2509.20194) with their own package, seine.
+  It reads who went where from how each parish's vote changed, given 72 census shares, position, size and
+  district, with no polls.
+- *Halfway* between step 4 and one fit of the polls, every parish and eight census components (Greiner and
+  Quinn 2010; Klima et al. 2019).
+- *Joint*: steps 1 to 3 with the first method's figures as one more witness, which may be too loyal and has an error
+  of unknown size, both learned in each case.
 
-How sure this is: about 25 ways of combining polls and parishes were tried in one night. Halfway missed its
-first mark on Portugal's firms, and the mark it then met was set for new surveys, two of them from firms already
-seen. The parishes themselves are worth less on the invented elections than in New Zealand: halfway beat the polls
-alone in 7 of 16, by a lot where 45% or more forgot their switch (4.8% misplaced against 6.7%), and lost
-narrowly where fewer did (3.7% against 3.4%).
+The rules were written before any run, the joint model's settings chosen on New Zealand's 2005 and 2014 elections and four
+invented ones, and the verdict cases run once. Votes misplaced, of every 100:
 
-Its weak point: where the polls hid 45% of New Zealand's splits, well over the 30% that step 3 expects, halfway
-did worse than step 4 in all seven elections (3.0% against 2.6%). With 15% and 30% hidden it did better in all.
-The invented elections over Portugal's parishes do not repeat this: with 45% or more forgotten, halfway
-was better in four of five. New Zealand's test has no census figures.
+| Verdict cases | Polls (steps 1 to 3) | Step 4 | Halfway | Joint | Places alone |
+|---|---|---|---|---|---|
+| New Zealand's true split votes, five elections in three parts each | 2.2 | 2.1 | 1.8 | 1.8 | 10.5 |
+| Scotland's true split votes of 2007, in five parts | 1.5 | 2.7 | 1.6 | 1.5 | 11.4 |
+| 8 invented elections on Portugal's parishes, moves that follow the census | 3.7 | 5.6 | 4.5 | 3.2 | 14.6 |
+| 8 more, moves that follow the earlier vote | 4.2 | 5.6 | 4.4 | 3.5 | 25.1 |
+| 90% ranges that hold the truth, all 36 | 99% | 94% | 97% | 94% | 33% |
+
+- **Places alone do not say who went where.** On Portugal's own parishes they have Chega keep 143 of every 100
+  voters from 2022 to 2024 (standard error 7), and past votes added to the census barely change it. The package's own
+  test rejects what the method assumes for IL and Livre in both of the last pairs.
+- **Halfway failed.** It misplaced more votes than the polls alone on the invented elections. It had been merged
+  for a few hours the same night and never reached the page.
+- **The joint model came closest and did not pass.** It beat the polls alone in 28 of 36 cases and step 4 in 33, but it had to
+  beat the best of the other three in 13 of the 20 true counts and did so in 9, and halfway predicted
+  the Portuguese polling firms left out better. It trusts places too much where a pair has one small poll. Adopting it needs a new
+  test on counts not used here.
+- **Step 4 stays by the rule, not by a win.** Polls alone did better on Scotland and on the invented elections, step 4 on
+  New Zealand and on the firms left out. On Portugal's last two pairs the polls alone, step 4
+  and the joint model give nearly the same picture (figures in the private write-up).
 
 **Twenty tables from two firms (25 December 2026).** The model gives the tables of one firm a common lean
 towards each party, but no error of their own on who moved where. Given one, of any size from 0.1 to 0.5 on the
@@ -123,15 +127,11 @@ publishes the page's two files.
 | `surveys_<first>_<second>.json` | once per past pair, by hand from the deposited reports, the exit poll and the post-election study | `pairs.py` |
 | `history.json`, `links_*.json`, `places_*.json` | `pairs.py` | the page (earlier elections, municípios), `night.py` |
 
-`data/parish_census_components.csv` is public: `scripts/parish_census.py` makes it from the synthetic
-population that estimador.pt publishes. Run it again if `results.parish_pair` comes to
-hold other parishes: a parish without census figures stops `transfers-pairs`.
-
 ## Running it
 
 ```bash
 D=~/code/estimador-data/data/polls/past_vote
-pixi run transfers-pairs --surveys $D --out $D                     # past pairs: about 6 minutes
+pixi run transfers-pairs --surveys $D --out $D                     # past pairs
 pixi run transfers --web ../estimador-web --tables $D/tables.csv --history $D/history.json --out /tmp/look.json
 pixi run transfers-night --links $D/links_2024_2025.json --projection votes.npz --out night.json
 ```
