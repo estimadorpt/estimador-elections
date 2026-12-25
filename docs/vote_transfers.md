@@ -88,9 +88,37 @@ Votes misplaced, of every 100:
 - **Britain is not Portugal either.** Its constituencies have about 72,000 voters, against 3,200 in a mainland parish, parties
   do not stand everywhere, and the truth is a panel put on the official totals: two halves of it are 1.9 votes of 100 apart. Two
   pairs of elections are only two.
-- **Printed tables.** Two more runs took what Ipsos and Ashcroft printed in 2017 and 2019, which says nothing about those who stayed home
-  as an answer and leaves out some small parties. There the models with places were ahead (Gemini's 5.3, polls alone 10.4). Our
-  past pairs have tables with a row for every group, and one that also asks who stayed home.
+- **What the polls alone lose.** Places are the only evidence that does not come from what people tell pollsters: an error that all
+  polls share has nothing left to correct it. And when each Portuguese house was left out and predicted from the others, the polls
+  alone did worst of the methods that read polls, mostly for 2022 to 2024 (the figures are in the private write-up, like the
+  tables they come from). That test cannot see an error the left-out house shares, such as forgetting.
+- **Printed tables.** Two more runs took what Ipsos and Ashcroft printed in 2017 and 2019. The polls alone misplaced 10.4 of 100, the
+  two steps 9.0, halfway 5.6 and Gemini's 5.3. The rules asked for an explanation before any change, because the polls alone did
+  worse than the two steps in both. Two things add up. Those tables have no answer for who stayed home, and people in them
+  misremembered little: with the panel taken as the truth they fit a share of 0 to 20%, against the 30% of step 3.
+  The 24 British runs were done again with the polls cut in the same way: the two steps were ahead only where 15% forget (5.7
+  against 6.8, in 6 of 8 runs), not at 30% or 45%.
+- **With the gaps of Portugal's own surveys**, where one small survey per pair asks who stayed home, the same 24 runs give:
+
+  | Votes misplaced, of every 100 | Polls alone | Two steps | Halfway |
+  |---|---|---|---|
+  | Surveys like those of 2022 to 2024 | **3.5** | 5.0 | 4.5 |
+  | Surveys like those of 2024 to 2025, with half the interviews | **3.6** | 5.1 | 4.2 |
+
+- **The choice hangs on how much people forget.** The same surveys, eight runs at each true share, both kinds averaged:
+
+  | Switchers who forget | Polls alone | Two steps | Halfway |
+  |---|---|---|---|
+  | 0% | 4.1 | 4.0 | **2.8** |
+  | 5% | 4.0 | 4.0 | **2.8** |
+  | 15% | 3.6 | 4.1 | **3.1** |
+  | 30% | **2.6** | 5.0 | 4.2 |
+  | 45% | **4.3** | 6.0 | 5.6 |
+
+  Results by place make everybody look more loyal, which cancels an assumption about memory that is too strong and adds to one that
+  is too weak. The lines cross near 20%. If a Portuguese panel ever shows that fewer than that forget, halfway is the better choice.
+- **Averages of the methods** (looked at after the verdicts, so only a lead for a later test): the polls alone with the joint model and
+  Gemini's would have misplaced 3.4 on average over the five sets above, against 3.8 for the polls alone.
 - **Places alone do not say who went where in Portugal.** They have Chega keep 143 of every 100 voters from 2022 to 2024 (standard error 7),
   and past votes added to the census barely change it.
 
@@ -117,8 +145,9 @@ The other checks on Portugal's pairs lean on the unpublished tables, so their fi
 write-up: results by parish alone miss part of the switching, and last time's links fitted to the night's
 totals halve the error of assuming that nobody switched.
 
-Step 3 decides the most and the surveys cannot settle it: in simulations the fit looks as good
-whether people forgot nothing or 45%. It moves how many each party keeps, not the
+Step 3 decides the most and the surveys can only hint at it. In 40 British runs with surveys like Portugal's, where the true share is
+known, the model read 16% when nobody forgot, 18% at 5%, 24% at 15%, 30% at 30% and 34% at 45%: it leans towards the truth and stays
+near its own assumption. The share moves how many each party keeps, not the
 direction of the balances. No Portuguese panel has measured it. New Zealand's figures are
 two votes on one ballot (party and candidate), an easier case than two elections; the data are Pavia's
 `ei.Datasets` (CRAN).
