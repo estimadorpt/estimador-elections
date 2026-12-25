@@ -5,7 +5,6 @@ this repository."""
 
 import json
 
-import jax.numpy as jnp
 import numpy as np
 import pandas as pd
 import pytest
@@ -13,7 +12,6 @@ import pytest
 from src.vote_transfers import CATEGORIES, OTHER, PARTIES
 from src.vote_transfers import nowcast as nc
 from src.vote_transfers import pairs
-from src.vote_transfers import polls_and_parishes as pp
 from src.vote_transfers.model import Survey, TransferModel, recall
 from src.vote_transfers.night import fit_totals
 from src.vote_transfers.night import main as night_main
@@ -94,99 +92,25 @@ def test_the_night_holds_the_projection_of_each_draw():
     assert share.std() > 0.02  # the links' own doubt is in the draws
 
 
-def _places(k=3, towns=8, each=10, seed=3):
-    """Parishes whose voters move by municipality and by one census trait, and the true table."""
-    rng = np.random.default_rng(seed)
-    town = np.repeat(np.arange(towns), each)
-    traits = rng.normal(size=(len(town), 3))
-    links = np.eye(k) * 2.5 + rng.normal(0, 0.4, (k, k)) + rng.normal(0, 0.3, (towns, 1, k))[town]
-    links = np.exp(links + 0.3 * traits[:, :1, None] * rng.normal(size=(k, k)))
-    earlier = 3000 * rng.dirichlet(np.arange(k, 0, -1) * 4.0, len(town)) + 1
-    tables = links / links.sum(2, keepdims=True) * earlier[:, :, None]
-    return earlier, tables.sum(1), town, traits, tables.sum(0) / tables.sum()
-
-
-def _polls(truth, seed=5, size=1000):
-    """Two houses, two surveys each, with a lean per house and 30% of switchers who forget."""
-    rng, k, out = np.random.default_rng(seed), len(truth), []
-    said = np.array(recall(jnp.array(truth), 0.3, k - 1))
-    for house in "AB":
-        lean = np.exp(rng.normal(0, 0.12, (k, 1)) + rng.normal(0, 0.12, (1, k)))
-        for wave in range(2):
-            counts = rng.multinomial(size, (said * lean / (said * lean).sum()).ravel()).reshape(k, k)
-            out.append(Survey(f"{house}{wave}", house, counts.astype(float), np.eye(k), np.eye(k)))
-    return out
-
-
-def test_surveys_and_parishes_give_one_table_on_exact_totals():
-    earlier, later, town, traits, truth = _places()
-    surveys = _polls(truth)
-    table, draws = pp.fit(surveys, earlier, later, town, traits, warmup=200, draws=150)
-    rows, cols = earlier.sum(0) / earlier.sum(), later.sum(0) / later.sum()
-    for tables in (table[None], draws):
-        np.testing.assert_allclose(tables.sum(2), np.repeat(rows[None], len(tables), 0), atol=1e-4)
-        np.testing.assert_allclose(tables.sum(1), np.repeat(cols[None], len(tables), 0), atol=1e-4)
-    told = sum(s.counts for s in surveys)  # what the polls say as they stand
-    assert _misplaced(table, truth) < 0.6 * _misplaced(told / told.sum(), truth)
-    assert _misplaced(table, truth) < 3
-    low, high = np.percentile(draws, [2.5, 97.5], axis=0)
-    assert ((truth > low - 1e-3) & (truth < high + 1e-3)).mean() > 0.8
-    with pytest.raises(ValueError, match="no surveys"):
-        pp.fit([], earlier, later, town, traits)
-
-
-def test_chains_that_disagree_are_refused():
-    chains = np.random.default_rng(1).dirichlet(np.ones(9) * 50, (4, 200)).reshape(4, 200, 3, 3)
-    assert pp.agreed(chains).shape == (800, 3, 3)
-    chains[0, :, 0, 0] *= 1.3
-    with pytest.raises(RuntimeError, match="chains disagree"):
-        pp.agreed(chains)
-
-
-def test_what_people_say_keeps_the_later_vote():
-    truth = _truth(2)
-    rows = truth.sum(1)
-    said = np.array(pp._reported(jnp.array(truth), 0.3, 0.4, 0.7, rows))
-    np.testing.assert_allclose(said.sum(0), truth.sum(0), atol=1e-12)  # only the earlier vote is misremembered
-    assert (np.diag(said)[:-1] > np.diag(truth)[:-1]).all() and (said[-1, :-1] < truth[-1, :-1]).all()
-    np.testing.assert_allclose(pp._reported(jnp.array(truth), 0.0, 0.0, 0.7, rows), truth, atol=1e-12)
-    forgot = np.array(pp._reported(jnp.array(truth), 0.3, 0.0, 0.7, rows))
-    np.testing.assert_allclose(forgot, recall(jnp.array(truth), 0.3, K - 1), atol=1e-12)
-
-
-def test_the_bounds_hold_the_truth_and_the_traits_are_on_one_scale():
-    earlier, later, _, traits, truth = _places()
-    least, most = pp.bounds(earlier, later)
-    assert (least <= truth + 1e-12).all() and (truth <= most + 1e-12).all() and (least <= most).all()
-    z = pp.components(np.c_[traits, np.full(len(traits), 7.0), 2 * traits[:, 0] + 1])
-    assert z.shape[1] == 5 - 1  # a trait that never changes says nothing
-    np.testing.assert_allclose(z[:, :3].std(0), 1)
-
-
 def test_a_past_pair_on_official_totals_and_its_figures(monkeypatch):
     rng = np.random.default_rng(8)
     codes = [f"{d:02d}{t:02d}{i:02d}" for d in (1, 2) for t in (1, 2) for i in range(5)]
     earlier = 3000 * rng.dirichlet(ROWS * 25, len(codes)) + 1
     links = _truth(4) / _truth(4).sum(1, keepdims=True)
     later = earlier @ links
+    truth = links * earlier.sum(0)[:, None] / earlier.sum()
     results = {1: pd.DataFrame(1.01 * earlier, codes), 2: pd.DataFrame(1.02 * later, codes)}
     monkeypatch.setattr(pairs, "parish_results", lambda year, mainland: results[year])
     monkeypatch.setattr(pairs, "parish_pair", lambda first, second: (np.array(codes), earlier, later))
-    monkeypatch.setattr(pairs, "parish_traits", lambda codes: np.zeros((len(codes), 2)))
-    asked = {}
-
-    def fit(surveys, earlier, later, town, traits, district):
-        asked.update(town=town, district=district)
-        table = fit_totals(links, earlier.sum(0), later.sum(0)) / earlier.sum()
-        return table, fit_totals(links * np.exp(rng.normal(0, 0.2, (90, K, K))), *_many(table, 90))
-
-    monkeypatch.setattr(pairs, "fit", fit)
+    monkeypatch.setattr(pairs, "DRAWS", 200)
     monkeypatch.setattr(pairs, "PLACE_DRAWS", 60)
-    table, draws, roll = pairs.fit_pair([], 1, 2)
-    assert asked["town"].max() == 3 and asked["district"].max() == 1
+    table, draws, roll = pairs.fit_pair(_surveys(truth, 0.3, 4000), 1, 2)
     assert roll == pytest.approx(1.01 * earlier.sum())
-    for m, axis in ((earlier, 2), (later, 1)):
-        np.testing.assert_allclose(draws.sum(axis), np.repeat((m.sum(0) / m.sum())[None], 90, 0), atol=1e-6)
+    assert _misplaced(table, truth) < 4
+    for tables in (table[None], draws):
+        for m, axis in ((earlier, 2), (later, 1)):
+            exact = np.repeat((m.sum(0) / m.sum())[None], len(tables), 0)
+            np.testing.assert_allclose(tables.sum(axis), exact, atol=1e-6)
 
     kept = pairs.again(table, draws)
     ad = table[0, :-1] / table[0, :-1].sum()
@@ -199,18 +123,8 @@ def test_a_past_pair_on_official_totals_and_its_figures(monkeypatch):
     assert set(pairs.by_municipio(table, draws, 1, 2)) == {"0101", "0102", "0201", "0202"}
 
 
-def _many(table, n):
-    return np.repeat(table.sum(1)[None], n, 0), np.repeat(table.sum(0)[None], n, 0)
-
-
 def _votes(flow):
     return flow["votes"]
-
-
-def test_every_mainland_parish_has_census_traits():
-    codes, _, _ = parish_pair(2024, 2025)
-    traits = pairs.parish_traits(codes)
-    assert traits.shape[0] == len(codes) and np.isfinite(traits).all()
 
 
 def test_the_night_reads_the_projection_and_refuses_a_broken_one(tmp_path, capsys):

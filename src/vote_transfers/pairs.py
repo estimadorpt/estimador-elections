@@ -1,7 +1,7 @@
 """The tables between two past elections, for the country and for each mainland município.
 
-The surveys and every parish's two results give one table (polls_and_parishes.py). Its links, fitted to each
-parish's totals and added up, give the exchanges in every município.
+The surveys give one table on the official totals, as for today (model.py). Its links, fitted to each
+parish's two results and added up, give the exchanges in every município.
 
     pixi run python -m src.vote_transfers.pairs --surveys <folder> --out <folder>
 
@@ -24,16 +24,13 @@ import sys
 from typing import Dict, List, Tuple
 
 import numpy as np
-import numpyro
 
-from ..election_night.parishes import traits as census
 from . import ABSTAINED, CATEGORIES, PARTIES
-from .model import Survey
+from .model import Survey, TransferModel
 from .night import CHANGE_BETWEEN_PLACES, fit_totals
-from .polls_and_parishes import CHAINS, fit
 from .results import parish_pair, parish_results
 
-PLACE_DRAWS, SEED = 400, 7
+DRAWS, PLACE_DRAWS, SEED = 1000, 400, 7
 SHOWN = ("AD", "PS", "CH", ABSTAINED)
 
 
@@ -46,22 +43,14 @@ def read_surveys(path: str) -> List[Survey]:
     ]
 
 
-def parish_traits(codes: np.ndarray) -> np.ndarray:
-    """Position, census shares and size of each parish; the average where a parish has none."""
-    traits = census().drop(columns="name").reindex(codes)
-    traits["population"] = np.log(traits["population"])
-    return traits.fillna(traits.mean()).to_numpy(float)
-
-
 def fit_pair(surveys: List[Survey], first: int, second: int) -> Tuple[np.ndarray, np.ndarray, float]:
     """The table and its draws (shares of the roll) on the mainland's official totals, and the roll."""
     rows, cols = (parish_results(year, True).to_numpy().sum(0) for year in (first, second))
     roll, cols = rows.sum(), cols * rows.sum() / cols.sum()
-    codes, earlier, later = parish_pair(first, second)
-    town, district = (np.unique([c[:n] for c in codes], return_inverse=True)[1] for n in (4, 2))
-    table, draws = fit(surveys, earlier, later, town, parish_traits(codes), district)
+    model = TransferModel(surveys, rows, cols, CATEGORIES.index(ABSTAINED)).fit()
+    draws = model.draws(DRAWS, seed=SEED)
     people = (np.repeat(m[None], len(draws), 0) for m in (rows, cols))
-    return fit_totals(table, rows, cols) / roll, fit_totals(draws, *people) / roll, float(roll)
+    return fit_totals(model.table, rows, cols) / roll, fit_totals(draws, *people) / roll, float(roll)
 
 
 def around(middle: np.ndarray, draws: np.ndarray) -> np.ndarray:
@@ -121,7 +110,6 @@ def main(argv=None) -> int:
     ap.add_argument("--out", required=True)
     args = ap.parse_args(argv)
     os.makedirs(args.out, exist_ok=True)
-    numpyro.set_host_device_count(CHAINS)  # one processor a chain
 
     def save(name, value):
         with open(os.path.join(args.out, name), "w", encoding="utf-8") as f:

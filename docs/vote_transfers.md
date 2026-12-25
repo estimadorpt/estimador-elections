@@ -16,13 +16,9 @@ Code in `src/vote_transfers/`, tests in `tests/test_vote_transfers.py`.
    that asked the same people twice lose a quarter to a half of switching this way (Schoen 2009 for
    Germany; for the Netherlands, 30% of voters switched by their own memory and 44% by the panel). The
    houses' shares are tied together: forgetting is mostly the voter's, so more houses do not measure it.
-4. **Past elections have a model of their own** (`polls_and_parishes.py`), because every parish has two results.
-   A first model reads who went where from the parishes alone: moves differ by município, by district and with
-   each parish's census traits. Its table is then one more witness beside the surveys, with an error as large as
-   its distance from what the surveys alone say. Both are read together, on exact totals and inside the bounds that each
-   parish's two results set. The surveys carry their houses' leans, people who forget that they switched (the
-   prior of step 3) and earlier abstainers who say that they voted.
-5. **Places.** The national links are fitted to every mainland parish's totals and added up by município.
+4. **Past elections are read in the same way**: steps 1 to 3 on both official totals (`pairs.py`). The parishes' results do
+   not move the national table. Five ways of using them were tested, and none beat the polls alone across two real elections.
+5. **Places.** The national links are fitted to every mainland parish's two results and added up by município.
 
 The margins hold nine draws in ten. They carry sampling and the surveys' bias, the share who forget,
 the polling error of the estimate, how differently each party's earlier voters turn out or stay undecided
@@ -53,52 +49,63 @@ The ranges came from rounds of repairs, so treat 93% as what this set of invente
 house's bias shared by its surveys, more room for turnout by party, the polls' real sizes and dates, no
 group under 100 people, and no heading that calls one balance the largest: the ranges overlap.
 
-**Past elections: how the model was chosen (25 December 2026).** Six ways of using the parishes were
-compared on true counts, always against the polls alone. The rules were written before any run and each case was run once.
+**Past elections: should the parishes also move the national table? (25 December 2026.)** Not as far as we can show. Five ways
+of using them were compared with the polls alone. The rules were written before each run and each case was run once.
 
 - *Two steps*, on the page from 24 December: the polls' table, then a table per município fitted to its parishes, the two
   settled 40 times at a weight of 0.95 for the parishes.
 - *Halfway* between the two steps and one fit of the polls, every parish and eight census components (Greiner and Quinn 2010;
   Klima et al. 2019).
+- *Joint*: steps 1 to 3 with the figures of places alone as one more witness, whose error is learned in each case.
+- *Gemini's model*, written by Gemini from a brief that gave the problem and practice cases, not our methods or their scores, and
+  frozen before it saw a test case. It was a library here for a day (commit 14fa31b).
 - *Places alone*: McCartan and Kuriwaki's method (arXiv 2509.20194) with their own package, seine.
-- *Joint*: steps 1 to 3 with the figures of places alone as one more witness.
-- *Gemini's model*, step 4 above. Gemini wrote it from a brief that gave the problem and the practice cases, not our methods or
-  their scores, and it was frozen before it saw a test case (`solve.py`, sha256 510154132e61). `polls_and_parishes.py` is the
-  same model: its density equals the frozen one at 200 random points of three cases, and its first two steps differ by less
-  than the frozen code differs from itself when its starting point moves by a billionth.
 
 Votes misplaced, of every 100:
 
 | Cases | Polls alone | Two steps | Halfway | Joint | Gemini's | Places alone |
 |---|---|---|---|---|---|---|
-| German federal elections of 2021 and 2025: true counts of first vote by second vote in 31 states | 3.2 | 3.6 | 2.8 | 2.8 | **2.5** | 11.2 |
-| New Zealand's split votes, five elections in three parts, and Scotland's of 2007 in five: 20 true counts | 2.1 | 2.2 | 1.7 | 1.7 | 1.9 | 10.7 |
-| 16 invented elections on Portugal's parishes | 4.0 | 5.6 | 4.5 | 3.4 | 3.9 | 19.8 |
-| 12 more in which earlier abstainers say that they voted | 5.7 | 6.0 | | | **5.4** | |
+| **Great Britain, 2015 to 2017 and 2017 to 2019**, the same people asked right after each election, 24 runs | **3.8** | 5.2 | 4.3 | 3.9 | 4.2 | 17.8 |
+| Its six parts, 24 runs with 40 to 158 constituencies and small polls | 6.0 | 6.7 | **5.6** | 5.7 | 6.7 | 16.5 |
+| Germany, 2021 and 2025: first vote by second vote in 31 states, counted ballots | 3.2 | 3.6 | 2.8 | 2.8 | **2.5** | 11.2 |
+| New Zealand's split votes, five elections in three parts, and Scotland's of 2007 in five: 20 true counts | 2.1 | 2.2 | **1.7** | **1.7** | 1.9 | 10.7 |
+| 16 invented elections on Portugal's parishes | 4.0 | 5.6 | 4.5 | **3.4** | 3.9 | 19.8 |
+| 90% ranges that hold the truth, Great Britain | 92% | 77% | 83% | 80% | 78% | |
 | 90% ranges that hold the truth, Germany | 98% | 92% | 97% | 90% | 89% | |
 
-- **Germany decided it.** Nobody had used those counts, and the rule was that Gemini's model replaces the two steps if its lead over them
-  is clear of chance: it misplaces 1.1 votes fewer (95% interval 0.4 to 1.7), 0.8 fewer than the polls alone (0.3 to 1.2)
-  and 0.3 fewer than the joint model (0.1 to 0.6). Against *halfway* the lead is not clear (0.3, from 0.7 to -0.1).
-- **It had missed a mark before.** In the first contest it had to be the best of five on 11 of the 20 true counts, and was on 5. So it
-  was put to one more test, on new counts, before any change.
-- **Its weak point is memory.** The German polls hid 15%, 30% or 45% of the splits. At 15% and 30% it misplaced 1.7 and 2.4 votes
-  (polls alone 4.4 and 2.4). At 45% it misplaced 3.6, more than the polls alone (2.8), and its ranges held 83%.
-- **Places alone do not say who went where.** On Portugal's own parishes they have Chega keep 143 of every 100 voters from 2022 to
-  2024 (standard error 7), and past votes added to the census barely change it. The package's own test rejects what the method assumes
-  for IL and Livre in both of the last pairs.
-- **In Portugal the truth is unknown**, so the test there leaves one polling house out at a time and asks how well the table from the
-  others predicts it. Gemini's model did better than the polls alone. On the last two pairs all of its figures are inside the ranges that
-  the two steps had given (figures in the private write-up).
+- **Britain decided it**, because it is the only truth between two elections. The German, New Zealand and Scottish counts compare two
+  votes that one person cast on the same day. Across two elections places say much less about who went where (18 of 100
+  misplaced, against 11), and every model that listens to them pays for it.
+- **The rule was** that a model with places replaces the two steps if in Great Britain it misplaces fewer votes than the two steps
+  and than the polls alone, is not clearly worse in the six parts, and its ranges hold at least 85% of the time. Gemini's model
+  and the joint one beat the two steps, but not the polls alone, and their ranges held 78% and 80%. If neither passed and the polls
+  alone were ahead of the two steps, the polls alone were to be proposed for past elections.
+- **Before Britain, Gemini's model had won.** On the German counts its lead over the two steps (1.1 votes of 100, 95%
+  interval 0.4 to 1.7) and over the polls alone (0.8, 0.3 to 1.2) was clear of chance. In Britain it did best of all from 2017
+  to 2019 (3.1) and worst of the five from 2015 to 2017 (5.3), when UKIP lost most of its voters.
+- **The joint model is the runner-up.** It is ahead of the polls alone in every other set and level with them in Britain, but its ranges
+  are too narrow there. It would need wider ranges and a new test.
+- **Britain is not Portugal either.** Its constituencies have about 72,000 voters, against 3,200 in a mainland parish, parties
+  do not stand everywhere, and the truth is a panel put on the official totals: two halves of it are 1.9 votes of 100 apart. Two
+  pairs of elections are only two.
+- **Printed tables.** Two more runs took what Ipsos and Ashcroft printed in 2017 and 2019, which says nothing about those who stayed home
+  as an answer and leaves out some small parties. There the models with places were ahead (Gemini's 5.3, polls alone 10.4). Our
+  past pairs have tables with a row for every group, and one that also asks who stayed home.
+- **Places alone do not say who went where in Portugal.** They have Chega keep 143 of every 100 voters from 2022 to 2024 (standard error 7),
+  and past votes added to the census barely change it.
 
-German data: Die Bundeswahlleiterin, representative election statistics and results by polling district (dl-de/by-2-0). Berlin 2021 is left
-out, because its polling districts were published after the partial repeat of the election.
+Of the 24 runs, Gemini's model stopped in two (and in two of the parts) because its chains disagreed; they were repeated with
+three times the draws, and no other figure was touched.
 
-**The balances in each place.** Rules first, then one run: the balances between the three largest parties in every New Zealand
-electorate, seven elections, 1,476 balances. The truth is inside the 90% range 94% of the time; where the range is clear of zero,
-the direction is right 98% of the time; the mean error is 0.36% of the electorate's roll, against 0.39% with the two steps, and
-smaller in 18 of 21 cases. In Portugal, tables fitted to each district turn no município's balance that is clear of zero, and
-other random numbers move no figure of the three largest parties by more than 0.2 points, nor any by more than 0.5.
+Data: British Election Study internet panel, teaching version (CC BY 4.0, figshare 25460980): Fieldhouse, Green, Evans, Mellon, Prosser and
+colleagues; constituency results and the 2011 census from the R package parlitools. Die Bundeswahlleiterin, representative
+election statistics and results by polling district (dl-de/by-2-0), without Berlin 2021, whose districts were published after
+the partial repeat of the election.
+
+**The balances in each place.** The balances between the three largest parties in every New Zealand electorate, seven elections, 1,476
+balances, with the polls' national table: the truth is inside the 90% range 94% of the time; where the range is clear of zero, the
+direction is right 98% of the time; the mean error is 0.36% of the electorate's roll, against 0.39% with the two steps, and
+smaller in 17 of 21 cases.
 
 **Twenty tables from two firms (25 December 2026).** The model gives the tables of one firm a common lean
 towards each party, but no error of their own on who moved where. Given one, of any size from 0.1 to 0.5 on the
@@ -134,7 +141,7 @@ publishes the page's two files.
 
 ```bash
 D=~/code/estimador-data/data/polls/past_vote
-pixi run transfers-pairs --surveys $D --out $D                     # past pairs, one to two minutes each
+pixi run transfers-pairs --surveys $D --out $D                     # past pairs, under a minute each
 pixi run transfers --web ../estimador-web --tables $D/tables.csv --history $D/history.json --out /tmp/look.json
 pixi run transfers-night --links $D/links_2024_2025.json --projection votes.npz --out night.json
 ```
