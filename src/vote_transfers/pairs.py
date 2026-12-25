@@ -2,8 +2,9 @@
 
 The surveys' model gives a first table. Every parish's results then move it: each município gets a table
 of its own that fits its parishes, and the sum of those tables and the surveys' settle on one in between.
-On New Zealand's true counts, and on a polling house left out of Portugal's two pairs, this beats either
-source alone (docs/vote_transfers.md).
+The published table is halfway between that one and the table of `parish_model`, which fits the surveys
+and every parish together with what the census says of each. On New Zealand's true counts, and on polling
+houses left out of Portugal's pairs, halfway does better than either (docs/vote_transfers.md).
 
     pixi run python -m src.vote_transfers.pairs --surveys <folder> --out <folder>
 
@@ -30,6 +31,7 @@ import numpy as np
 from . import ABSTAINED, CATEGORIES, PARTIES
 from .model import Survey, TransferModel
 from .night import CHANGE_BETWEEN_PLACES, fit_totals
+from .parish_model import census_of, halfway, parish_table
 from .results import parish_pair, parish_results
 
 DRAWS, SEED = 400, 5  # draws of the surveys' model, each taken through the parishes
@@ -77,8 +79,13 @@ def fit_pair(surveys: List[Survey], first: int, second: int) -> Tuple[np.ndarray
     model = TransferModel(surveys, rows, cols, len(CATEGORIES) - 1).fit()
     codes, earlier, later = parish_pair(first, second)
     town = np.unique([c[:4] for c in codes], return_inverse=True)[1]
-    table = fit_totals(with_parishes(model.table, town, earlier, later), rows, cols) / roll
+    settled = with_parishes(model.table, town, earlier, later)
+    together = parish_table(surveys, town, earlier, later, census_of(codes), len(CATEGORIES) - 1)
+    middle = halfway(settled, together, earlier.sum(0), later.sum(0))
+    table = fit_totals(middle, rows, cols) / roll
+    # The parishes' model has no draws of its own: every draw moves as the table does.
     draws = np.stack([with_parishes(t, town, earlier, later) for t in model.draws(DRAWS, seed=SEED)])
+    draws *= middle / settled
     draws = np.repeat(draws, CHANGES, 0)
     draws *= np.exp(np.random.default_rng(SEED + 1).normal(0, LEFT_OUT, draws.shape))
     people = (np.repeat(m[None], len(draws), 0) for m in (rows, cols))

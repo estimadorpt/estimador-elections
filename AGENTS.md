@@ -127,8 +127,8 @@ the owner's yes of 24 December 2026 and is made again by hand after each new rel
 has the command); the released ratings themselves stay in estimador-data's ignored `data/`.
 
 **Vote transfers** (`src/vote_transfers/`, `docs/vote_transfers.md`): one table from every survey, the
-official totals and a correction for switchers who forget, for "2025 to now", for past pairs, by
-município and on election night. Its survey tables are unpublished ERC breakdowns: they stay in
+official totals and a correction for switchers who forget, for "2025 to now", for past pairs (there also
+every parish's results, read in two ways: `pairs.py`, `parish_model.py`), by município and on election night. Its survey tables are unpublished ERC breakdowns: they stay in
 estimador-data's ignored `data/`, and the job writes the page's file only when `TRANSFERS` is set.
 
 The earlier GP model stays for comparison: `pixi run train` (placeholder date 2029-10-07, far
