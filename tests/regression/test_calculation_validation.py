@@ -26,8 +26,10 @@ class TestDataFrameContent:
         """Test that poll data contains expected values and relationships."""
         polls = load_marktest_polls()
         
-        # Test specific known characteristics of the data
-        assert len(polls) == 602, f"Expected 602 polls, got {len(polls)}"
+        # Test specific known characteristics of the data. The committed list was 602 polls in May
+        # 2025; the collection of 18 September 2025 brought it to 612, and on 15 December 2026 four
+        # sets of interviews that were in it twice became one poll each (test_marktest_polls.py).
+        assert len(polls) == 608, f"Expected 608 polls, got {len(polls)}"
         
         # Test date ranges are reasonable (based on actual data)
         min_date = polls['date'].min()
@@ -127,8 +129,9 @@ class TestDataFrameContent:
         # Test government status calculation
         gov_status = dataset.government_status
         assert gov_status is not None
-        assert gov_status.shape[0] == 6, "Should have 6 election cycles"  # 5 historical + 1 target
+        assert gov_status.shape[0] == 7, "Should have 7 election cycles"  # 6 historical (2025 is the last) + 1 target
         assert gov_status.shape[1] == 8, "Should have 8 parties"
+        assert list(gov_status.index) == dataset.all_election_dates, "One row for each election, in order"
         
         # Test specific government periods
         # 2024: AD in government
@@ -141,6 +144,11 @@ class TestDataFrameContent:
             row_2024 = election_dates.index('2024-03-10')
             assert gov_status.iloc[row_2024, ad_col_idx] == 1, "AD should be in government after 2024"
             assert gov_status.iloc[row_2024, ps_col_idx] == 0, "PS should not be in government after 2024"
+
+        # 2025: AD won again
+        row_2025 = election_dates.index('2025-05-18')
+        assert gov_status.iloc[row_2025, ad_col_idx] == 1, "AD should be in government after 2025"
+        assert gov_status.iloc[row_2025, ps_col_idx] == 0, "PS should not be in government after 2025"
     
     def test_multinomial_conversion_calculations(self):
         """Test that multinomial conversion produces correct counts."""
