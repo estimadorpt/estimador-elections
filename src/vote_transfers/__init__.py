@@ -2,6 +2,8 @@
 
     model.py     one table from many surveys, both totals exact, each house with its own bias and
                  its own share of switchers who forget that they switched
+    polls_and_parishes.py    one table for two past elections, from surveys and every parish's results
+    pairs.py     the tables between past elections, for the country and by município
     tables.py    the surveys' tables of vote by earlier vote (a file kept outside this repository)
     nowcast.py   where the last election's voters are now; writes what the website reads
     night.py     the table on election night, from the last pair of elections and the new totals

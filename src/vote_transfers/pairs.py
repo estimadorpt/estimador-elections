@@ -1,9 +1,7 @@
 """The tables between two past elections, for the country and for each mainland município.
 
-The surveys' model gives a first table. Every parish's results then move it: each município gets a table
-of its own that fits its parishes, and the sum of those tables and the surveys' settle on one in between.
-Three other ways of adding the parishes, with census figures, were tested and not adopted
-(docs/vote_transfers.md).
+The surveys and every parish's two results give one table (polls_and_parishes.py). Its links, fitted to each
+parish's totals and added up, give the exchanges in every município.
 
     pixi run python -m src.vote_transfers.pairs --surveys <folder> --out <folder>
 
@@ -26,21 +24,16 @@ import sys
 from typing import Dict, List, Tuple
 
 import numpy as np
+import numpyro
 
+from ..election_night.parishes import traits as census
 from . import ABSTAINED, CATEGORIES, PARTIES
-from .model import Survey, TransferModel
+from .model import Survey
 from .night import CHANGE_BETWEEN_PLACES, fit_totals
+from .polls_and_parishes import CHAINS, fit
 from .results import parish_pair, parish_results
 
-DRAWS, SEED = 400, 5  # draws of the surveys' model, each taken through the parishes
-CHANGES = 3  # changes of the links per draw, so 1,200 tables
-PLACE_DRAWS = 400
-# How far each round goes from the surveys' table to the parishes'. Between 0.9 and 0.98 the tests
-# barely tell the values apart.
-PARISH_WEIGHT, ROUNDS = 0.95, 40
-# What the draws leave out: with this change of the links (sd of the logarithm) the 90% ranges held
-# 96% of New Zealand's true shares; without it, 62%.
-LEFT_OUT = 0.2
+PLACE_DRAWS, SEED = 400, 7
 SHOWN = ("AD", "PS", "CH", ABSTAINED)
 
 
@@ -53,76 +46,73 @@ def read_surveys(path: str) -> List[Survey]:
     ]
 
 
-def with_parishes(table: np.ndarray, town: np.ndarray, earlier: np.ndarray, later: np.ndarray) -> np.ndarray:
-    """The surveys' `table` moved by the parishes (`earlier` and `later`, parishes x K people; `town`
-    numbers each one's município). Shares of the roll, on the parishes' totals."""
-    k = table.shape[0]
-    rows, cols = earlier.sum(0), later.sum(0)
-    surveys = fit_totals(table, rows, cols)
-    links = np.repeat((surveys / surveys.sum(1, keepdims=True))[None], town.max() + 1, 0)
-    for _ in range(ROUNDS):
-        towns = np.zeros(links.shape)
-        np.add.at(towns, town, fit_totals(links[town], earlier, later, steps=8))
-        country = towns.sum(0)
-        middle = fit_totals(country**PARISH_WEIGHT * (surveys + 1e-3) ** (1 - PARISH_WEIGHT), rows, cols, steps=60)
-        links = towns * (middle / np.maximum(country, 1e-9)) + 1e-6
-        links /= links.sum(2, keepdims=True)
-    return fit_totals(links[town], earlier, later, steps=40).sum(0) / rows.sum()
+def parish_traits(codes: np.ndarray) -> np.ndarray:
+    """Position, census shares and size of each parish; the average where a parish has none."""
+    traits = census().drop(columns="name").reindex(codes)
+    traits["population"] = np.log(traits["population"])
+    return traits.fillna(traits.mean()).to_numpy(float)
 
 
 def fit_pair(surveys: List[Survey], first: int, second: int) -> Tuple[np.ndarray, np.ndarray, float]:
-    """The table, its draws (shares of the roll) and the roll, on the mainland's official totals."""
-    rows, cols = parish_results(first, True).sum().to_numpy(), parish_results(second, True).sum().to_numpy()
+    """The table and its draws (shares of the roll) on the mainland's official totals, and the roll."""
+    rows, cols = (parish_results(year, True).to_numpy().sum(0) for year in (first, second))
     roll, cols = rows.sum(), cols * rows.sum() / cols.sum()
-    model = TransferModel(surveys, rows, cols, len(CATEGORIES) - 1).fit()
     codes, earlier, later = parish_pair(first, second)
-    town = np.unique([c[:4] for c in codes], return_inverse=True)[1]
-    table = fit_totals(with_parishes(model.table, town, earlier, later), rows, cols) / roll
-    draws = np.stack([with_parishes(t, town, earlier, later) for t in model.draws(DRAWS, seed=SEED)])
-    draws = np.repeat(draws, CHANGES, 0)
-    draws *= np.exp(np.random.default_rng(SEED + 1).normal(0, LEFT_OUT, draws.shape))
+    town, district = (np.unique([c[:n] for c in codes], return_inverse=True)[1] for n in (4, 2))
+    table, draws = fit(surveys, earlier, later, town, parish_traits(codes), district)
     people = (np.repeat(m[None], len(draws), 0) for m in (rows, cols))
-    return table, fit_totals(draws, *people) / roll, float(roll)
+    return fit_totals(table, rows, cols) / roll, fit_totals(draws, *people) / roll, float(roll)
 
 
-def again(tables: np.ndarray) -> Dict[str, Dict[str, list]]:
-    """Of 100 of a party's voters who voted again: means and 90% ranges."""
-    voted = tables[:, :-1, :-1]
-    share = 100 * voted / voted.sum(2, keepdims=True)
-    q = np.stack([share.mean(0), *np.percentile(share, [5, 95], axis=0)]).round(1)
+def around(middle: np.ndarray, draws: np.ndarray) -> np.ndarray:
+    """The figure and its 90% range: the figure is the tested table's, the range is the draws'."""
+    return np.stack([middle, *np.percentile(draws, [5, 95], axis=0)])
+
+
+def again(table: np.ndarray, draws: np.ndarray) -> Dict[str, Dict[str, list]]:
+    """Of 100 of a party's voters who voted again: figures and 90% ranges."""
+
+    def share(tables):
+        voted = tables[..., :-1, :-1]
+        return 100 * voted / voted.sum(-1, keepdims=True)
+
+    q = around(share(table), share(draws)).round(1)
     names = CATEGORIES[:-1]
     return {a: {b: q[:, i, j].tolist() for j, b in enumerate(names)} for i, a in enumerate(names)}
 
 
-def net(tables: np.ndarray, scale: float = 1.0) -> List[dict]:
+def net(table: np.ndarray, draws: np.ndarray, scale: float = 1.0) -> List[dict]:
     """Votes that changed hands between the shown groups, net, loser first."""
     at = {p: CATEGORIES.index(p) for p in SHOWN}
     out = []
     for i, a in enumerate(SHOWN):
         for b in SHOWN[i + 1 :]:
-            flow = scale * (tables[:, at[a], at[b]] - tables[:, at[b], at[a]])
-            loser, winner = (a, b) if flow.mean() >= 0 else (b, a)
-            flow = flow if loser == a else -flow
-            votes = (flow.mean(), *np.percentile(flow, [5, 95]))
+            middle, flow = (scale * (t[..., at[a], at[b]] - t[..., at[b], at[a]]) for t in (table, draws))
+            loser, winner, sign = (a, b, 1) if middle >= 0 else (b, a, -1)
+            votes = around(sign * middle, sign * flow)
             out.append({"from": loser, "to": winner, "votes": [int(round(v)) for v in votes]})
     return sorted(out, key=lambda r: -r["votes"][0])
 
 
-def by_municipio(draws: np.ndarray, first: int, second: int) -> Dict[str, list]:
+def by_municipio(table: np.ndarray, draws: np.ndarray, first: int, second: int) -> Dict[str, list]:
     """The national links fitted to every parish's totals and added up by município. The margins
     carry the doubt in the links and how far one place may differ from the country."""
-    codes, a, b = parish_pair(first, second)
+    codes, earlier, later = parish_pair(first, second)
     towns, where = np.unique([c[:4] for c in codes], return_inverse=True)
-    rng = np.random.default_rng(SEED + 2)
-    pick = rng.integers(0, len(draws), PLACE_DRAWS)
-    k = len(CATEGORIES)
-    out = np.empty((PLACE_DRAWS, len(towns), k, k))
-    for d, i in enumerate(pick):
-        local = np.exp(rng.normal(0, CHANGE_BETWEEN_PLACES, (len(towns), k, k)))[where]
-        tables = fit_totals(draws[i][None] * local, a, b, steps=30)
-        out[d] = 0
-        np.add.at(out[d], where, tables)
-    return {str(t): net(out[:, i]) for i, t in enumerate(towns)}
+    k, rng = len(CATEGORIES), np.random.default_rng(SEED)
+
+    def settled(links):
+        out = np.zeros((len(towns), k, k))
+        np.add.at(out, where, fit_totals(links, earlier, later, steps=30))
+        return out
+
+    drawn = np.stack(
+        [
+            settled(draws[i] * np.exp(rng.normal(0, CHANGE_BETWEEN_PLACES, (len(towns), k, k)))[where])
+            for i in rng.integers(0, len(draws), PLACE_DRAWS)
+        ]
+    )
+    return {str(t): net(middle, drawn[:, i]) for i, (t, middle) in enumerate(zip(towns, settled(table)))}
 
 
 def main(argv=None) -> int:
@@ -131,6 +121,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out", required=True)
     args = ap.parse_args(argv)
     os.makedirs(args.out, exist_ok=True)
+    numpyro.set_host_device_count(CHAINS)  # one processor a chain
 
     def save(name, value):
         with open(os.path.join(args.out, name), "w", encoding="utf-8") as f:
@@ -151,14 +142,15 @@ def main(argv=None) -> int:
             f"links_{first}_{second}.json",
             {"pair": [first, second], "categories": CATEGORIES, "table": table.tolist()},
         )
-        kept = again(draws)
-        history.append({"from": first, "to": second, "again": {p: kept[p] for p in PARTIES}, "net": net(draws, roll)})
-        latest = (draws, first, second)
+        kept = again(table, draws)
+        history.append(
+            {"from": first, "to": second, "again": {p: kept[p] for p in PARTIES}, "net": net(table, draws, roll)}
+        )
     save("history.json", history)
-    first, second = latest[1:]
+    places = by_municipio(table, draws, first, second)  # the last pair's
     save(
         f"places_{first}_{second}.json",
-        {"schema": 1, "kind": "vote-transfers-places", "from": first, "to": second, "places": by_municipio(*latest)},
+        {"schema": 1, "kind": "vote-transfers-places", "from": first, "to": second, "places": places},
     )
     return 0
 
