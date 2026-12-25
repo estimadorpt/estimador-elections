@@ -42,13 +42,16 @@ from typing import Callable, Dict, List, Optional, Sequence
 import numpy as np
 import pandas as pd
 
+from src.election_night.expected import MEMORY_YEARS
 from src.evaluation.backtest import PARTIES, load_truth, seats_for
 from src.processing.district_swing import (
+    add_surprise,
     blend_swing,
     calibrate_noise,
     calibrate_sqrt_noise,
     seats_from_district_shares,
 )
+from src.processing.in_between import carried, held
 from src.processing.polling_error import add_polling_error
 
 # NUTS-II regions of the 20 domestic circles (1 Norte, 2 Centro, 3 Lisboa/AML + Santarem + Setubal,
@@ -122,14 +125,30 @@ def current_noise(national, target, p, z, zr):
     return x / x.sum(-1, keepdims=True)
 
 
-def sqrt_noise(national, target, p, z, zr):
-    """Share-scale noise: s = mu + c * sqrt(mu) * z, clipped at 0 and renormalised (one parameter c)."""
+def _share_noise(base, p, z, zr):
     _, _, seats = load_truth()
-    base = _blend(national, target, p["w"])
     e = _mix(z, zr, _region_index(seats.index), p.get("phi", 0.0))
     x = np.clip(base + p["c"] * np.sqrt(np.clip(base, 0, None)) * e, 0.0, None)
     x = np.where(base <= EPS, 0.0, x)
     return x / np.clip(x.sum(-1, keepdims=True), EPS, None)
+
+
+def sqrt_noise(national, target, p, z, zr):
+    """Share-scale noise: s = mu + c * sqrt(mu) * z, clipped at 0 and renormalised (one parameter c)."""
+    return _share_noise(_blend(national, target, p["w"]), p, z, zr)
+
+
+def between_noise(national, target, p, z, zr):
+    """The same noise around the blend moved by what the European and presidential elections held since the
+    last legislative one showed of each party's map (`src/processing/in_between.py`), m its memory in years."""
+    district, nat_hist, _ = load_truth()
+    last = _last(target)
+    elections = held(last, pd.Timestamp(target))
+    base = _blend(national, target, p["w"])
+    if elections:
+        gap = carried(elections, last, nat_hist[last], district[last], memory=p["m"])
+        base = add_surprise(base, gap.to_numpy())
+    return _share_noise(base, p, z, zr)
 
 
 def sqrt_hist_noise(national, target, p, z, zr):
@@ -154,6 +173,11 @@ VARIANTS = {
         "sqrt_region",
         {"w": (0.25, 0.5, 0.75), "c": (0.02, 0.025, 0.03, 0.035, 0.04, 0.045, 0.05, 0.06), "phi": (0.3,)},
         sqrt_noise,
+    ),
+    "between": Variant(
+        "between",
+        {"w": (0.25, 0.5, 0.75), "c": (0.015, 0.02, 0.025, 0.03, 0.035, 0.04, 0.045, 0.05, 0.06), "m": (MEMORY_YEARS,)},
+        between_noise,
     ),
 }
 # the variant every candidate is compared against (the log-share noise "current" until 23 Nov 2026)
@@ -295,6 +319,34 @@ def stage_a(names: Sequence[str], targets: Sequence[str] = STAGE_A_TARGETS, S: i
 # ----------------------------------------------------------------------------------------
 
 
+def quick_national(run_dir: str, folder: str, S: int = 1200, seed: int = 7) -> None:
+    """Writes national draws for stage B when the fits of the backtest are not at hand: the quick model's
+    shares from the polls of that day (`src/models/poll_rw_fast.py`), with the variances of a live run, as
+    spread as that run's own shares, plus the weekly walk until the vote. Read them with `--fit quick`."""
+    import xarray as xr
+
+    from src.evaluation.backtest import make_dataset
+    from src.models.poll_rw_fast import Variances, national_shares
+    from src.models.poll_rw_model import RWConfig, prepare_rw_data
+
+    v = Variances.of_run(run_dir)
+    post = xr.open_zarr(os.path.join(run_dir, "trace.zarr"), group="posterior")
+    level = np.log(post["share_target"].values.reshape(-1, len(PARTIES))).std(0)
+    rng = np.random.default_rng(seed)
+    os.makedirs(folder, exist_ok=True)
+    for t in STAGE_B_TARGETS:
+        for h in HORIZONS:
+            as_of = pd.Timestamp(t) - pd.Timedelta(days=h)
+            ds = make_dataset(t, as_of)
+            data = prepare_rw_data(ds.polls_train, ds.results_national, t, ds.historical_election_dates, PARTIES,
+                                   RWConfig(bias_sd_prior=1e-3))
+            share = national_shares(data, v, "measured")
+            share = np.where(share < 1e-5, 0.0, share)  # not founded yet
+            sd = np.sqrt(level ** 2 + v.step ** 2 * h / 7)
+            x = share * np.exp(sd * rng.normal(size=(S, len(PARTIES))))
+            np.save(os.path.join(folder, f"quick__{t}__h{h:03d}__national.npy"), x / x.sum(1, keepdims=True))
+
+
 def stage_b(names: Sequence[str], chosen: Dict[str, Dict], national_dir: str, fit: str = "rw_nobias",
             targets: Sequence[str] = STAGE_B_TARGETS, horizons: Sequence[int] = HORIZONS, seed: int = 23):
     rows = []
@@ -408,6 +460,7 @@ def main(argv=None):
     ap.add_argument("--variants", nargs="+", default=["current", "sqrt_hist", "sqrt_region"])
     ap.add_argument("--national-dir", default=None)
     ap.add_argument("--fit", default="rw_nobias")
+    ap.add_argument("--quick", metavar="RUN", help="first write quick national draws to --national-dir (quick_national)")
     ap.add_argument("--draws", type=int, default=2000)
     ap.add_argument("--out", default=None)
     args = ap.parse_args(argv)
@@ -421,6 +474,9 @@ def main(argv=None):
     for n in names:
         print(n, {t[:4]: p for t, p in chosen[n].items()})
     b = None
+    if args.quick and args.national_dir:
+        args.fit = "quick"
+        quick_national(args.quick, args.national_dir)
     if "B" in args.stage and args.national_dir:
         b = stage_b(names, chosen, args.national_dir, args.fit)
         print("\n== Stage B (forecast national, %s + polling error)" % args.fit)

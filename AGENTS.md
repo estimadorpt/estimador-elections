@@ -100,8 +100,10 @@ pytest tests/test_dataset.py  # Run specific test file
 2025-05-18 is the last historical election. The legislative model of record is the random walk
 (`src/forecast_rw.py`, chosen by the November 2026 six-election backtest; `docs/bias_test_2026-11-24.md`
 for the bias forms that were tested and not adopted). A party's leans add up to zero only over the firms
-that ever asked about it, the owner's choice of 24 December 2026 (`docs/house_reference_2026-12-24.md`). Read the "if the election were today" estimate
-with `pixi run nowcast`; once an election is called, `pixi run forecast <YYYY-MM-DD>`. Both use
+that ever asked about it, the owner's choice of 24 December 2026 (`docs/house_reference_2026-12-24.md`).
+Each district carries part of what the European and presidential elections held since the last legislative
+one showed of each party's map (`src/processing/in_between.py`, tested in `docs/DISTRICT_FACTOR_PROTOCOL.md`).
+Read the "if the election were today" estimate with `pixi run nowcast`; once an election is called, `pixi run forecast <YYYY-MM-DD>`. Both use
 4 x 2000+2000 draws (about 50 minutes on the Mac), write `outputs/WIP_legislative_..._rw_<date>`, and
 check the gate on every value in `run.json`: rename the folder `ACCEPTED_` only when it passes. Set
 `ESTIMADOR_WIKIPEDIA_POLLS` to the poll feed's CSV, and pass `--as-of` to freeze the input date.

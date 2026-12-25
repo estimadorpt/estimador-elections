@@ -539,6 +539,8 @@ def follow(
     `exit_poll` is a file that may appear, or change, while this runs."""
 
     def publish() -> None:
+        if live.count is None:  # no count read yet: the file is as old as its writing
+            live.updated = clock().isoformat(timespec="seconds")
         if is_open:
             write_whole(out, "live-parishes.json", live.parishes_file())
         write_whole(out, "live.json", live.main_file(is_open))

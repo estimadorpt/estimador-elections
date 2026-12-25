@@ -197,7 +197,7 @@ def district_forecast(run_dir: str, run: dict, parties: list[str]) -> list[dict]
         dims=("chain", "draw", "parties_complete"),
         coords={"chain": np.arange(chains), "draw": np.arange(draws), "parties_complete": parties},
     )
-    districts = district_posterior_from_national(national, PLACEHOLDER_ELECTION)
+    districts = district_posterior_from_national(national, PLACEHOLDER_ELECTION, in_between=run.get("in_between", []))
     mean = districts.mean(("chain", "draw"))
     rows = []
     for d in mean.coords["districts"].values:

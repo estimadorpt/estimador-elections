@@ -96,6 +96,62 @@ Under the amended rule, the log-share noise could not be a baseline: tuned for C
 coverage gates (0.58 for district shares, 0.84 for seat totals at 7 days), so the rule gives no
 verdict against it.
 
+## Elections held in between: passes
+
+Code: `src/processing/in_between.py`, variant `between`. 24 December 2026.
+
+A European election, or a presidential one with a party's own leader on the ballot, shows before the
+legislative vote where a party does better or worse than the swing says. The rule carries part of that
+gap, t / (t + 2) of it for an election held t years after the last legislative one, on the square-root
+scale. The parish model of election night already did this with the same two years
+(`src/election_night/expected.py`).
+
+```bash
+# RUN: a forecast_rw run, for the variances of the quick model that stands in for the saved fits
+python -m src.evaluation.district_protocol --variants between --quick RUN --national-dir /tmp/national
+```
+
+**Verdict: keep.** Stage A, district-share CRPS in pp, settings chosen leave-one-election-out:
+
+| | 2011 | 2015 | 2019 | 2022 | 2024 | 2025 | 90% coverage |
+|---|---|---|---|---|---|---|---|
+| Election in between | none | European 2014 | European 2019 | presidential 2021 | none | European 2024 | |
+| Blend swing, √p | 0.569 | 1.186 | 0.524 | 0.436 | 0.520 | 0.387 | 0.85 |
+| With the election in between | 0.569 | **0.782** | **0.346** | **0.389** | 0.519 | **0.369** | 0.85 |
+
+Better in 6 of 6, mean gain 13.9%, sign-flip p 0.0001 (2011 and 2024 only through the noise, tuned
+with the rule). Seats in the wrong district, given the true national vote and with no noise, fall from
+11 to 8 in 2015, 9 to 6 in 2019 and 5 to 4 in 2022, and stay at 8 in 2024 and 4 in 2025.
+
+Stage B, averages over 2015–2025. The national draws saved in November are not at hand, so they come
+from the quick model (`src/models/poll_rw_fast.py`) with the spread of the live run:
+
+| Horizon | District-seat RPS | Seat-total RPS | Seat-total 90% coverage |
+|---|---|---|---|
+| 7 days | 19.92 → 18.70 | 2.120 → 2.094 | 0.94 → 0.97 |
+| 28 days | 25.33 → 24.48 | 2.993 → 3.015 | 0.94 → 0.94 |
+| 56 days | 27.36 → 26.62 | 3.267 → 3.294 | 0.89 → 0.89 |
+
+Better at every horizon in 4 of 5 elections; the seat totals are at most 0.8% worse.
+
+What to keep in mind:
+
+- **It depends on how long ago the last legislative election was.** The European elections of 2014 and
+  2019 came three years after one, and carry the gain. That of 2024 came three months after, says
+  almost nothing, and district seats in 2025 are slightly worse with it (28.8 against 28.5 at 28 days).
+- **One presidential election only.** Chega's vote in 2021 drew its map of 2022, when nobody knew that
+  map yet. In 2026 it was already known from the year before.
+- The two years were set for the parish model, on these same elections. With four the verdict is the
+  same; with one the districts gain a little more (15.3%), but the seat totals are 1.1% worse, just
+  over the limit.
+- **On the estimate of 22 December 2026 it changes almost nothing**: no party's mean seats move by more
+  than 0.1, Chega's share rises 1.5 points in Madeira and 1.3 in Bragança and falls 0.4 in Setúbal and
+  Faro, and no district's most likely result changes. Its use comes with a European election between
+  two legislative ones, as in June 2029.
+
+A run says in `run.json` which elections its districts carry (`in_between`), and the export and
+`context.json` follow the run.
+
 ## Regional poll crosstabs: measured, and stopped
 
 Code: `src/evaluation/crosstab_measurement.py` (reads the ERC deposits and the NUTS file, which live
