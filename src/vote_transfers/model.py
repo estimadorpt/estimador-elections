@@ -12,12 +12,15 @@ between two parties name today's party as the earlier one, one share per polling
 asked the same people twice find that a quarter to a half of switching is lost this way (Schoen 2009
 for Germany; the Belgian panel of 2009 to 2014, Democratic Audit). The surveys cannot measure that share by
 themselves (docs/vote_transfers.md), so its prior carries the panels' range.
+
+Surveys with dates can also say when people moved. Then the log-associations walk between the first
+survey and the last, and a table can be read on any day (`when`).
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Optional, Sequence
+from typing import List, NamedTuple, Optional, Sequence
 
 import jax
 import jax.numpy as jnp
@@ -33,11 +36,16 @@ LOYAL, SD_LINK = 2.5, 2.5
 SD_EARLIER = 0.3  # and of a survey's bias towards an earlier vote
 SD_LATER = 0.4  # and towards a later one
 SAME_HOUSE = 0.5  # how alike the biases of one house's surveys are
-# The share of switchers who forget is logistic(LOC + SCALE z), z standard normal: centred on 0.30,
-# nine times in ten between 0.14 and 0.53.
-FORGET_LOC, FORGET_SCALE = -0.85, 0.6
+# The share of switchers who forget is logistic(LOC + SCALE z), z standard normal: centred on 0.34, nine times
+# in ten between 0.20 and 0.51. Calculated from the studies of four countries, never picked by hand: memory_prior.py.
+FORGET_LOC, FORGET_SCALE = -0.67, 0.43
 FORGET_SHARED = 0.7  # how alike the houses' z are: forgetting is mostly the voter's, not the house's
 SINKHORN_STEPS = 120
+# With dates, every link is a random walk over this many equal stretches between the first survey and the last.
+# Its step, per square root of a year, is one of four sizes, equally likely beforehand; the surveys weigh
+# them. At zero nothing moves: one table for the whole period.
+STRETCHES = 5
+WALKS = (0.0, 0.35, 0.7, 1.4)
 
 
 @dataclass
@@ -79,9 +87,20 @@ def recall(table, forget, abstained: int):
     return table - forget * moved + jnp.diag(forget * moved.sum(0))
 
 
+class Fit(NamedTuple):
+    """The most likely point for one size of step, and how to draw around it."""
+
+    walk: float
+    x: np.ndarray
+    loss: float
+    root: np.ndarray  # of the covariance there
+    weight: float  # how much the surveys back this size, against the others
+
+
 class TransferModel:
     """`rows` and `cols` are the two margins. `cols_seen` (surveys x K) gives each survey its own
-    later margin, for polls taken over a year while the parties moved."""
+    later margin, for polls taken over a year while the parties moved. `when` (one per survey, in years)
+    lets the links move too."""
 
     def __init__(
         self,
@@ -91,6 +110,7 @@ class TransferModel:
         abstained: int,
         memory: bool = True,
         cols_seen: Optional[np.ndarray] = None,
+        when: Optional[Sequence[float]] = None,
     ):
         if not surveys:
             raise ValueError("no surveys")
@@ -99,6 +119,8 @@ class TransferModel:
         self.rows, self.cols = rows / rows.sum(), cols / cols.sum()
         self.houses = sorted({s.house for s in surveys})
         nh = len(self.houses)
+        self.walks = (0.0,) if when is None else WALKS
+        self._first, self._last = (0.0, 0.0) if when is None else (min(when), max(when))
         # One rectangular block for all surveys, padded with zeros.
         r = max(s.counts.shape[0] for s in surveys)
         c = max(s.counts.shape[1] for s in surveys)
@@ -115,13 +137,16 @@ class TransferModel:
         log_seen, cells = jnp.log(jnp.array(seen)), k * k
         alike = jnp.array(np.linalg.inv((1 - FORGET_SHARED) * np.eye(nh) + FORGET_SHARED))
         bias = jnp.array(np.linalg.inv((1 - SAME_HOUSE) * np.eye(n) + SAME_HOUSE * same))
-        self.size = cells + 2 * n * k + nh
+        stretches = 0 if when is None else STRETCHES
+        path = jnp.array(self._path(np.zeros(n) if when is None else when))
+        self._links = cells * (1 + stretches)  # where they are at the first survey, then each stretch's change
+        self.size = self._links + 2 * n * k + nh
 
         def split(x):
             forget = jax.nn.sigmoid(FORGET_SCALE * x[-nh:] + FORGET_LOC) if memory else jnp.zeros(nh)
-            a = x[cells : cells + n * k].reshape(n, k)
-            b = x[cells + n * k : cells + 2 * n * k].reshape(n, k)
-            return x[:cells].reshape(k, k), a, b, forget
+            a = x[self._links : self._links + n * k].reshape(n, k)
+            b = x[self._links + n * k : self._links + 2 * n * k].reshape(n, k)
+            return x[:cells].reshape(k, k), x[cells : self._links].reshape(stretches, k, k), a, b, forget
 
         def survey_loglik(table, counts, groups, answers, a, b, forget, col):
             reported = recall(table, forget, abstained) * jnp.exp(a)[:, None] * jnp.exp(b)[None]
@@ -129,61 +154,102 @@ class TransferModel:
             p = e / jnp.maximum(jnp.where(col, e.sum(0, keepdims=True), e.sum(1, keepdims=True)), 1e-30)
             return (counts * jnp.where(counts > 0, jnp.log(jnp.maximum(p, 1e-12)), 0.0)).sum()
 
-        def loss(x):
-            links, a, b, forget = split(x)
-            tables = jax.vmap(lambda c: sinkhorn(links, log_rows, c))(log_seen)
+        def table_on(x, walk, path, log_rows, log_cols):
+            links, changes = split(x)[:2]
+            return sinkhorn(links + walk * jnp.tensordot(path, changes, 1), log_rows, log_cols)
+
+        def loss(x, walk):
+            links, changes, a, b, forget = split(x)
+            tables = jax.vmap(lambda p, c: table_on(x, walk, p, log_rows, c))(path, log_seen)
             fit = jax.vmap(survey_loglik)(tables, counts, groups, answers, a, b, forget[house], by_col).sum()
-            penalty = ((links - LOYAL * jnp.eye(k)) ** 2).sum() / SD_LINK**2
+            penalty = ((links - LOYAL * jnp.eye(k)) ** 2).sum() / SD_LINK**2 + (changes**2).sum()
             penalty = penalty + (a * (bias @ a)).sum() / SD_EARLIER**2 + (b * (bias @ b)).sum() / SD_LATER**2
             penalty = penalty + x[-nh:] @ alike @ x[-nh:]
             return 0.5 * penalty - fit
 
         self._split, self._loss = split, jax.jit(jax.value_and_grad(loss))
         self._hessian = jax.jit(jax.hessian(loss))
-        self._table = jax.jit(lambda x: sinkhorn(split(x)[0], log_rows, log_cols))
-        self._with_margins = jax.jit(jax.vmap(lambda x, r, c: sinkhorn(split(x)[0], jnp.log(r), jnp.log(c))))
+        one_draw = lambda x, walk, p, r, c: table_on(x, walk, p, jnp.log(r), jnp.log(c))
+        self._tables = jax.jit(jax.vmap(one_draw, in_axes=(0, None, None, 0, 0)))
+
+    def _path(self, when) -> np.ndarray:
+        """How much of each stretch had gone by at these dates, in the walk's units. The links stand still
+        before the first survey and after the last."""
+        when = np.asarray(when, float)[:, None]
+        length = max(self._last - self._first, 1e-6) / STRETCHES
+        starts = self._first + length * np.arange(STRETCHES)
+        gone = np.clip(when - starts, 0, length) / np.sqrt(length)
+        return gone[:, : 0 if len(self.walks) == 1 else STRETCHES]
 
     def fit(self) -> "TransferModel":
-        """The most likely table. Raises if the search did not reach a flat point."""
-        start = np.zeros(self.size)
-        start[: self.k**2] = (np.eye(self.k) * 3.0).ravel()
+        """The most likely tables, for each size of step. Raises if a search did not reach a flat point."""
+        x = np.zeros(self.size)
+        x[: self.k**2] = (np.eye(self.k) * 3.0).ravel()
+        found = []
+        for walk in self.walks:
+            x, loss = self._search(x, walk)
+            h = np.array(self._hessian(x, walk))
+            w, v = np.linalg.eigh((h + h.T) / 2)
+            if w.min() <= 0:
+                raise RuntimeError("the fit is not at a minimum")
+            # The symmetric root: the draws do not depend on the signs or the order the eigenvectors come in,
+            # so the same polls give the same margins on any machine.
+            found.append((walk, x, loss, (v / np.sqrt(w)) @ v.T, -loss - 0.5 * np.log(w).sum()))
+        evidence = np.array([f[-1] for f in found])
+        weights = np.exp(evidence - evidence.max())
+        self.fits: List[Fit] = [Fit(*f[:-1], float(w)) for f, w in zip(found, weights / weights.sum())]
+        return self
+
+    def _search(self, start: np.ndarray, walk: float):
         out = minimize(
-            lambda x: tuple(np.asarray(v, float) for v in self._loss(x)),
+            lambda x: tuple(np.asarray(v, float) for v in self._loss(x, walk)),
             start,
             jac=True,
             method="L-BFGS-B",
             options=dict(maxiter=4000, maxfun=6000, maxcor=40, ftol=1e-12, gtol=1e-5),
         )
-        self.x, self.loss = out.x, float(out.fun)
-        self.slope = float(np.abs(self._loss(self.x)[1]).max())
-        if not np.isfinite(self.loss) or self.slope > 0.05:
-            raise RuntimeError(f"the fit did not settle (largest slope {self.slope:.3g})")
-        return self
+        slope = float(np.abs(self._loss(out.x, walk)[1]).max())
+        if not np.isfinite(out.fun) or slope > 0.05:
+            raise RuntimeError(f"the fit did not settle (largest slope {slope:.3g})")
+        return out.x, float(out.fun)
+
+    def _averaged(self, value) -> np.ndarray:
+        return sum(f.weight * np.asarray(value(f)) for f in self.fits)
 
     @property
     def table(self) -> np.ndarray:
-        return np.array(self._table(self.x))
+        """At the last survey, on the later total."""
+        path = self._path([self._last])[0]
+        one = lambda f: self._tables(f.x[None], f.walk, path, self.rows[None], self.cols[None])[0]
+        return self._averaged(one)
 
     @property
     def forget(self) -> dict:
         """Per house, the share of switchers who name today's party as last time's."""
-        return dict(zip(self.houses, np.array(self._split(self.x)[3]).round(3).tolist()))
+        shares = self._averaged(lambda f: self._split(f.x)[-1])
+        return dict(zip(self.houses, shares.round(3).tolist()))
 
     def draws(
-        self, n: int, rows: Optional[np.ndarray] = None, cols: Optional[np.ndarray] = None, seed: int = 0
+        self,
+        n: int,
+        rows: Optional[np.ndarray] = None,
+        cols: Optional[np.ndarray] = None,
+        seed: int = 0,
+        when: Optional[float] = None,
     ) -> np.ndarray:
-        """`n` tables from the normal approximation at the fit, each on its own margins if given."""
-        h = np.array(self._hessian(self.x))
-        w, v = np.linalg.eigh((h + h.T) / 2)
-        if w.min() <= 0:
-            raise RuntimeError("the fit is not at a minimum")
-        # The symmetric root: the draws do not depend on the signs or the order the eigenvectors come in,
-        # so the same polls give the same margins on any machine.
-        root = (v / np.sqrt(w)) @ v.T
-        x = self.x + np.random.default_rng(seed).normal(size=(n, self.size)) @ root
+        """`n` tables from the normal approximation at each fit, each on its own margins if given, at the last
+        survey or `when`. The same seed gives the same links on every date, so two dates compare draw by draw."""
+        rng = np.random.default_rng(seed)
         rows = np.repeat(self.rows[None], n, 0) if rows is None else rows / rows.sum(1, keepdims=True)
         cols = np.repeat(self.cols[None], n, 0) if cols is None else cols / cols.sum(1, keepdims=True)
-        tables = np.array(self._with_margins(jnp.array(x), jnp.array(rows), jnp.array(cols)))
+        path = self._path([self._last if when is None else when])[0]
+        which = rng.choice(len(self.fits), n, p=[f.weight for f in self.fits])
+        noise = rng.normal(size=(n, self.size))
+        tables = np.zeros((n, self.k, self.k))
+        for i, f in enumerate(self.fits):
+            mine = which == i
+            if mine.any():
+                tables[mine] = self._tables(f.x + noise[mine] @ f.root, f.walk, path, rows[mine], cols[mine])
         off = np.abs(tables.sum(2) - rows).max()
         if not off < 1e-3:
             raise RuntimeError(f"the draws miss a total by {off:.2g}")

@@ -31,6 +31,9 @@ from .night import CHANGE_BETWEEN_PLACES, fit_totals
 from .results import parish_pair, parish_results
 
 DRAWS, PLACE_DRAWS, SEED = 1000, 400, 7
+# What the draws leave out (sd of a link's logarithm). The British test scored the national ranges with it: they held
+# the truth 92% of the time. The municípios' ranges have CHANGE_BETWEEN_PLACES instead, as in their own test.
+LEFT_OUT = 0.2
 SHOWN = ("AD", "PS", "CH", ABSTAINED)
 
 
@@ -43,14 +46,22 @@ def read_surveys(path: str) -> List[Survey]:
     ]
 
 
-def fit_pair(surveys: List[Survey], first: int, second: int) -> Tuple[np.ndarray, np.ndarray, float]:
-    """The table and its draws (shares of the roll) on the mainland's official totals, and the roll."""
+def on_totals(tables: np.ndarray, rows: np.ndarray, cols: np.ndarray) -> np.ndarray:
+    """The draws on the official totals, as shares of the roll."""
+    people = (np.repeat(m[None], len(tables), 0) for m in (rows, cols))
+    return fit_totals(tables, *people) / rows.sum()
+
+
+def fit_pair(surveys: List[Survey], first: int, second: int) -> Tuple[np.ndarray, np.ndarray, np.ndarray, float]:
+    """On the mainland's official totals: the table, the draws of the national figures and those the municípios
+    start from (shares of the roll), and the roll."""
     rows, cols = (parish_results(year, True).to_numpy().sum(0) for year in (first, second))
     roll, cols = rows.sum(), cols * rows.sum() / cols.sum()
     model = TransferModel(surveys, rows, cols, CATEGORIES.index(ABSTAINED)).fit()
-    draws = model.draws(DRAWS, seed=SEED)
-    people = (np.repeat(m[None], len(draws), 0) for m in (rows, cols))
-    return fit_totals(model.table, rows, cols) / roll, fit_totals(draws, *people) / roll, float(roll)
+    links = model.draws(DRAWS, seed=SEED)
+    left_out = np.exp(np.random.default_rng(SEED + 1).normal(0, LEFT_OUT, links.shape))
+    table = fit_totals(model.table, rows, cols) / roll
+    return table, on_totals(links * left_out, rows, cols), on_totals(links, rows, cols), float(roll)
 
 
 def around(middle: np.ndarray, draws: np.ndarray) -> np.ndarray:
@@ -68,6 +79,17 @@ def again(table: np.ndarray, draws: np.ndarray) -> Dict[str, Dict[str, list]]:
     q = around(share(table), share(draws)).round(1)
     names = CATEGORIES[:-1]
     return {a: {b: q[:, i, j].tolist() for j, b in enumerate(names)} for i, a in enumerate(names)}
+
+
+def came(table: np.ndarray, draws: np.ndarray) -> Dict[str, Dict[str, list]]:
+    """Of 100 of a party's voters at the second election, what they had done at the first: figures and 90% ranges."""
+
+    def share(tables):
+        voted = tables[..., :, :-1]
+        return 100 * voted / voted.sum(-2, keepdims=True)
+
+    q = around(share(table), share(draws)).round(1)
+    return {b: {a: q[:, i, j].tolist() for i, a in enumerate(CATEGORIES)} for j, b in enumerate(CATEGORIES[:-1])}
 
 
 def net(table: np.ndarray, draws: np.ndarray, scale: float = 1.0) -> List[dict]:
@@ -123,19 +145,25 @@ def main(argv=None) -> int:
         return 2
     history = []
     for first, second in ((int(a), int(b)) for a, b in found):
-        table, draws, roll = fit_pair(
+        table, draws, links, roll = fit_pair(
             read_surveys(os.path.join(args.surveys, f"surveys_{first}_{second}.json")), first, second
         )
         save(
             f"links_{first}_{second}.json",
             {"pair": [first, second], "categories": CATEGORIES, "table": table.tolist()},
         )
-        kept = again(table, draws)
+        kept, origins = again(table, draws), came(table, draws)
         history.append(
-            {"from": first, "to": second, "again": {p: kept[p] for p in PARTIES}, "net": net(table, draws, roll)}
+            {
+                "from": first,
+                "to": second,
+                "again": {p: kept[p] for p in PARTIES},
+                "came": {p: origins[p] for p in PARTIES},
+                "net": net(table, draws, roll),
+            }
         )
     save("history.json", history)
-    places = by_municipio(table, draws, first, second)  # the last pair's
+    places = by_municipio(table, links, first, second)  # the last pair's
     save(
         f"places_{first}_{second}.json",
         {"schema": 1, "kind": "vote-transfers-places", "from": first, "to": second, "places": places},

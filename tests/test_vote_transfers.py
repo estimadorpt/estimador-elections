@@ -12,11 +12,12 @@ import pytest
 from src.vote_transfers import CATEGORIES, OTHER, PARTIES
 from src.vote_transfers import nowcast as nc
 from src.vote_transfers import pairs
-from src.vote_transfers.model import Survey, TransferModel, recall
+from src.vote_transfers.memory_prior import forgetting
+from src.vote_transfers.model import FORGET_LOC, FORGET_SCALE, WALKS, Survey, TransferModel, recall
 from src.vote_transfers.night import fit_totals
 from src.vote_transfers.night import main as night_main
 from src.vote_transfers.night import night_draws, read_projection
-from src.vote_transfers.results import national_result, parish_pair, parish_results
+from src.vote_transfers.results import least_changed, national_result, parish_pair, parish_results
 from src.vote_transfers.tables import COLUMNS, read_tables
 
 K = len(CATEGORIES)
@@ -67,6 +68,48 @@ def test_without_forgetting_the_plain_reading_is_right():
     np.testing.assert_allclose(draws.sum(2), np.repeat((ROWS / ROWS.sum())[None], 200, 0), atol=1e-5)
 
 
+def _moving(moves):
+    """Three parties and not voting, ten surveys in a year; `moves` is how far the first party's voters go to
+    the second."""
+    rows, cols, eye = np.array([0.4, 0.3, 0.1, 0.2]), np.array([0.35, 0.35, 0.15, 0.15]), np.eye(4)
+    when = np.linspace(2026.0, 2027.0, 10)
+    links = [3 * eye + moves * (t - 2026) * np.outer(eye[0], eye[1]) for t in when]
+    truth = [fit_totals(np.exp(x), rows, cols) for x in links]
+    rng, surveys = np.random.default_rng(3), []
+    for i, t in enumerate(truth):
+        seen = np.array(recall(t, 0.3, 3))
+        counts = rng.multinomial(4000, seen.ravel()).reshape(4, 4).astype(float)
+        surveys.append(Survey(str(i), "AB"[i % 2], counts, eye, eye))
+    return surveys, rows, cols, when, truth
+
+
+def test_links_that_move_are_followed():
+    surveys, rows, cols, when, truth = _moving(3.0)
+    model = TransferModel(surveys, rows, cols, 3, when=when).fit()
+    assert [f.walk for f in model.fits] == list(WALKS) and sum(f.weight for f in model.fits) == pytest.approx(1)
+    assert model.fits[0].weight < 0.05  # the surveys refuse one table for the whole year
+    first, last = (model.draws(300, when=t) for t in when[[0, -1]])
+    np.testing.assert_allclose(last.sum(1), np.repeat(cols[None], 300, 0), atol=1e-5)
+    kept = lambda t: 100 * t[..., 0, 0] / rows[0]
+    fall = kept(last) - kept(first)
+    low, high = np.percentile(fall, [5, 95])
+    assert low <= kept(truth[-1]) - kept(truth[0]) <= high < 0
+    np.testing.assert_allclose(model.draws(50, when=2030.0), model.draws(50))  # still after the last survey
+    still = TransferModel(surveys, rows, cols, 3).fit()
+    assert _misplaced(model.table, truth[-1]) < _misplaced(still.table, truth[-1])
+
+
+def test_links_that_stand_still_stay_put():
+    surveys, rows, cols, when, truth = _moving(0.0)
+    model = TransferModel(surveys, rows, cols, 3, when=when).fit()
+    assert model.fits[0].weight == max(f.weight for f in model.fits)
+    assert _misplaced(model.table, truth[0]) < 3
+
+
+def test_the_share_who_forget_is_the_calculated_one():
+    assert forgetting() == pytest.approx((FORGET_LOC, FORGET_SCALE), abs=0.01)
+
+
 def test_a_survey_says_which_way_its_shares_add():
     with pytest.raises(ValueError, match="not row or col"):
         Survey("t", "A", np.ones((2, 2)), np.eye(2), np.eye(2), "column")
@@ -104,10 +147,11 @@ def test_a_past_pair_on_official_totals_and_its_figures(monkeypatch):
     monkeypatch.setattr(pairs, "parish_pair", lambda first, second: (np.array(codes), earlier, later))
     monkeypatch.setattr(pairs, "DRAWS", 200)
     monkeypatch.setattr(pairs, "PLACE_DRAWS", 60)
-    table, draws, roll = pairs.fit_pair(_surveys(truth, 0.3, 4000), 1, 2)
+    table, draws, links, roll = pairs.fit_pair(_surveys(truth, 0.3, 4000), 1, 2)
     assert roll == pytest.approx(1.01 * earlier.sum())
     assert _misplaced(table, truth) < 4
-    for tables in (table[None], draws):
+    assert draws[:, 0, 0].std() > links[:, 0, 0].std()  # the national ranges carry what the surveys leave out
+    for tables in (table[None], draws, links):
         for m, axis in ((earlier, 2), (later, 1)):
             exact = np.repeat((m.sum(0) / m.sum())[None], len(tables), 0)
             np.testing.assert_allclose(tables.sum(axis), exact, atol=1e-6)
@@ -116,11 +160,15 @@ def test_a_past_pair_on_official_totals_and_its_figures(monkeypatch):
     ad = table[0, :-1] / table[0, :-1].sum()
     assert kept["AD"]["PS"][0] == pytest.approx(100 * ad[1], abs=0.06)  # the table's figure, not the draws' mean
     assert all(low <= middle <= high for row in kept.values() for middle, low, high in row.values())
-    for flows in [pairs.net(table, draws, roll), *pairs.by_municipio(table, draws, 1, 2).values()]:
+    origins = pairs.came(table, draws)
+    assert set(origins["CH"]) == set(CATEGORIES)  # those who had not voted too
+    assert sum(v[0] for v in origins["CH"].values()) == pytest.approx(100, abs=0.5)
+    assert origins["CH"]["ABST"][0] == pytest.approx(100 * table[-1, 2] / table[:, 2].sum(), abs=0.06)
+    for flows in [pairs.net(table, draws, roll), *pairs.by_municipio(table, links, 1, 2).values()]:
         assert len(flows) == 6 and all(
             low <= middle <= high and middle >= 0 for middle, low, high in map(_votes, flows)
         )
-    assert set(pairs.by_municipio(table, draws, 1, 2)) == {"0101", "0102", "0201", "0202"}
+    assert set(pairs.by_municipio(table, links, 1, 2)) == {"0101", "0102", "0201", "0202"}
 
 
 def _votes(flow):
@@ -153,6 +201,8 @@ def test_official_results_add_up():
     codes, a, b = parish_pair(2024, 2025)
     assert len(codes) > 2800
     np.testing.assert_allclose(a.sum(1), b.sum(1))
+    country = 50 * np.abs(a.sum(0) - b.sum(0)).sum() / a.sum()
+    assert country < least_changed(2024, 2025) < 50  # adding up places can only raise it
 
 
 def _csv(tmp_path, rows):
@@ -197,13 +247,15 @@ def _nowcast():
     shares = dict(zip(PARTIES, (0.28, 0.27, 0.26, 0.07, 0.05, 0.03, 0.025, 0.015)))
     before = {p: v for p, v in national_result(2025).items() if p in PARTIES}
     before = {p: v / sum(before.values()) for p, v in before.items()}
-    trend = {"dates": ["2025-05-18", "2026-12-01"], "parties": {p: {"mean": [before[p], shares[p]]} for p in PARTIES}}
+    line = {p: np.array([before[p], shares[p]]) for p in PARTIES}
+    bands = {p: {"mean": list(v), "low": list(v * 0.97), "high": list(v * 1.03)} for p, v in line.items()}
+    trend = {"dates": ["2025-05-18", "2026-12-01"], "parties": bands}
     run = {"id": "TEST", "as_of": "2026-12-02", "last_poll": "2026-12-01"}
     nowcast = {
         "run": run,
         "previous": {"date": "2025-05-18"},
         "trend": trend,
-        "national": [{"party": p, "mean": v} for p, v in shares.items()],
+        "national": [{"party": p, "mean": v, "lo90": v * 0.9, "hi90": v * 1.1} for p, v in shares.items()],
     }
     draws = np.random.default_rng(0).dirichlet(np.array(list(shares.values())) * 1500, 400)
     return nowcast, [{"original_sample_id": i, "vote": dict(zip(PARTIES, map(float, d)))} for i, d in enumerate(draws)]
@@ -230,7 +282,27 @@ def test_what_the_website_reads(tmp_path):
         assert all(lo <= hi and 0 <= mid <= 100 for mid, lo, hi in group.values())
     assert all(r["points"][0] >= nc.NET_FLOOR for r in out["net"])
     assert {r["from"] for r in out["net"]} <= set(PARTIES)
+    months = out["months"]
+    assert months["dates"] == ["2026-05-30", *(f"2026-{m:02d}-15" for m in range(6, 11)), "2026-12-02"]
+    assert set(months["to"]) == set(months["change"]) == {"AD", "PS", "CH"}
+    for party, row in months["to"].items():
+        assert all(len(v) == len(months["dates"]) for v in row.values())
+        assert {b: v[-1] for b, v in row.items()} == out["to"][party]  # the last point is today's figure
+        for b, (middle, low, high) in months["change"][party].items():
+            assert low <= middle <= high
+            assert middle == pytest.approx(row[b][-1][0] - row[b][0][0], abs=0.11)
+    assert [(r["from"], r["to"]) for r in out["least_changed"]] == list(nc.PAIRS)
     assert OTHER not in out["parties"] and "forget" not in out["run"]  # not a figure to publish about a house
+
+
+def test_a_past_day_keeps_todays_doubt():
+    nowcast, seats = _nowcast()
+    votes = nc.national_draws(seats)
+    a, b = (votes[np.random.default_rng(i).integers(0, len(votes), 4000)] for i in (1, 2))
+    past = nc.past_draws(nowcast, "2026-06-01", a, b)
+    np.testing.assert_allclose(past.mean(0), nc.shares_on(nowcast["trend"], "2026-06-01"), atol=2e-3)
+    np.testing.assert_allclose(past.std(0)[:3], a.std(0)[:3], rtol=0.1)
+    assert 0.85 < np.corrcoef(past[:, 0], a[:, 0])[0, 1] < 0.99  # most of it is the same error as today's
 
 
 def test_refuses_what_must_not_be_published(tmp_path):

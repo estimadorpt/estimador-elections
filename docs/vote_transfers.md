@@ -12,15 +12,22 @@ Code in `src/vote_transfers/`, tests in `tests/test_vote_transfers.py`.
    of it shared with its house's other surveys. Polls taken over a year are read against the estimate of
    the middle of their fieldwork. The links start from a table where people mostly stay (`LOYAL`).
 3. **People forget that they switched.** A share of switchers name today's party as last time's, one
-   share per polling house. The prior centres on 30%, nine times in ten between 14% and 53%: panels
-   that asked the same people twice lose a quarter to a half of switching this way (Schoen 2009 for
-   Germany; for Belgium, 30% of voters switched by their own memory and 44% by the panel). In Portugal, ICS
-   asked the same people their 2005 vote again in 2006 (hdl 10400.20/2058 and 2107): our count of the 304 who also named the
-   party they felt closest to gives 44%, between 30% and 56%, and 34% without those whose identity is in doubt. The
-   houses' shares are tied together: forgetting is mostly the voter's, so more houses do not measure it.
+   share per polling house. The polls can only hint at it, so its starting point carries the evidence, and that is calculated,
+   never picked: `memory_prior.py` pools every study found that asked the same people twice (Portugal 2005 to 2006, Germany
+   1998 to 2005, Belgium 2009 to 2014, Norway), each weighed by its size and by how much countries and occasions differ, and
+   predicts Portugal on a new occasion. It gives 34%, nine times in ten between 20% and 51% (33%, 17% to 53%, without the
+   Portuguese study). When a new study appears, add it there and copy the two numbers it prints. The houses' shares are tied together:
+   forgetting is mostly the voter's, so more houses do not measure it. The tests below ran with 30% (14% to 53%), and those of the
+   links that move with 35% (20% to 54%).
 4. **Past elections are read in the same way**: steps 1 to 3 on both official totals (`pairs.py`). The parishes' results do
    not move the national table. Five ways of using them were tested, and none beat the polls alone across two real elections.
-5. **Places.** The national links are fitted to every mainland parish's two results and added up by município.
+   The national ranges also carry what the surveys leave out (`LEFT_OUT`), as in the British test.
+5. **Since the last election the links move.** Each one walks over five equal stretches between the first survey and
+   the last. How far it can go in a year has four possible sizes, one of them zero, equally likely beforehand; the surveys weigh the four
+   and the draws mix them. So one fit gives today's table and that of every month since the first survey. A past month is
+   read on that week's average. The error polls make in the end is taken to be the same on every day, and the average's own
+   doubt is drawn apart for each. After the last survey the links stand still and only the parties' totals move.
+6. **Places.** The national links are fitted to every mainland parish's two results and added up by município.
 
 The margins hold nine draws in ten. They carry sampling and the surveys' bias, the share who forget,
 the polling error of the estimate, how differently each party's earlier voters turn out or stay undecided
@@ -34,7 +41,7 @@ for today: its size is an assumption (`NEW_VOTERS`).
 
 ## What the tests say
 
-Review of 24 December 2026, on the code as it is. The marks to pass were written before the tests.
+Review of 24 December 2026, on the code of that day (one table since the election, step 5 left out). The marks to pass were written before the tests.
 
 | Test | Result |
 |---|---|
@@ -50,6 +57,24 @@ The ranges came from rounds of repairs, so treat 93% as what this set of invente
 **What the review changed:** the links' starting point, the memory error shared by the houses, half of a
 house's bias shared by its surveys, more room for turnout by party, the polls' real sizes and dates, no
 group under 100 people, and no heading that calls one balance the largest: the ranges overlap.
+
+**Links that move (25 December 2026).** The model of steps 1 to 3 reads a year and a half of polls as one table. Three ways
+were compared, with the marks written before the runs and each case run once: *moving* (step 5), *still* (one table) and *fading*
+(one table, a poll counting half for every 120 days of age). The truth is the British Election Study panel in four stretches
+between elections, 2016 to 2023: what people said right after voting, and wave by wave how they would vote now. Half of
+the people made 20 tables like Portugal's, from two firms, with 25% or 45% of the switchers forgetting.
+
+| | Moving | Still | Fading | Mark |
+|---|---|---|---|---|
+| 32 cases, votes misplaced of every 100 at the end | **4.4** | 4.8 | 4.7 | at least 0.3 better than still: 0.38 (0.13 to 0.64) |
+| 90% ranges that hold the truth | 88% | 79% | 90% | at least 85% |
+| Average error on how far the last winner's share moved, in points | **2.3** | 4.0 | 3.9 | none set |
+| 8 cases where nothing moves, votes misplaced of every 100 | 3.5 | **3.4** | | at most 0.2 worse: 0.19 |
+| Portugal's tables from the ninth on, each predicted from the earlier ones | better than still in 9 of 12 | | | better in total |
+
+All the marks were met, two of them narrowly: when nothing moves the moving links lose a little, and fading predicted Portugal's tables
+slightly better. It misread the earlier months of the British stretches (5.5 of 100 against 4.1), which the page shows, so the moving
+links went in.
 
 **Past elections: should the parishes also move the national table? (25 December 2026.)** Not as far as we can show. Five ways
 of using them were compared with the polls alone. The rules were written before each run and each case was run once.
@@ -150,7 +175,7 @@ totals halve the error of assuming that nobody switched.
 Step 3 decides the most and the surveys can only hint at it. In 40 British runs with surveys like Portugal's, where the true share is
 known, the model read 16% when nobody forgot, 18% at 5%, 24% at 15%, 30% at 30% and 34% at 45%: it leans towards the truth and stays
 near its own assumption. The share moves how many each party keeps, not the
-direction of the balances. No Portuguese panel has measured it. New Zealand's figures are
+direction of the balances. One Portuguese panel has measured it, in 2005 and 2006, on 304 people (step 3). New Zealand's figures are
 two votes on one ballot (party and candidate), an easier case than two elections; the data are Pavia's
 `ei.Datasets` (CRAN).
 
@@ -166,7 +191,11 @@ publishes the page's two files.
 |---|---|---|
 | `tables.csv` | estimador-data `scripts/past_vote_tables.py` | `nowcast.py` |
 | `surveys_<first>_<second>.json` | once per past pair, by hand from the deposited reports, the exit poll and the post-election study | `pairs.py` |
-| `history.json`, `links_*.json`, `places_*.json` | `pairs.py` | the page (earlier elections, municípios), `night.py` |
+| `history.json`, `links_*.json`, `places_*.json` | `pairs.py` | the page (earlier elections, where each party's voters came from, municípios), `night.py` |
+
+`vote_transfers.json` also holds two things that need no table: `least_changed`, the fewest people on the mainland's
+roll who can have done something else at each election, from the official results by parish (`results.py`), and the dates of
+the polls. `months` follows the voters of the three largest parties month by month; its last date is today's estimate.
 
 ## Running it
 

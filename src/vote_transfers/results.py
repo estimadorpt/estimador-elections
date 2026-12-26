@@ -56,3 +56,11 @@ def parish_pair(first: int, second: int):
     keep = (a.sum(1) > MIN_PEOPLE) & (b.sum(1) > MIN_PEOPLE)
     a, b = a[keep] + 0.3, b[keep] + 0.3
     return np.asarray(codes)[keep], a, b * (a.sum(1) / b.sum(1))[:, None]
+
+
+def least_changed(first: int, second: int) -> float:
+    """Of 100 people on the mainland's roll, the fewest who can have done something else at the second election:
+    what each parish's totals cannot explain without a change, added up. No survey and no model. People who died, came
+    of age or moved house between the two count as changes too."""
+    _, earlier, later = parish_pair(first, second)
+    return float(100 * np.abs(earlier - later).sum() / 2 / earlier.sum())
