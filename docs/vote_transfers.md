@@ -76,6 +76,17 @@ All the marks were met, two of them narrowly: when nothing moves the moving link
 slightly better. It misread the earlier months of the British stretches (5.5 of 100 against 4.1), which the page shows, so the moving
 links went in.
 
+**Today's exact code on 84 invented elections (26 December 2026).** The page's test text describes the code that runs, so the test
+of 24 December was made again on it: today's totals, 20 polls of the real sizes and on the real dates, and turnout, new voters,
+memory and the size of the moves drawn at random. In half of them the links moved a little every day, in the other half all at once.
+No mark was set beforehand.
+
+- 89% of the 90% ranges held the truth (83% to 95% by figure), 90% for the change since the first poll. In the 44 with the full
+  firm bias the model allows, 88%.
+- Of 161 balances with a range clear of zero, 2 had the wrong sign; of 485 clear changes, 3.
+- Loyalty reads high: 1.3 to 1.6 points when the links move no faster than the second of the four steps, about 3 when they move
+  faster. The change since the first poll shows no such lean (0.2 points or less). In the British test loyalty read 0.5 high.
+
 **Past elections: should the parishes also move the national table? (25 December 2026.)** Not as far as we can show. Five ways
 of using them were compared with the polls alone. The rules were written before each run and each case was run once.
 
