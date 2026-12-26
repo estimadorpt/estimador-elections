@@ -292,7 +292,9 @@ def test_what_the_website_reads(tmp_path):
             assert low <= middle <= high
             assert middle == pytest.approx(row[b][-1][0] - row[b][0][0], abs=0.11)
     assert [(r["from"], r["to"]) for r in out["least_changed"]] == list(nc.PAIRS)
-    assert OTHER not in out["parties"] and "forget" not in out["run"]  # not a figure to publish about a house
+    middle, low, high = out["run"]["memory"]
+    assert 0 < low < middle < high < 100  # what is assumed of everybody, not a figure about a house
+    assert OTHER not in out["parties"] and "forget" not in out["run"]
 
 
 def test_a_past_day_keeps_todays_doubt():

@@ -27,7 +27,7 @@ from typing import Callable, List, Optional, Tuple
 import numpy as np
 
 from . import ABSTAINED, CATEGORIES, OTHER, PARTIES
-from .model import TransferModel
+from .model import FORGET_LOC, FORGET_SCALE, TransferModel
 from .results import least_changed, national_result
 from .tables import Table, read_tables
 
@@ -204,6 +204,11 @@ def check(tables: np.ndarray, nowcast: dict) -> None:
         raise TransfersRefused(f"a party is {100 * gap:.1f} points away from the live estimate")
 
 
+def assumed_forgetting() -> List[int]:
+    """Of 100 switchers, how many the polls are taken to miss before any is read, and the 90% range."""
+    return [round(100 / (1 + np.exp(-FORGET_LOC - z * FORGET_SCALE))) for z in (0, -1.645, 1.645)]
+
+
 def _head() -> Optional[str]:
     here = os.path.dirname(os.path.abspath(__file__))
     out = subprocess.run(["git", "-C", here, "rev-parse", "HEAD"], capture_output=True, text=True)
@@ -237,6 +242,7 @@ def build(nowcast: dict, seats: List[dict], tables: List[Table], history: Option
             "code": _head(),
             "draws": len(drawn),
             "new_voters": NEW_VOTERS,
+            "memory": assumed_forgetting(),
             "made_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         },
         "parties": parties,
